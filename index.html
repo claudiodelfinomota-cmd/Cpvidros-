@@ -6,7 +6,7 @@
     <meta name="referrer" content="no-referrer" />
     <meta name="color-scheme" content="light dark" />
     <link rel="icon" href="data:," />
-    <title>CPVIDROS V3.3 Online</title>
+    <title>CPVIDROS V3.4 Online</title>
     <style>
       :root {
         color-scheme: light dark;
@@ -121,10 +121,25 @@
       [hidden] { display: none !important; }
       body:not(.cloud-ready) #app, body:not(.cloud-ready) nav.tabs, body:not(.cloud-ready) > header { display:none !important; }
       body.employee-mode nav.tabs, body.employee-mode #cloudSync, body.employee-mode #cloudExport, body.employee-mode #cloudResolve, body.employee-mode #cloudRecoverLocal, body.employee-mode #cloudTeam {display:none!important;}
+
+      /* V3.4: cabeçalho responsivo e navegação com alvos de toque. */
+      body > header.cp-header {max-width:100%;padding:12px 16px!important;background:var(--surface);border-bottom:1px solid var(--border);}
+      .cp-heading,.cp-actions {max-width:42rem;margin:0 auto;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px 10px;min-width:0;}
+      .cp-heading {font-size:14px;overflow-wrap:anywhere;}
+      .cp-heading strong {font-size:18px;color:var(--accent);}
+      .cp-actions {margin-top:8px;}
+      .cp-actions button {border:1px solid var(--border);border-radius:9px;padding:5px 10px;min-height:44px;font-size:13px;}
+      body.employee-mode #cloudDashboard,body.employee-mode #cloudCut {display:none!important;}
+      nav.tabs button {overflow-wrap:anywhere;min-height:44px;}
+      @media(max-width:480px){nav.tabs .inner{grid-template-columns:repeat(3,minmax(0,1fr));}nav.tabs button{padding:8px 3px;font-size:12px;}main{padding-bottom:calc(130px + env(safe-area-inset-bottom));}.stickybar{bottom:calc(104px + env(safe-area-inset-bottom));}}
+      .cp-dashboard-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(138px,1fr));gap:10px;}
+      .cp-dashboard-grid .card{padding:12px;min-width:0;overflow-wrap:anywhere;}
+      .cp-dashboard-grid strong{display:block;font-size:19px;}
+      @media print{body>header,nav.tabs,#cut-form,#cut-print,.cp-no-print{display:none!important;}main{max-width:none;padding:0;}.cp-cut-bar{break-inside:avoid;}}
     </style>
   </head>
   <body>
-    <section id="cloudGate" style="position:fixed;inset:0;z-index:99999;background:var(--bg);padding:24px;overflow:auto"><form id="cloudLogin" class="card stack" style="max-width:420px;margin:40px auto;padding:24px"><h2>CPVIDROS V3.3 Online</h2><label class="field">E-mail<input class="input" id="cloudEmail" type="email" required></label><label class="field">Senha<input class="input" id="cloudPassword" type="password" required></label><button class="btn-accent" type="submit">Entrar</button><button type="button" id="cloudRegister" class="pill">Criar conta</button><button type="button" id="cloudForgot" class="pill">Esqueci minha senha</button><p id="cloudMessage" role="status"></p></form><form id="passwordForm" class="card stack" hidden style="max-width:420px;margin:40px auto;padding:24px"><h2>Nova senha CPVIDROS</h2><p id="passwordInfo">Digite e confirme sua nova senha.</p><label class="field">Nova senha<input class="input" id="newPassword" type="password" autocomplete="new-password" minlength="8" required></label><label class="field">Confirmar nova senha<input class="input" id="confirmPassword" type="password" autocomplete="new-password" minlength="8" required></label><button class="btn-accent" type="submit">Salvar nova senha</button> <button type="button" id="cancelPassword" class="pill">Cancelar</button><p id="passwordMessage" role="status"></p></form></section><header style="padding:10px;text-align:center"><strong>CPVIDROS V3.3</strong> · <span id="cloudStatus" role="status" aria-live="polite">Desconectado</span> · <span id="cloudConnection" role="status">Desconectado</span> · <button id="cloudSync">Sincronizar</button> · <button id="cloudExport">Exportar cópia</button> · <button id="cloudResolve" hidden>Resolver conflito</button> · <button id="cloudRecoverLocal" hidden>Recuperar dados deste aparelho</button> · <span id="cloudRoleLabel"></span> · <button id="cloudSectors">Setores</button> · <button id="cloudTeam" hidden>Equipe</button> · <button id="cloudChange">Alterar senha</button> · <button id="cloudExit">Sair</button></header><main id="app"></main>
+    <section id="cloudGate" style="position:fixed;inset:0;z-index:99999;background:var(--bg);padding:24px;overflow:auto"><form id="cloudLogin" class="card stack" style="max-width:420px;margin:40px auto;padding:24px"><h2>CPVIDROS V3.4 Online</h2><label class="field">E-mail<input class="input" id="cloudEmail" type="email" required></label><label class="field">Senha<input class="input" id="cloudPassword" type="password" required></label><button class="btn-accent" type="submit">Entrar</button><button type="button" id="cloudRegister" class="pill">Criar conta</button><button type="button" id="cloudForgot" class="pill">Esqueci minha senha</button><p id="cloudMessage" role="status"></p></form><form id="passwordForm" class="card stack" hidden style="max-width:420px;margin:40px auto;padding:24px"><h2>Nova senha CPVIDROS</h2><p id="passwordInfo">Digite e confirme sua nova senha.</p><label class="field">Nova senha<input class="input" id="newPassword" type="password" autocomplete="new-password" minlength="8" required></label><label class="field">Confirmar nova senha<input class="input" id="confirmPassword" type="password" autocomplete="new-password" minlength="8" required></label><button class="btn-accent" type="submit">Salvar nova senha</button> <button type="button" id="cancelPassword" class="pill">Cancelar</button><p id="passwordMessage" role="status"></p></form></section><header class="cp-header"><div class="cp-heading"><strong>CPVIDROS V3.4</strong><span id="cloudStatus" role="status" aria-live="polite">Desconectado</span><span id="cloudConnection" role="status">Desconectado</span><span id="cloudRoleLabel"></span></div><div class="cp-actions"><button id="cloudDashboard">Painel</button><button id="cloudCut">Plano de corte</button><button id="cloudSectors">Setores</button><button id="cloudTeam" hidden>Equipe</button><button id="cloudSync">Sincronizar</button><button id="cloudExport">Exportar cópia</button><button id="cloudResolve" hidden>Resolver conflito</button><button id="cloudRecoverLocal" hidden>Recuperar dados deste aparelho</button><button id="cloudChange">Alterar senha</button><button id="cloudExit">Sair</button></div></header><main id="app"></main>
     <nav class="tabs" aria-label="Seções do aplicativo">
       <div class="inner">
         <button type="button" id="tab-quotes" class="on" aria-pressed="true">Orçamentos</button>
@@ -381,7 +396,7 @@
 
       function setTab(tab) {
         if(cloudRole==="member"&&tab!=="sectors")tab="sectors";
-        if(tab==="team"&&!teamAdmin())tab="sectors";
+        if(["team","dashboard","cut"].includes(tab)&&!teamAdmin())tab="sectors";
         ui.tab = tab;
         ["quotes", "receivable", "products", "cash", "projects", "mapping"].forEach(function (t) {
           var b = document.getElementById("tab-" + t);
@@ -402,6 +417,8 @@
 
       function render() {
         if(cloudRole==="member"&&ui.tab!=="sectors")ui.tab="sectors";
+        if(ui.tab==="dashboard"&&teamAdmin())return cpDashboard();
+        if(ui.tab==="cut"&&teamAdmin())return cpRenderCut();
         if(ui.tab==="team")return teamPanel();
         if(ui.tab==="sectors")return sectorPanel();
         if (ui.tab === "quotes") renderQuotes();
@@ -2359,7 +2376,49 @@
       var cloudStatus=document.getElementById('cloudStatus'), cloudMessage=document.getElementById('cloudMessage');
       var cloudRefresh=null;
 
-      // CPVIDROS V3.3: equipe e setores
+
+      function cpCutPlan(pieces,bar,kerf,min){
+  if(!Number.isFinite(bar)||bar<=0||!Number.isFinite(kerf)||kerf<0||!Number.isFinite(min)||min<0||min>bar)throw Error("Medidas inválidas.");
+  const scale=10;
+  if([bar,kerf,min].some(n=>Math.abs(n*scale-Math.round(n*scale))>1e-6))throw Error("Use até uma casa decimal.");
+  const B=Math.round(bar*scale),K=Math.round(kerf*scale),M=Math.round(min*scale);
+  if(!pieces.length||pieces.length>2000)throw Error("Informe de 1 a 2.000 peças.");
+  const sorted=pieces.map(n=>{if(!Number.isFinite(n)||n<=0||Math.abs(n*scale-Math.round(n*scale))>1e-6)throw Error("Comprimento inválido.");const v=Math.round(n*scale);if(v+K>B)throw Error("Peça maior que a barra, incluindo o disco.");return v;}).sort((a,b)=>b-a);
+  const bins=[];
+  sorted.forEach(v=>{let best=-1,rest=Infinity;bins.forEach((b,i)=>{const r=b.remaining-v-K;if(r>=0&&r<rest){rest=r;best=i;}});if(best<0){bins.push({remaining:B,pieces:[]});best=bins.length-1;}bins[best].pieces.push(v);bins[best].remaining-=v+K;});
+  return bins.map(b=>({pieces:b.pieces.map(n=>n/scale),remaining:b.remaining/scale,reusable:b.remaining>=M&&b.remaining>0,kerf:b.pieces.length*K/scale}));
+}
+      function cpDashboard(){
+        if(!teamAdmin())return;
+        var quotes=DB.quotes, approved=quotes.filter(q=>q.status==='aprovado'), month=currentMonth();
+        var sum=arr=>arr.reduce((s,q)=>s+(Number(q.totalCents)||0),0);
+        var cash=DB.cash.filter(e=>String(e.date).startsWith(month));
+        var income=cash.filter(e=>e.kind==='entrada').reduce((s,e)=>s+(Number(e.amountCents)||0),0);
+        var expense=cash.filter(e=>e.kind==='saida').reduce((s,e)=>s+(Number(e.amountCents)||0),0);
+        var metrics=[['Orçamentos · total',quotes.length],['Valor dos orçamentos',fmtBRL(sum(quotes))],['Aprovados',fmtBRL(sum(approved))],['Serviços aprovados pendentes',approved.filter(q=>!q.serviceDone).length],['Entradas neste mês',fmtBRL(income)],['Saídas neste mês',fmtBRL(expense)],['Saldo de caixa do mês',fmtBRL(income-expense)],['Projetos técnicos',DB.projects.length]];
+        app.innerHTML='<h2>Painel administrativo</h2><p class="dim">Resumo dos dados carregados. Orçamento não equivale a receita recebida.</p><div class="cp-dashboard-grid">'+metrics.map(m=>'<div class="card"><span class="dim">'+esc(m[0])+'</span><strong>'+esc(m[1])+'</strong></div>').join('')+'</div><h3>Atalhos</h3><div class="cp-actions">'+[['quotes','Orçamentos'],['cash','Caixa'],['receivable','A receber'],['projects','Projetos'],['sectors','Produção e setores'],['team','Equipe'],['cut','Plano de corte']].map(t=>'<button class="pill" data-cp-tab="'+t[0]+'">'+t[1]+'</button>').join('')+'</div>';
+        app.querySelectorAll('[data-cp-tab]').forEach(b=>b.onclick=()=>setTab(b.dataset.cpTab));
+      }
+      var cpCutDraft={profile:'',bar:'6000',kerf:'3.2',min:'300',pieces:''};
+      function cpRenderCut(){
+        if(!teamAdmin())return;
+        app.innerHTML='<h2>Plano automático de corte</h2><p class="dim">Calcule um perfil por vez. Medidas finais em mm, sem misturar linhas, cores ou ângulos. O disco é descontado a cada peça; inclua refilo e folgas nas medidas informadas.</p><form id="cut-form" class="card stack" style="padding:14px"><label class="field">Perfil / referência<input id="cut-profile" class="input" maxlength="120" value="'+esc(cpCutDraft.profile)+'" placeholder="Ex.: SU-001 branco" required></label><label class="field">Barra (mm)<input id="cut-bar" class="input" type="number" min="1" max="30000" step=".1" value="'+esc(cpCutDraft.bar)+'" required></label><label class="field">Disco (mm)<input id="cut-kerf" class="input" type="number" min="0" step=".1" value="'+esc(cpCutDraft.kerf)+'" required></label><label class="field">Sobra mínima reaproveitável (mm)<input id="cut-min" class="input" type="number" min="0" step=".1" value="'+esc(cpCutDraft.min)+'" required></label><label class="field">Comprimento x quantidade (uma linha por medida)<textarea id="cut-pieces" class="input" rows="5" placeholder="2000 x 2&#10;1990 x 1" required>'+esc(cpCutDraft.pieces)+'</textarea></label><button class="btn-accent">Calcular plano</button><p id="cut-error" class="err" role="status"></p></form><section id="cut-result" aria-live="polite"></section>';
+        var form=document.getElementById('cut-form'),result=document.getElementById('cut-result'),error=document.getElementById('cut-error');
+        function capture(){['profile','bar','kerf','min','pieces'].forEach(k=>cpCutDraft[k]=document.getElementById('cut-'+k).value);}
+        form.addEventListener('input',()=>{capture();result.innerHTML='';error.textContent='';});
+        form.onsubmit=function(e){e.preventDefault();capture();error.textContent='';result.innerHTML='';try{
+          var pieces=[];
+          cpCutDraft.pieces.split(/\n/).filter(s=>s.trim()).forEach(line=>{var m=line.trim().match(/^(\d+(?:[.,]\d)?)\s*[x×*]\s*(\d+)$/i);if(!m)throw Error('Formato inválido: '+line);var n=Number(m[1].replace(',','.')),qty=Number(m[2]);if(qty<1||qty>2000||pieces.length+qty>2000)throw Error('Limite de 2.000 peças.');for(var i=0;i<qty;i++)pieces.push(n);});
+          var bins=cpCutPlan(pieces,Number(cpCutDraft.bar),Number(cpCutDraft.kerf),Number(cpCutDraft.min)),fmt=n=>n.toLocaleString('pt-BR',{maximumFractionDigits:1});
+          var reusable=bins.reduce((s,b)=>s+(b.reusable?b.remaining:0),0),waste=bins.reduce((s,b)=>s+b.kerf+(b.reusable?0:b.remaining),0);
+          result.innerHTML='<h3>Perfil: '+esc(cpCutDraft.profile)+'</h3><p><b>'+bins.length+' barra(s) · '+pieces.length+' peça(s)</b><br>Sobras reaproveitáveis: '+fmt(reusable)+' mm<br>Disco + sobras não reaproveitáveis: '+fmt(waste)+' mm</p>'+bins.map((b,i)=>'<div class="card cp-cut-bar" style="padding:12px;margin:8px 0"><b>Barra '+(i+1)+'</b><p>'+b.pieces.map(n=>fmt(n)+' mm').join(' + ')+'</p><p>Disco: '+fmt(b.kerf)+' mm · Sobra: '+fmt(b.remaining)+' mm ('+(b.reusable?'reaproveitável':'não reaproveitável')+')</p></div>').join('')+'<p class="dim">Distribuição heurística; não garante o mínimo absoluto de barras. Confira as medidas, o esquadro, a orientação dos cortes e o refilo antes de fabricar. O plano é temporário nesta sessão.</p><button class="pill" id="cut-print">Imprimir / salvar PDF</button>';
+          document.getElementById('cut-print').onclick=()=>window.print();
+        }catch(err){error.textContent=err.message;}};
+      }
+      document.getElementById('cloudDashboard').onclick=function(){if(cloudSession&&teamAdmin())setTab('dashboard');};
+      document.getElementById('cloudCut').onclick=function(){if(cloudSession&&teamAdmin())setTab('cut');};
+
+      // CPVIDROS V3.4: equipe e setores
       var cloudRole=null, teamTimer=null, teamChecking=false, teamSerial=0, teamBusy=false;
       var sectorNames={comercial:'Comercial',producao:'Produção',instalacao:'Instalação'};
       var roleNames={owner:'Proprietário',admin:'Administrador',member:'Funcionário'};
@@ -2467,6 +2526,7 @@
         return (ui.tab==='quotes'&&(ui.view.kind==='new'||ui.view.kind==='edit')) ||
           (ui.tab==='receivable'&&(ui.recvEditId!=null||(typeof recvUi!=='undefined'&&recvUi.pixTouched))) ||
           (ui.tab==='projects'&&!!projectDraft) ||
+          (ui.tab==='cut') ||
           (ui.tab==='cash'&&!!(cashForm.description||cashForm.amount||cashForm.confirmDeleteId!=null)) ||
           !!(cloudEditNode&&app.contains(cloudEditNode)) ||
           !!(document.activeElement&&app.contains(document.activeElement)&&document.activeElement.matches('input,textarea,select,[contenteditable=true]'));
