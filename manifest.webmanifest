@@ -1,0 +1,25 @@
+{
+  "id": "/",
+  "name": "CPVIDROS — Gestão integrada",
+  "short_name": "CPVIDROS",
+  "lang": "pt-BR",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f4f6fa",
+  "theme_color": "#09254d",
+  "icons": [
+    {
+      "src": "/cpvidros-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "/cpvidros-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ]
+}
