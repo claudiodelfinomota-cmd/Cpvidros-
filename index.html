@@ -6,7 +6,7 @@
     <meta name="referrer" content="no-referrer" />
     <meta name="color-scheme" content="light dark" />
     <link rel="icon" href="data:," />
-    <title>CPVIDROS V3.6 Online</title>
+    <title>CPVIDROS V3.7 Online</title>
     <style>
       :root {
         color-scheme: light dark;
@@ -129,7 +129,7 @@
       .cp-heading strong {font-size:18px;color:var(--accent);}
       .cp-actions {margin-top:8px;}
       .cp-actions button {border:1px solid var(--border);border-radius:9px;padding:5px 10px;min-height:44px;font-size:13px;}
-      body.employee-mode #cloudDashboard,body.employee-mode #cloudCut,body.employee-mode #cloudStock,body.employee-mode #cloudSuppliers,body.employee-mode #cloudTempera,body.employee-mode #cloudProduction,body.employee-mode #cloudProfiles,body.employee-mode #cloudScraps {display:none!important;}
+      body.employee-mode #cloudDashboard,body.employee-mode #cloudCut,body.employee-mode #cloudStock,body.employee-mode #cloudSuppliers,body.employee-mode #cloudTempera,body.employee-mode #cloudProduction,body.employee-mode #cloudProfiles,body.employee-mode #cloudScraps,body.employee-mode #cloudTechnical {display:none!important;}
       nav.tabs button {overflow-wrap:anywhere;min-height:44px;}
       @media(max-width:480px){nav.tabs .inner{grid-template-columns:repeat(3,minmax(0,1fr));}nav.tabs button{padding:8px 3px;font-size:12px;}main{padding-bottom:calc(130px + env(safe-area-inset-bottom));}.stickybar{bottom:calc(104px + env(safe-area-inset-bottom));}}
       .cp-dashboard-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(138px,1fr));gap:10px;}
@@ -139,7 +139,7 @@
     </style>
   </head>
   <body>
-    <section id="cloudGate" style="position:fixed;inset:0;z-index:99999;background:var(--bg);padding:24px;overflow:auto"><form id="cloudLogin" class="card stack" style="max-width:420px;margin:40px auto;padding:24px"><h2>CPVIDROS V3.6 Online</h2><label class="field">E-mail<input class="input" id="cloudEmail" type="email" required></label><label class="field">Senha<input class="input" id="cloudPassword" type="password" required></label><button class="btn-accent" type="submit">Entrar</button><button type="button" id="cloudRegister" class="pill">Criar conta</button><button type="button" id="cloudForgot" class="pill">Esqueci minha senha</button><p id="cloudMessage" role="status"></p></form><form id="passwordForm" class="card stack" hidden style="max-width:420px;margin:40px auto;padding:24px"><h2>Nova senha CPVIDROS</h2><p id="passwordInfo">Digite e confirme sua nova senha.</p><label class="field">Nova senha<input class="input" id="newPassword" type="password" autocomplete="new-password" minlength="8" required></label><label class="field">Confirmar nova senha<input class="input" id="confirmPassword" type="password" autocomplete="new-password" minlength="8" required></label><button class="btn-accent" type="submit">Salvar nova senha</button> <button type="button" id="cancelPassword" class="pill">Cancelar</button><p id="passwordMessage" role="status"></p></form></section><header class="cp-header"><div class="cp-heading"><strong>CPVIDROS V3.6</strong><span id="cloudStatus" role="status" aria-live="polite">Desconectado</span><span id="cloudConnection" role="status">Desconectado</span><span id="cloudRoleLabel"></span></div><div class="cp-actions"><button id="cloudDashboard">Painel</button><button id="cloudCut">Plano de corte</button><button id="cloudStock">Estoque</button><button id="cloudProduction">Produção</button><button id="cloudProfiles">Perfis</button><button id="cloudScraps">Sobras</button><button id="cloudSuppliers">Fornecedores</button><button id="cloudTempera">Têmpera</button><button id="cloudSectors">Setores</button><button id="cloudTeam" hidden>Equipe</button><button id="cloudSync">Sincronizar</button><button id="cloudExport">Exportar cópia</button><button id="cloudResolve" hidden>Resolver conflito</button><button id="cloudRecoverLocal" hidden>Recuperar dados deste aparelho</button><button id="cloudChange">Alterar senha</button><button id="cloudExit">Sair</button></div></header><main id="app"></main>
+    <section id="cloudGate" style="position:fixed;inset:0;z-index:99999;background:var(--bg);padding:24px;overflow:auto"><form id="cloudLogin" class="card stack" style="max-width:420px;margin:40px auto;padding:24px"><h2>CPVIDROS V3.7 Online</h2><label class="field">E-mail<input class="input" id="cloudEmail" type="email" required></label><label class="field">Senha<input class="input" id="cloudPassword" type="password" required></label><button class="btn-accent" type="submit">Entrar</button><button type="button" id="cloudRegister" class="pill">Criar conta</button><button type="button" id="cloudForgot" class="pill">Esqueci minha senha</button><p id="cloudMessage" role="status"></p></form><form id="passwordForm" class="card stack" hidden style="max-width:420px;margin:40px auto;padding:24px"><h2>Nova senha CPVIDROS</h2><p id="passwordInfo">Digite e confirme sua nova senha.</p><label class="field">Nova senha<input class="input" id="newPassword" type="password" autocomplete="new-password" minlength="8" required></label><label class="field">Confirmar nova senha<input class="input" id="confirmPassword" type="password" autocomplete="new-password" minlength="8" required></label><button class="btn-accent" type="submit">Salvar nova senha</button> <button type="button" id="cancelPassword" class="pill">Cancelar</button><p id="passwordMessage" role="status"></p></form></section><header class="cp-header"><div class="cp-heading"><strong>CPVIDROS V3.7</strong><span id="cloudStatus" role="status" aria-live="polite">Desconectado</span><span id="cloudConnection" role="status">Desconectado</span><span id="cloudRoleLabel"></span></div><div class="cp-actions"><button id="cloudDashboard">Painel</button><button id="cloudCut">Plano de corte</button><button id="cloudStock">Estoque</button><button id="cloudProduction">Produção</button><button id="cloudProfiles">Perfis</button><button id="cloudTechnical">Calculadora técnica</button><button id="cloudScraps">Sobras</button><button id="cloudSuppliers">Fornecedores</button><button id="cloudTempera">Têmpera</button><button id="cloudSectors">Setores</button><button id="cloudTeam" hidden>Equipe</button><button id="cloudSync">Sincronizar</button><button id="cloudExport">Exportar cópia</button><button id="cloudResolve" hidden>Resolver conflito</button><button id="cloudRecoverLocal" hidden>Recuperar dados deste aparelho</button><button id="cloudChange">Alterar senha</button><button id="cloudExit">Sair</button></div></header><main id="app"></main>
     <nav class="tabs" aria-label="Seções do aplicativo">
       <div class="inner">
         <button type="button" id="tab-quotes" class="on" aria-pressed="true">Orçamentos</button>
@@ -396,7 +396,7 @@
 
       function setTab(tab) {
         if(cloudRole==="member"&&tab!=="sectors")tab="sectors";
-        if(["team","dashboard","cut","stock","suppliers","tempera","production","profiles","scraps"].includes(tab)&&!teamAdmin())tab="sectors";
+        if(["team","dashboard","cut","stock","suppliers","tempera","production","profiles","scraps","technical"].includes(tab)&&!teamAdmin())tab="sectors";
         ui.tab = tab;
         ["quotes", "receivable", "products", "cash", "projects", "mapping"].forEach(function (t) {
           var b = document.getElementById("tab-" + t);
@@ -425,6 +425,7 @@
         if(ui.tab==="production"&&teamAdmin())return cpProduction();
         if(ui.tab==="profiles"&&teamAdmin())return cpProfiles();
         if(ui.tab==="scraps"&&teamAdmin())return cpScraps();
+        if(ui.tab==="technical"&&teamAdmin())return cpTech();
         if(ui.tab==="team")return teamPanel();
         if(ui.tab==="sectors")return sectorPanel();
         if (ui.tab === "quotes") renderQuotes();
@@ -2402,7 +2403,7 @@
         var income=cash.filter(e=>e.kind==='entrada').reduce((s,e)=>s+(Number(e.amountCents)||0),0);
         var expense=cash.filter(e=>e.kind==='saida').reduce((s,e)=>s+(Number(e.amountCents)||0),0);
         var metrics=[['Orçamentos · total',quotes.length],['Valor dos orçamentos',fmtBRL(sum(quotes))],['Aprovados',fmtBRL(sum(approved))],['Serviços aprovados pendentes',approved.filter(q=>!q.serviceDone).length],['Entradas neste mês',fmtBRL(income)],['Saídas neste mês',fmtBRL(expense)],['Saldo de caixa do mês',fmtBRL(income-expense)],['Projetos técnicos',DB.projects.length]];
-        app.innerHTML='<h2>Painel administrativo</h2><p class="dim">Resumo dos dados carregados. Orçamento não equivale a receita recebida.</p><div class="cp-dashboard-grid">'+metrics.map(m=>'<div class="card"><span class="dim">'+esc(m[0])+'</span><strong>'+esc(m[1])+'</strong></div>').join('')+'</div><h3>Atalhos</h3><div class="cp-actions">'+[['quotes','Orçamentos'],['cash','Caixa'],['receivable','A receber'],['projects','Projetos'],['sectors','Produção e setores'],['team','Equipe'],['cut','Plano de corte'],['stock','Estoque'],['suppliers','Fornecedores'],['tempera','Têmpera'],['production','Produção'],['profiles','Perfis'],['scraps','Sobras']].map(t=>'<button class="pill" data-cp-tab="'+t[0]+'">'+t[1]+'</button>').join('')+'</div>';
+        app.innerHTML='<h2>Painel administrativo</h2><p class="dim">Resumo dos dados carregados. Orçamento não equivale a receita recebida.</p><div class="cp-dashboard-grid">'+metrics.map(m=>'<div class="card"><span class="dim">'+esc(m[0])+'</span><strong>'+esc(m[1])+'</strong></div>').join('')+'</div><h3>Atalhos</h3><div class="cp-actions">'+[['quotes','Orçamentos'],['cash','Caixa'],['receivable','A receber'],['projects','Projetos'],['sectors','Produção e setores'],['team','Equipe'],['cut','Plano de corte'],['stock','Estoque'],['suppliers','Fornecedores'],['tempera','Têmpera'],['production','Produção'],['profiles','Perfis'],['scraps','Sobras'],['technical','Calculadora técnica']].map(t=>'<button class="pill" data-cp-tab="'+t[0]+'">'+t[1]+'</button>').join('')+'</div>';
         app.querySelectorAll('[data-cp-tab]').forEach(b=>b.onclick=()=>setTab(b.dataset.cpTab));
       }
       var cpCutDraft={profile:'',bar:'6000',kerf:'3.2',min:'300',pieces:''};
@@ -2430,7 +2431,7 @@
       function cpHoles(raw,w,h){if(!Number.isFinite(w)||!Number.isFinite(h)||w<=0||h<=0||w>10000||h>10000)throw Error('Dimensões inválidas.');const rows=String(raw).split(/\r?\n/).filter(s=>s.trim());if(rows.length>40)throw Error('Máximo de 40 furos por peça.');return rows.map((line,i)=>{const p=line.trim().split(/\s*;\s*/);if(p.length!==3||p.some(s=>!/^\d+(?:[.,]\d{1,2})?$/.test(s)))throw Error('Furo '+(i+1)+': use X;Y;diâmetro em mm.');const [x,y,d]=p.map(s=>Number(s.replace(',','.')));if(d<=0||x-d/2<0||y-d/2<0||x+d/2>w||y+d/2>h)throw Error('Furo '+(i+1)+' ultrapassa a peça.');return {x,y,d};});}
       function cpBizReady(){return !!cloudSession&&teamAdmin();}
       function cpBizWrite(){if(!cpBizReady())throw Error('Acesso não autorizado.');if(cloudConflict)throw Error('Resolva o conflito de sincronização antes de alterar.');if(!navigator.onLine)throw Error('Conecte-se à internet antes de registrar.');}
-      function cpBizFields(){['stockItems','stockMoves','suppliers','temperaOrders','profiles','productionOrders','cutScraps','scrapHistory'].forEach(k=>{if(!Array.isArray(DB[k]))DB[k]=[];});}
+      function cpBizFields(){['stockItems','stockMoves','suppliers','temperaOrders','profiles','productionOrders','cutScraps','scrapHistory','techModels','techCalculations'].forEach(k=>{if(!Array.isArray(DB[k]))DB[k]=[];});}
       function cpBizId(){return crypto.randomUUID();}
       function cpBizText(id){return document.getElementById(id).value.trim();}
       function cpBizNum(n){return Number(n).toLocaleString('pt-BR',{maximumFractionDigits:3});}
@@ -2475,6 +2476,7 @@
         app.innerHTML=html;
         if(!suppliers.length)document.getElementById('tp-sup').onclick=()=>setTab('suppliers');
         else cpBizSubmit('tp-form',()=>{var s=suppliers.find(s=>s.id===cpBizText('tp-sup-id')),ref=cpBizText('tp-ref'),w=Number(cpBizText('tp-w')),h=Number(cpBizText('tp-h')),qty=Number(cpBizText('tp-qty')),glass=cpBizText('tp-glass'),thickness=Number(cpBizText('tp-thickness')),finish=cpBizText('tp-finish'),note=cpBizText('tp-note');if(!s||!ref||!finish||!note||!Number.isInteger(qty)||qty<1||qty>1000||![4,5,6,8,10,12,15,19].includes(thickness))throw Error('Preencha os dados da peça.');var holes=cpHoles(cpBizText('tp-holes'),w,h);var order={id:cpBizId(),supplier:s.id,supplierName:s.name,ref,w,h,qty,glass,thickness,finish,note,holes,status:'rascunho',history:[{status:'rascunho',date:new Date().toISOString()}],date:new Date().toISOString()};orders.push(order);save();cpOrderOpen=order.id;cpTempera();});
+        if(suppliers.length&&cpTechGlassPrefill){var pre=cpTechGlassPrefill;cpTechGlassPrefill=null;['ref','w','h','qty','thickness'].forEach(k=>document.getElementById('tp-'+k).value=pre[k]);}
         app.querySelectorAll('[data-tp-open]').forEach(b=>b.onclick=()=>{cpOrderOpen=b.dataset.tpOpen;cpTempera();});
       }
       function cpTemperaDetail(o){
@@ -2531,9 +2533,10 @@
         var profiles=DB.profiles.filter(p=>DB.stockItems.some(i=>i.id===p.item&&i.type==='aluminio'&&i.unit==='barra')),active=['planejada','producao'].includes(o.status);
         var html='<button class="pill cp-no-print" id="op-back">Voltar às ordens</button><h2>Ordem de produção '+esc(o.id.slice(0,8))+'</h2><h3>'+esc(o.title)+'</h3><p>'+esc(cpProdStates[o.status])+' · Prazo: '+esc(o.due||'Sem prazo')+'</p><p>Orçamento: '+esc(o.quoteLabel||'Avulsa')+'</p><p style="white-space:pre-wrap">'+esc(o.notes)+'</p><div class="cp-no-print">';
         if(active){html+=cpBizForm('op-state',cpBizSelect('op-status','Situação',[['planejada','Planejada'],['producao','Em produção'],['concluida','Concluída'],['cancelada','Cancelada']]),'Atualizar situação');if(profiles.length)html+=cpBizForm('op-cut','<h3>Planejar lote de corte</h3>'+cpBizSelect('op-profile','Perfil e acabamento',profiles.map(p=>{var i=DB.stockItems.find(i=>i.id===p.item);return [p.id,p.line+' · '+p.code+' · '+i.name+' '+i.detail];}))+cpBizField('op-kerf','Disco (mm)','type="number" min="0" step=".1" value="3.2" required')+cpBizField('op-min','Sobra mínima (mm)','type="number" min="0" step=".1" value="300" required')+'<label class="field">Medidas finais x quantidade, por linha<textarea id="op-pieces" class="input" required rows="4" placeholder="2000 x 2"></textarea></label><label class="field">Orientação dos cortes e refilo<textarea id="op-machining" class="input" maxlength="1000" required placeholder="Ex.: 90°, refilo incluído"></textarea></label>','Calcular lote')+'<div id="op-preview"></div>';else html+='<p>Cadastre um perfil vinculado ao estoque antes de planejar.</p><button id="op-profiles" class="pill">Catálogo técnico</button>';}
-        html+='</div><h3>Lotes confirmados</h3>'+(o.batches.length?o.batches.map((b,i)=>'<div class="card cp-cut-bar" style="padding:12px;margin:8px 0"><b>Lote '+(i+1)+' · '+esc(b.label)+'</b><p>'+esc(b.machining)+'</p><p>'+b.plan.bars+' barra(s) novas · '+b.plan.scraps+' sobra(s) usada(s)</p>'+cpProdBins(b.plan)+'<p>Confirmado: '+esc(teamDate(b.date))+'</p></div>').join(''):'<p>Nenhum corte confirmado.</p>')+'<button id="op-print" class="pill cp-no-print">Imprimir / salvar PDF</button><h3>Histórico</h3>'+o.history.map(h=>'<p>'+esc(cpProdStates[h.status])+' · '+esc(teamDate(h.date))+'</p>').join('');
+        html+='</div>'+(Array.isArray(o.technical)?'<h3>Lista técnica vinculada</h3>'+cpTechList(o.technical,false)+(active?'<div class="cp-actions cp-no-print">'+o.technical.map((r,i)=>r.kind==='perfil'?'<button class="pill" data-tech-cut="'+i+'">Carregar '+esc(r.name)+'</button>':'').join('')+'</div><p class="dim">Confira se a peça já foi cortada antes de confirmar.</p>':''):'')+'<h3>Lotes confirmados</h3>'+(o.batches.length?o.batches.map((b,i)=>'<div class="card cp-cut-bar" style="padding:12px;margin:8px 0"><b>Lote '+(i+1)+' · '+esc(b.label)+'</b><p>'+esc(b.machining)+'</p><p>'+b.plan.bars+' barra(s) novas · '+b.plan.scraps+' sobra(s) usada(s)</p>'+cpProdBins(b.plan)+'<p>Confirmado: '+esc(teamDate(b.date))+'</p></div>').join(''):'<p>Nenhum corte confirmado.</p>')+'<button id="op-print" class="pill cp-no-print">Imprimir / salvar PDF</button><h3>Histórico</h3>'+o.history.map(h=>'<p>'+esc(cpProdStates[h.status])+' · '+esc(teamDate(h.date))+'</p>').join('');
         app.innerHTML=html;document.getElementById('op-back').onclick=()=>{cpProdOpen=null;cpProduction();};document.getElementById('op-print').onclick=()=>window.print();
         if(!active)return;
+        cpTechLoadCut(o);
         document.getElementById('op-status').value=o.status;
         cpBizSubmit('op-state',()=>{cpProdGuard();var next=cpBizText('op-status');if(!Object.hasOwn(cpProdStates,next))throw Error('Situação inválida.');if(next===o.status)return;if(['concluida','cancelada'].includes(next)&&!confirm('Encerrar esta ordem? Os cortes já registrados não serão estornados.'))return;o.status=next;o.history.push({status:next,date:new Date().toISOString()});save();cpProduction();});
         if(!profiles.length){document.getElementById('op-profiles').onclick=()=>setTab('profiles');return;}
@@ -2556,7 +2559,12 @@
       }
       ['Production','Profiles','Scraps'].forEach((name,i)=>{document.getElementById('cloud'+name).onclick=()=>{if(cpBizReady()){if(name==='Production')cpProdOpen=null;setTab(['production','profiles','scraps'][i]);}};});
 
-      // CPVIDROS V3.6: equipe e setores
+
+      function cpTechFormula(raw,L,A){
+ const s=String(raw).trim().toUpperCase().replace(/\s/g,'').replace(/,/g,'.');
+ const num='\\d+(?:\\.\\d{1,3})?';
+ if(!Number.isFinite(L)||!Number.isFinite(A)||L<=0||A<=0)throw Error('Medidas inválidas.');
+ let value,m;const fixed=new RegExp('^'+num+'
       var cloudRole=null, teamTimer=null, teamChecking=false, teamSerial=0, teamBusy=false;
       var sectorNames={comercial:'Comercial',producao:'Produção',instalacao:'Instalação'};
       var roleNames={owner:'Proprietário',admin:'Administrador',member:'Funcionário'};
@@ -2798,7 +2806,1508 @@
         if(!Array.isArray(state.quotes)||!Array.isArray(state.cash))throw new Error('Formato de dados incompatível.');
         if(!Array.isArray(state.products))state.products=[];
         if(!Array.isArray(state.projects))state.projects=[];
-        ['stockItems','stockMoves','suppliers','temperaOrders','profiles','productionOrders','cutScraps','scrapHistory'].forEach(k=>{if(!Array.isArray(state[k]))state[k]=[];});
+        ['stockItems','stockMoves','suppliers','temperaOrders','profiles','productionOrders','cutScraps','scrapHistory','techModels','techCalculations'].forEach(k=>{if(!Array.isArray(state[k]))state[k]=[];});
+        if(typeof state.pixKey!=='string')state.pixKey='';
+        function nextId(list){return list.reduce(function(m,v){return Math.max(m,Number(v.id)||0);},0)+1;}
+        ['Quote','Cash','Product','Project'].forEach(function(k){var field=k==='Cash'?'cash':k.toLowerCase()+'s';state['next'+k]=Math.max(Number(state['next'+k])||1,nextId(state[field]));});
+        var items=state.quotes.reduce(function(all,q){return all.concat(Array.isArray(q.items)?q.items:[]);},[]);
+        state.nextItem=Math.max(Number(state.nextItem)||1,nextId(items));
+        return state;
+      }
+      async function cloudRead(allowLocalImport){
+        var rows=await cloudRequest(cloudPath()+'&select=payload,updated_at');
+        if(!Array.isArray(rows)||rows.length>1)throw new Error('Resposta inesperada do banco online.');
+        var row=rows[0],remote=row&&row.payload;
+        var empty=!row||(remote&&typeof remote==='object'&&!Array.isArray(remote)&&Object.keys(remote).length===0);
+        if(!empty&&(!remote||!Array.isArray(remote.quotes)||!Array.isArray(remote.cash)))throw new Error('Formato de dados online incompatível. Nenhum dado foi substituído.');
+        cloudVersion=row?row.updated_at:null;
+        cloudEmpty=empty;
+        var local=empty?cloudLegacy():null;
+        var migrate=!!(allowLocalImport&&local&&confirm('O banco online está vazio. Importar os dados deste navegador para a empresa CPVIDROS? A cópia local original será preservada.'));
+        if(empty){DB=migrate?local:cloudNormalize({});}else{DB=cloudNormalize(remote);}
+        ensureProducts(true);
+        render();cloudStatus.textContent=empty?(local?'Online — dados antigos disponíveis para recuperação':'Online — banco vazio; importe uma cópia se necessário'):'Online — dados carregados';
+        cloudRecoveryVisibility();
+        if(migrate){cloudDirty=true;await cloudWrite();}
+      }
+      async function cloudWrite(){
+        if(cloudBusy||!cloudSession||!teamAdmin()||!cloudDirty||cloudConflict)return;
+        if(!navigator.onLine){cloudStatus.textContent='Offline — alterações pendentes nesta sessão. Exporte uma cópia se precisar fechar.';return;}
+        cloudBusy=true; cloudDirty=false; cloudStatus.textContent='Salvando…';
+        try{
+          var stamp=new Date().toISOString(), data={payload:JSON.parse(JSON.stringify(DB)),updated_at:stamp,updated_by:cloudSession.user.id};
+          var rows=cloudVersion?await cloudRequest(cloudPath()+'&updated_at=eq.'+encodeURIComponent(cloudVersion),'PATCH',data,{'Prefer':'return=representation'}):await cloudRequest('/rest/v1/cpvidros_app_state','POST',Object.assign({organization_id:cloudOrg},data),{'Prefer':'return=representation'});
+          if(!Array.isArray(rows)||rows.length!==1){cloudSetConflict();cloudBusy=false;return;}
+          cloudVersion=rows[0].updated_at; cloudEmpty=false; cloudRecoveryVisibility(); cloudStatus.textContent='Salvo online — '+new Date().toLocaleTimeString('pt-BR');
+        }catch(e){if(e.code==='23505'){cloudSetConflict();}else{cloudDirty=true;cloudStatus.textContent=e.message+' Dados ainda não enviados. Nova tentativa automática; exporte uma cópia antes de fechar.';}cloudBusy=false;return;}
+        cloudBusy=false;if(cloudDirty)cloudWrite();
+      }
+      document.getElementById('cloudLogin').addEventListener('submit',async function(e){e.preventDefault();var b=this.querySelector('button');b.disabled=true;cloudMessage.textContent='Conectando…';try{
+        cloudSession=await cloudRequest('/auth/v1/token?grant_type=password','POST',{email:document.getElementById('cloudEmail').value.trim(),password:document.getElementById('cloudPassword').value});
+        var memberPath='/rest/v1/cpvidros_members?select=organization_id,role&user_id=eq.'+encodeURIComponent(cloudSession.user.id);var members=await cloudRequest(memberPath);if(Array.isArray(members)&&members.length===0){var inviteCode=prompt('Informe o código de convite individual enviado pelo proprietário.');if(!inviteCode)throw new Error('Código de convite necessário.');var activated=await teamRpc('cpvidros_claim_invite_code',{p_code:inviteCode.trim()});if(!activated)throw new Error('Código inválido, vencido ou e-mail não confirmado.');members=await cloudRequest(memberPath);}
+        if(!Array.isArray(members)||members.length!==1||!roleNames[members[0].role])throw new Error('Acesso à empresa não autorizado. Solicite autorização ao proprietário e confirme seu e-mail.');cloudOrg=members[0].organization_id;cloudRole=members[0].role;if(teamAdmin())await cloudRead(true);teamSetIdentity();document.getElementById('cloudPassword').value='';document.getElementById('cloudGate').hidden=true;document.body.classList.add('cloud-ready');if(teamAdmin())cloudStartSync();else cloudConnectionLabel();teamStart();
+      }catch(e){cloudSession=null;cloudRole=null;cloudMessage.textContent=e.message;}finally{b.disabled=false;}});
+      cloudRecoverLocal.onclick=async function(){
+        if(!cloudSession||cloudBusy||cloudDirty||!cloudEmpty)return;
+        var local=cloudLegacy();if(!local){cloudRecoveryVisibility();return;}
+        if(!confirm('Recuperar '+local.quotes.length+' orçamento(s) deste aparelho para o banco online vazio? A cópia original será preservada.'))return;
+        cloudBusy=true;
+        try{
+          var rows=await cloudRequest(cloudPath()+'&select=payload,updated_at');
+          if(!Array.isArray(rows)||rows.length>1)throw new Error('Resposta inesperada do banco.');
+          var row=rows[0];
+          if(row&&(!row.payload||typeof row.payload!=='object'||Array.isArray(row.payload)||Object.keys(row.payload).length)){cloudEmpty=false;cloudRecoveryVisibility();throw new Error('O banco já contém dados. Sincronize antes de continuar; nada foi substituído.');}
+          if(cloudDirty)throw new Error('Há alterações em andamento. Sincronize antes de recuperar.');
+          if(DB.quotes.length||DB.cash.length||DB.products.length||DB.projects.length||DB.pixKey)throw new Error('Existem dados na tela. Exporte uma cópia antes de recuperar.');
+          cloudVersion=row?row.updated_at:null;DB=local;ensureProducts(true);render();cloudDirty=true;
+        }catch(e){cloudStatus.textContent=e.message;return;}finally{cloudBusy=false;}
+        await cloudWrite();
+      };
+      document.getElementById('cloudSync').onclick=async function(){if(!cloudSession||cloudBusy)return;if(cloudConflict){alert('Exporte uma cópia e use Resolver conflito.');return;}if(!navigator.onLine){alert('Sem conexão. A sincronização será retomada quando a internet voltar.');return;}await cloudTick(true);};
+      document.getElementById('cloudExit').onclick=async function(){if(cloudBusy||cloudDirty){alert('Sincronize os dados antes de sair.');return;}cloudSocketStop();clearInterval(cloudPoll);clearInterval(teamTimer);cloudPoll=null;try{await cloudRequest('/auth/v1/logout','POST');}catch(e){}location.reload();};
+
+      // Recuperação de senha: tokens somente em memória; nenhum dado comercial é alterado.
+      var recoveryToken=null, passwordMode=null, passwordBusy=false;
+      var gate=document.getElementById('cloudGate'), loginForm=document.getElementById('cloudLogin'), passwordForm=document.getElementById('passwordForm'), passwordMessage=document.getElementById('passwordMessage');
+      var resetRedirect='https://cpvidrosv3projetostecnicos.vercel.app/';
+      function showPassword(mode){
+        passwordMode=mode; gate.hidden=false; loginForm.hidden=true; passwordForm.hidden=false;
+        passwordForm.reset(); passwordMessage.textContent='';
+        document.getElementById('passwordInfo').textContent=mode==='recovery'?'Crie uma nova senha para sua conta.':'Altere a senha da conta conectada.';
+      }
+      function closePassword(){
+        passwordForm.reset();passwordMessage.textContent='';passwordForm.hidden=true;loginForm.hidden=false;
+        recoveryToken=null;passwordMode=null;gate.hidden=!!cloudSession;
+      }
+      function authMessage(e){
+        if(e.code==='reauthentication_needed'||e.code==='reauthentication_not_valid'||e.code==='session_expired'||e.code==='session_not_found')return 'Sua sessão precisa ser confirmada. Use Esqueci minha senha para receber um novo link.';
+        return e.message||'Não foi possível concluir. Tente novamente.';
+      }
+      document.getElementById('cloudForgot').onclick=async function(){
+        var email=document.getElementById('cloudEmail'), b=this;
+        if(!email.value.trim()||!email.checkValidity()){cloudMessage.textContent='Informe seu e-mail cadastrado acima.';email.focus();return;}
+        b.disabled=true;cloudMessage.textContent='Solicitando link de recuperação…';
+        try{
+          await cloudRequest('/auth/v1/recover?redirect_to='+encodeURIComponent(resetRedirect),'POST',{email:email.value.trim()});
+          cloudMessage.textContent='Se o e-mail estiver cadastrado, você receberá um link. Confira também a caixa de spam.';
+        }catch(e){cloudMessage.textContent=authMessage(e);}finally{b.disabled=false;}
+      };
+      document.getElementById('cloudChange').onclick=function(){if(cloudSession)showPassword('change');};
+      document.getElementById('cancelPassword').onclick=function(){if(!passwordBusy)closePassword();};
+      passwordForm.onsubmit=async function(e){
+        e.preventDefault();if(passwordBusy)return;
+        var a=document.getElementById('newPassword').value,b=document.getElementById('confirmPassword').value;
+        if(a.length<8||a!==b){passwordMessage.textContent='Use pelo menos 8 caracteres e confirme a mesma senha.';return;}
+        var token=passwordMode==='recovery'?recoveryToken:cloudSession&&cloudSession.access_token;
+        if(!token){passwordMessage.textContent='Sessão inválida. Solicite outro link.';return;}
+        var submit=this.querySelector('button[type="submit"]');passwordBusy=true;submit.disabled=true;passwordMessage.textContent='Atualizando senha…';
+        try{
+          await cloudRequest('/auth/v1/user','PUT',{password:a},{Authorization:'Bearer '+token});
+          var wasRecovery=passwordMode==='recovery';closePassword();
+          if(wasRecovery){cloudMessage.textContent='Senha alterada. Entre com seu e-mail e a nova senha.';}
+          else {alert('Senha alterada com sucesso. Guarde sua nova senha em local seguro.');}
+        }catch(e){passwordMessage.textContent=authMessage(e);}finally{passwordBusy=false;submit.disabled=false;}
+      };
+      (async function handleRecovery(){
+        var hash=new URLSearchParams(location.hash.slice(1)), query=new URLSearchParams(location.search);
+        var isRecovery=hash.get('type')==='recovery'||query.get('type')==='recovery';
+        var token=hash.get('access_token'), tokenHash=query.get('token_hash');
+        var error=hash.get('error')||query.get('error');
+        if(!isRecovery&&!error){if(hash.get('type')==='signup'||hash.get('type')==='email'||query.get('type')==='signup'){history.replaceState(null,'',location.pathname);cloudMessage.textContent='E-mail confirmado. Entre com sua conta.';}return;}
+        // Remover credenciais do endereço antes de qualquer nova operação.
+        history.replaceState(null,'',location.pathname);
+        if(error){cloudMessage.textContent='Link inválido ou expirado. Solicite outro em Esqueci minha senha.';return;}
+        try{
+          if(!token&&tokenHash){var verified=await cloudRequest('/auth/v1/verify','POST',{token_hash:tokenHash,type:'recovery'});token=verified&&verified.access_token;}
+          if(!token)throw new Error('Link incompleto. Solicite uma nova recuperação.');
+          recoveryToken=token;showPassword('recovery');
+        }catch(e){cloudMessage.textContent=authMessage(e);}
+      })();
+
+      window.addEventListener('beforeunload',function(e){if(cloudDirty||cloudBusy){e.preventDefault();e.returnValue='';}});
+    </script>
+  </body>
+</html>
+),simple=new RegExp('^([LA])(?:([+-])('+num+'))?
+      var cloudRole=null, teamTimer=null, teamChecking=false, teamSerial=0, teamBusy=false;
+      var sectorNames={comercial:'Comercial',producao:'Produção',instalacao:'Instalação'};
+      var roleNames={owner:'Proprietário',admin:'Administrador',member:'Funcionário'};
+      var taskStatuses={recebido:'Recebido',andamento:'Em andamento',impedido:'Impedido',concluido:'Concluído'};
+      function teamAdmin(){return cloudRole==='owner'||cloudRole==='admin';}
+      function teamUrl(table){return '/rest/v1/'+table+'?organization_id=eq.'+encodeURIComponent(cloudOrg);}
+      function teamRpc(name,args){return cloudRequest('/rest/v1/rpc/'+name,'POST',args);}
+      function teamDate(value){return value?new Date(value).toLocaleString('pt-BR'):'—';}
+      function teamSectorText(sectors){return (sectors||[]).map(function(s){return sectorNames[s]||s;}).join(', ')||'Nenhum';}
+      function teamCheckboxes(selected){return Object.keys(sectorNames).map(function(s){return '<label style="display:block;padding:6px"><input type="checkbox" name="team-sector" value="'+s+'" '+((selected||[]).includes(s)?'checked':'')+'> '+sectorNames[s]+'</label>';}).join('');}
+      function teamOptions(values,selected){return Object.keys(values).map(function(k){return '<option value="'+esc(k)+'" '+(k===selected?'selected':'')+'>'+esc(values[k])+'</option>';}).join('');}
+      function teamSetIdentity(){
+        document.body.classList.toggle('employee-mode',!teamAdmin());
+        document.getElementById('cloudRoleLabel').textContent=roleNames[cloudRole]||'';
+        document.getElementById('cloudTeam').hidden=!teamAdmin();
+        if(!teamAdmin()){DB=cloudNormalize({});draft=null;projectDraft=null;cloudDirty=false;cloudStatus.textContent='Acesso aos setores';setTab('sectors');}
+      }
+      async function teamCheckAccess(){
+        if(!cloudSession||teamChecking||!navigator.onLine)return;
+        teamChecking=true;
+        try{
+          var list=await cloudRequest('/rest/v1/cpvidros_members?select=organization_id,role&user_id=eq.'+encodeURIComponent(cloudSession.user.id));
+          if(!Array.isArray(list)||list.length!==1||list[0].organization_id!==cloudOrg||list[0].role!==cloudRole){
+            cloudSocketStop();clearInterval(cloudPoll);clearInterval(teamTimer);cloudSession=null;cloudDirty=false;cloudBusy=false;DB=cloudNormalize({});app.innerHTML='';
+            alert('Seu acesso foi alterado. Entre novamente.');location.reload();
+          }
+        }catch(e){if(!teamAdmin())cloudStatus.textContent='Acesso: conexão pendente';}
+        finally{teamChecking=false;}
+      }
+      function teamStart(){
+        if(!teamTimer)teamTimer=setInterval(teamCheckAccess,10000);
+        window.addEventListener('online',teamCheckAccess);window.addEventListener('focus',teamCheckAccess);
+      }
+      document.getElementById('cloudTeam').onclick=function(){if(teamAdmin())setTab('team');};
+      document.getElementById('cloudSectors').onclick=function(){if(cloudSession)setTab('sectors');};
+      document.getElementById('cloudRegister').onclick=async function(){
+        var email=document.getElementById('cloudEmail'),pw=document.getElementById('cloudPassword'),btn=this;
+        if(!email.value.trim()||!email.checkValidity()||pw.value.length<8){cloudMessage.textContent='Informe o e-mail autorizado pelo proprietário e uma senha com pelo menos 8 caracteres.';return;}
+        if(!confirm('Criar conta individual? O acesso à empresa depende da autorização do proprietário.'))return;
+        btn.disabled=true;
+        try{await cloudRequest('/auth/v1/signup?redirect_to='+encodeURIComponent(location.origin+'/'),'POST',{email:email.value.trim(),password:pw.value});pw.value='';cloudMessage.textContent='Conta solicitada. Confirme o e-mail recebido e depois entre. Se já tem conta, use Entrar ou Esqueci minha senha.';}
+        catch(e){cloudMessage.textContent=e.message;}finally{btn.disabled=false;}
+      };
+      function teamPanel(){
+        if(!teamAdmin()){setTab('sectors');return;}
+        var seq=++teamSerial;app.innerHTML='<h2>Equipe e administração</h2><p>Carregando…</p>';
+        (async function(){try{
+          var d=await Promise.all([teamRpc('cpvidros_team_directory',{p_org:cloudOrg}),cloudRequest(teamUrl('cpvidros_team_invites')+'&select=email,display_name,role,sectors,created_at,invite_code&order=created_at.desc'),cloudRequest(teamUrl('cpvidros_team_audit')+'&select=actor_id,action,subject,occurred_at&order=occurred_at.desc&limit=50'),cloudRequest(teamUrl('cpvidros_change_audit')+'&select=actor_id,operation,occurred_at&order=occurred_at.desc&limit=50'),cloudRequest(teamUrl('cpvidros_state_backups')+'&select=id,captured_at&order=captured_at.desc&limit=30')]);
+          if(seq!==teamSerial||ui.tab!=='team'||!teamAdmin())return;
+          var people=d[0],invites=d[1],events=d[2],writes=d[3],backups=d[4],owner=cloudRole==='owner',byId={};
+          people.forEach(function(p){byId[p.user_id]=p.name||p.email;});
+          var html='<h2>Equipe e administração</h2><p>'+people.length+' usuário(s) ativo(s) · '+invites.length+' autorização(ões) pendente(s)</p>';
+          if(owner)html+='<form id="team-form" class="card stack" style="padding:14px"><h3 id="team-form-title">Autorizar funcionário</h3><label class="field">Nome<input id="team-name" class="input" required maxlength="120"></label><label class="field">E-mail<input id="team-email" class="input" type="email" required maxlength="254"></label><label class="field">Perfil<select id="team-role" class="input">'+teamOptions({member:roleNames.member,admin:roleNames.admin},'member')+'</select></label><div id="team-sector-box">'+teamCheckboxes([])+'</div><p class="dim">Funcionário: tarefas dos setores. Administrador: acesso comercial, financeiro e a todos os setores. Somente o proprietário altera usuários.</p><button class="btn-accent">Salvar autorização</button><button id="team-reset" type="button" class="pill" hidden>Cancelar edição</button><p id="team-msg" role="status"></p></form><p class="dim">Envie o endereço do aplicativo e o código individual ao funcionário, em particular. Ele usa Criar conta, confirma o e-mail, entra e informa o código. A autorização vence em 30 dias; não envia convite por e-mail automaticamente.</p>';
+          html+='<h3>Usuários ativos</h3>'+people.map(function(p,i){return '<div class="card stack-sm" style="padding:12px;margin:8px 0"><b>'+esc(p.name||p.email)+'</b><span>'+esc(p.email||'')+'</span><span>'+esc(roleNames[p.role]||p.role)+' · '+esc(teamSectorText(p.sectors))+'</span>'+(owner&&p.role!=='owner'?'<div class="row"><button class="pill" data-team-edit="'+i+'">Editar</button><button class="pill" data-team-revoke="'+i+'">Revogar acesso</button></div>':'')+'</div>';}).join('');
+          html+='<h3>Autorizações pendentes</h3>'+(invites.length?invites.map(function(p,i){return '<div class="card stack-sm" style="padding:12px;margin:8px 0"><b>'+esc(p.display_name)+'</b><span>'+esc(p.email)+' · '+esc(roleNames[p.role])+'</span><span>'+esc(teamSectorText(p.sectors))+'</span><span class="dim">'+esc(teamDate(p.created_at))+'</span>'+(owner?'<button class="pill" data-team-code="'+i+'">Copiar código de convite</button><button class="pill" data-team-cancel="'+i+'">Cancelar autorização</button>':'')+'</div>';}).join(''):'<p class="dim">Nenhuma autorização pendente.</p>');
+          var combined=events.map(function(a){return {who:a.actor_id,action:({invite:'Autorização',edit:'Permissões alteradas',revoke:'Acesso revogado',cancel_invite:'Autorização cancelada',claim:'Conta ativada',task_create:'Tarefa criada',task_close:'Tarefa encerrada',task_reopen:'Tarefa reaberta'})[a.action]||a.action,subject:a.subject,date:a.occurred_at};}).concat(writes.map(function(a){return {who:a.actor_id,action:'Dados comerciais '+a.operation,subject:'',date:a.occurred_at};})).sort(function(a,b){return String(b.date).localeCompare(String(a.date));}).slice(0,50);
+          html+='<h3>Histórico administrativo</h3>'+(combined.length?combined.map(function(a){return '<div class="card" style="padding:10px;margin:6px 0"><b>'+esc(a.action)+'</b><p class="dim">'+esc(byId[a.who]||a.who)+' · '+esc(teamDate(a.date))+'</p><p>'+esc(a.subject||'')+'</p></div>';}).join(''):'<p>Nenhum registro.</p>');
+          html+='<h3>Backups online</h3>'+(backups.length?backups.map(function(b,i){return '<div class="card row" style="padding:10px;margin:6px 0"><span class="grow">'+esc(teamDate(b.captured_at))+'</span><button class="pill" data-team-backup="'+i+'">Baixar</button></div>';}).join(''):'<p>Nenhum backup anterior.</p>')+'<button id="team-refresh" class="pill">Atualizar painel</button>';
+          app.innerHTML=html;var editing=null;
+          function resetForm(){editing=null;document.getElementById('team-form').reset();document.getElementById('team-email').disabled=false;document.getElementById('team-sector-box').innerHTML=teamCheckboxes([]);document.getElementById('team-form-title').textContent='Autorizar funcionário';document.getElementById('team-reset').hidden=true;}
+          async function manage(action,p){if(teamBusy)return;teamBusy=true;try{await teamRpc('cpvidros_team_manage',{p_org:cloudOrg,p_action:action,p_email:p.email||null,p_name:p.name||null,p_role:p.role||null,p_sectors:p.sectors||null,p_user:p.user_id||null});if(ui.tab==='team')teamPanel();}catch(e){alert(e.message);}finally{teamBusy=false;}}
+          if(owner){
+            document.getElementById('team-reset').onclick=resetForm;
+            document.getElementById('team-form').onsubmit=function(e){e.preventDefault();var p={email:document.getElementById('team-email').value.trim(),name:document.getElementById('team-name').value.trim(),role:document.getElementById('team-role').value,sectors:Array.from(app.querySelectorAll('input[name="team-sector"]:checked')).map(function(x){return x.value;}),user_id:editing&&editing.user_id};if(p.role==='member'&&!p.sectors.length){document.getElementById('team-msg').textContent='Escolha pelo menos um setor.';return;}if(p.role==='admin'&&!confirm('Administrador terá acesso ao financeiro e todos os setores. Confirma?'))return;manage(editing?'edit':'invite',p);};
+            app.querySelectorAll('[data-team-edit]').forEach(function(b){b.onclick=function(){editing=people[Number(b.dataset.teamEdit)];document.getElementById('team-form-title').textContent='Editar acesso';document.getElementById('team-name').value=editing.name;document.getElementById('team-email').value=editing.email;document.getElementById('team-email').disabled=true;document.getElementById('team-role').value=editing.role;document.getElementById('team-sector-box').innerHTML=teamCheckboxes(editing.sectors);document.getElementById('team-reset').hidden=false;document.getElementById('team-form').scrollIntoView({behavior:'smooth'});};});
+            app.querySelectorAll('[data-team-revoke]').forEach(function(b){b.onclick=function(){var p=people[Number(b.dataset.teamRevoke)];if(confirm('Revogar acesso de '+p.name+'? O histórico será preservado.'))manage('revoke',p);};});
+            app.querySelectorAll('[data-team-code]').forEach(function(b){b.onclick=async function(){var code=invites[Number(b.dataset.teamCode)].invite_code;try{await navigator.clipboard.writeText(code);alert('Código copiado. Envie somente ao funcionário autorizado.');}catch(e){prompt('Copie o código individual:',code);}};});
+            app.querySelectorAll('[data-team-cancel]').forEach(function(b){b.onclick=function(){var p=invites[Number(b.dataset.teamCancel)];if(confirm('Cancelar autorização de '+p.email+'?'))manage('cancel_invite',p);};});
+          }
+          app.querySelectorAll('[data-team-backup]').forEach(function(b){b.onclick=async function(){try{var backup=backups[Number(b.dataset.teamBackup)],rows=await cloudRequest(teamUrl('cpvidros_state_backups')+'&id=eq.'+encodeURIComponent(backup.id)+'&select=payload');if(!rows.length)throw Error('Cópia indisponível.');var url=URL.createObjectURL(new Blob([JSON.stringify(rows[0].payload,null,2)],{type:'application/json'})),a=document.createElement('a');a.href=url;a.download='cpvidros-backup-'+backup.id+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(url);},2000);}catch(e){alert(e.message);}};});
+          document.getElementById('team-refresh').onclick=function(){if(confirm('Atualizar painel? Alterações não salvas serão descartadas.'))teamPanel();};
+        }catch(e){if(seq===teamSerial&&ui.tab==='team'){app.innerHTML='<h2>Equipe</h2><p class="err">'+esc(e.message)+'</p><button id="team-retry" class="pill">Tentar novamente</button>';document.getElementById('team-retry').onclick=teamPanel;}}})();
+      }
+      function sectorPanel(){
+        var seq=++teamSerial;app.innerHTML='<h2>Setores e tarefas</h2><p>Carregando…</p>';
+        (async function(){try{
+          var d=await Promise.all([cloudRequest(teamUrl('cpvidros_sector_tasks')+'&select=id,sector,title,description,due_date,closed,created_at,cpvidros_sector_updates(actor_id,status,note,created_at)&order=created_at.desc&limit=100'),cloudRequest(teamUrl('cpvidros_sector_access')+'&select=sector&user_id=eq.'+encodeURIComponent(cloudSession.user.id)),teamAdmin()?teamRpc('cpvidros_team_directory',{p_org:cloudOrg}):Promise.resolve([])]);
+          if(seq!==teamSerial||ui.tab!=='sectors'||!cloudSession)return;
+          var tasks=d[0],sectors=d[1].map(function(a){return a.sector;}),names={},admin=teamAdmin();d[2].forEach(function(p){names[p.user_id]=p.name;});
+          var html='<h2>Setores e tarefas</h2><p class="dim">'+(admin?'Todos os setores':esc(teamSectorText(sectors)))+' · '+tasks.length+' tarefa(s)</p>';
+          if(admin)html+='<form id="task-new" class="card stack" style="padding:12px"><h3>Nova tarefa</h3><label class="field">Setor<select id="task-sector" class="input">'+teamOptions(sectorNames,'comercial')+'</select></label><label class="field">Título<input id="task-title" class="input" maxlength="160" required></label><label class="field">Descrição / medidas<textarea id="task-description" class="input" maxlength="3000"></textarea></label><label class="field">Prazo<input id="task-due" class="input" type="date"></label><button class="btn-accent">Criar tarefa</button></form>';
+          Object.keys(sectorNames).filter(function(s){return admin||sectors.includes(s);}).forEach(function(s){
+            html+='<h3>'+sectorNames[s]+'</h3>';var items=tasks.filter(function(t){return t.sector===s;});
+            html+=items.length?items.map(function(t){var i=tasks.indexOf(t),updates=(t.cpvidros_sector_updates||[]).slice().sort(function(a,b){return String(b.created_at).localeCompare(String(a.created_at));});
+              return '<div class="card stack-sm" style="padding:12px;margin:8px 0"><strong>'+esc(t.title)+'</strong><p style="white-space:pre-wrap">'+esc(t.description||'')+'</p><span>Prazo: '+esc(t.due_date||'Sem prazo')+' · '+esc(t.closed?'Encerrada':updates.length?taskStatuses[updates[0].status]:'Aguardando')+'</span>'+(!t.closed?'<form class="stack-sm" data-task-update="'+i+'"><label class="field">Andamento<select class="input" name="status">'+teamOptions(taskStatuses,'andamento')+'</select></label><label class="field">Observação<textarea class="input" name="note" maxlength="2000"></textarea></label><button class="btn-accent">Registrar andamento</button></form>':'')+(admin?'<button class="pill" data-task-close="'+i+'">'+(t.closed?'Reabrir':'Encerrar tarefa')+'</button>':'')+'<details><summary>Histórico ('+updates.length+')</summary>'+updates.map(function(u){return '<p style="white-space:pre-wrap"><b>'+esc(taskStatuses[u.status]||u.status)+'</b> · '+esc(names[u.actor_id]||(u.actor_id===cloudSession.user.id?'Eu':'Funcionário'))+' · '+esc(teamDate(u.created_at))+'<br>'+esc(u.note||'')+'</p>';}).join('')+'</details></div>';}).join(''):'<p>Nenhuma tarefa cadastrada.</p>';
+          });
+          html+='<button class="pill" id="sector-refresh">Atualizar tarefas</button>';app.innerHTML=html;
+          async function taskAction(path,method,body){if(teamBusy)return;teamBusy=true;try{var rows=await cloudRequest(path,method,body,{'Prefer':'return=representation'});if(!Array.isArray(rows)||rows.length!==1)throw Error('A tarefa não foi confirmada pelo banco. Atualize a lista antes de tentar novamente.');if(ui.tab==='sectors')sectorPanel();}catch(e){alert(e.message);}finally{teamBusy=false;}}
+          var form=document.getElementById('task-new');if(form)form.onsubmit=function(e){e.preventDefault();taskAction('/rest/v1/cpvidros_sector_tasks','POST',{organization_id:cloudOrg,sector:document.getElementById('task-sector').value,title:document.getElementById('task-title').value.trim(),description:document.getElementById('task-description').value,due_date:document.getElementById('task-due').value||null});};
+          app.querySelectorAll('[data-task-update]').forEach(function(form){form.onsubmit=function(e){e.preventDefault();var t=tasks[Number(form.dataset.taskUpdate)];taskAction('/rest/v1/cpvidros_sector_updates','POST',{task_id:t.id,status:form.elements.status.value,note:form.elements.note.value});};});
+          app.querySelectorAll('[data-task-close]').forEach(function(b){b.onclick=function(){var t=tasks[Number(b.dataset.taskClose)];if(confirm((t.closed?'Reabrir':'Encerrar')+' esta tarefa?'))taskAction(teamUrl('cpvidros_sector_tasks')+'&id=eq.'+encodeURIComponent(t.id),'PATCH',{closed:!t.closed});};});
+          document.getElementById('sector-refresh').onclick=function(){if(confirm('Atualizar tarefas? Observações não enviadas serão descartadas.'))sectorPanel();};
+        }catch(e){if(seq===teamSerial&&ui.tab==='sectors'){app.innerHTML='<h2>Setores</h2><p class="err">'+esc(e.message)+'</p><button id="sector-retry" class="pill">Tentar novamente</button>';document.getElementById('sector-retry').onclick=sectorPanel;}}})();
+      }
+
+
+      // V3.2.3: Realtime autenticado + consulta de reserva, sem sobrescrever rascunhos.
+      var cloudSocket=null, cloudJoined=false, cloudJoinRef=null, cloudRef=0, cloudHeartbeat=null, cloudHeartbeatRef=null, cloudPoll=null, cloudReconnect=null, cloudJoinTimeout=null;
+      var cloudConflict=false, cloudEditNode=null, cloudEditEpoch=0, cloudMutationEpoch=0, cloudLastPoll=0;
+      var cloudConnection=document.getElementById('cloudConnection'), cloudResolve=document.getElementById('cloudResolve');
+      function cloudConnectionLabel(){
+        cloudConnection.textContent=!navigator.onLine?'Offline':cloudJoined?'Realtime conectado':'Online · verificando atualizações';
+      }
+      function cloudEditProtected(){
+        return (ui.tab==='quotes'&&(ui.view.kind==='new'||ui.view.kind==='edit')) ||
+          (ui.tab==='receivable'&&(ui.recvEditId!=null||(typeof recvUi!=='undefined'&&recvUi.pixTouched))) ||
+          (ui.tab==='projects'&&!!projectDraft) ||
+          (ui.tab==='cut') ||
+          (ui.tab==='cash'&&!!(cashForm.description||cashForm.amount||cashForm.confirmDeleteId!=null)) ||
+          !!(cloudEditNode&&app.contains(cloudEditNode)) ||
+          !!(document.activeElement&&app.contains(document.activeElement)&&document.activeElement.matches('input,textarea,select,[contenteditable=true]'));
+      }
+      function cloudMarkEdit(e){
+        if(!e.target.matches('input,textarea,select,[contenteditable=true]'))return;
+        cloudEditEpoch++;
+        cloudEditNode=e.target;
+      }
+      app.addEventListener('input',cloudMarkEdit,true);
+      app.addEventListener('change',cloudMarkEdit,true);
+      function cloudSetConflict(){
+        cloudConflict=true; cloudDirty=true; cloudResolve.hidden=false;
+        cloudStatus.textContent='Conflito: outra sessão alterou os dados. Exporte uma cópia e resolva antes de sincronizar.';
+      }
+      function cloudApplyRemote(row){
+        if(!row||!row.payload||!Array.isArray(row.payload.quotes)||!Array.isArray(row.payload.cash))throw new Error('Dados online incompatíveis. Nenhum dado foi substituído.');
+        DB=cloudNormalize(row.payload); cloudVersion=row.updated_at; cloudEmpty=false;
+        ensureProducts(true); if(ui.tab!=='team'&&ui.tab!=='sectors')render(); cloudRecoveryVisibility();
+        cloudStatus.textContent='Atualizado online — '+new Date().toLocaleTimeString('pt-BR');
+      }
+      async function cloudTick(force){
+        if(!cloudSession||!teamAdmin()||!cloudOrg||cloudBusy||cloudConflict||!navigator.onLine)return;
+        if(cloudDirty){await cloudWrite();return;}
+        if(document.hidden&&!force)return;
+        if(!force&&Date.now()-cloudLastPoll<9000)return;
+        cloudLastPoll=Date.now(); cloudBusy=true;
+        var epoch=cloudEditEpoch, org=cloudOrg;
+        try{
+          var meta=await cloudRequest(cloudPath()+'&select=updated_at');
+          if(!cloudSession||cloudOrg!==org||cloudDirty)return;
+          if(!Array.isArray(meta)||meta.length>1)throw new Error('Resposta inesperada do banco.');
+          if(!meta.length||meta[0].updated_at===cloudVersion)return;
+          if(cloudEditProtected()||epoch!==cloudEditEpoch){cloudStatus.textContent='Atualização disponível. Salve ou feche o formulário para sincronizar.';return;}
+          var rows=await cloudRequest(cloudPath()+'&select=payload,updated_at');
+          if(!cloudSession||cloudOrg!==org||cloudDirty||cloudEditProtected()||epoch!==cloudEditEpoch)return;
+          if(!Array.isArray(rows)||rows.length!==1)throw new Error('Resposta inesperada do banco.');
+          cloudApplyRemote(rows[0]);
+        }catch(e){if(!cloudDirty)cloudStatus.textContent='Sincronização pendente: '+e.message;}
+        finally{cloudBusy=false;if(cloudDirty&&!cloudConflict&&navigator.onLine)cloudWrite();}
+      }
+      function cloudSend(topic,event,payload,ref,joinRef){
+        if(!cloudSocket||cloudSocket.readyState!==1)return false;
+        try{cloudSocket.send(JSON.stringify({topic:topic,event:event,payload:payload,ref:ref,join_ref:joinRef}));return true;}catch(e){return false;}
+      }
+      function cloudTopic(){return 'realtime:cpvidros-'+cloudOrg;}
+      function cloudRealtimeToken(){
+        if(cloudJoined&&cloudSession)cloudSend(cloudTopic(),'access_token',{access_token:cloudSession.access_token},String(++cloudRef),cloudJoinRef);
+      }
+      function cloudSocketStop(){
+        clearInterval(cloudHeartbeat); clearTimeout(cloudJoinTimeout); clearTimeout(cloudReconnect);
+        cloudHeartbeat=null;cloudJoinTimeout=null;cloudReconnect=null;cloudHeartbeatRef=null;
+        var socket=cloudSocket;cloudSocket=null;cloudJoined=false;
+        if(socket){socket.onclose=null;socket.onmessage=null;socket.onopen=null;socket.onerror=null;try{socket.close();}catch(e){}}
+        cloudConnectionLabel();
+      }
+      function cloudSocketStart(){
+        if(!cloudSession||!teamAdmin()||!cloudOrg||!navigator.onLine||cloudSocket||typeof WebSocket==='undefined')return;
+        var socket;
+        try{socket=new WebSocket(cloudURL.replace(/^https:/,'wss:')+'/realtime/v1/websocket?apikey='+encodeURIComponent(cloudKey)+'&vsn=1.0.0');}
+        catch(e){return;}
+        cloudSocket=socket;
+        function failed(){
+          if(cloudSocket!==socket)return;
+          cloudSocketStop();
+          if(cloudSession&&navigator.onLine)cloudReconnect=setTimeout(cloudSocketStart,5000);
+        }
+        cloudJoinTimeout=setTimeout(failed,12000);
+        socket.onopen=function(){
+          if(cloudSocket!==socket||!cloudSession)return;
+          cloudJoinRef=String(++cloudRef);
+          cloudSend(cloudTopic(),'phx_join',{config:{broadcast:{ack:false,self:false},presence:{enabled:false},postgres_changes:[{event:'*',schema:'public',table:'cpvidros_app_state',filter:'organization_id=eq.'+cloudOrg}],private:false},access_token:cloudSession.access_token},cloudJoinRef,cloudJoinRef);
+          cloudHeartbeat=setInterval(function(){
+            if(cloudHeartbeatRef){failed();return;}
+            cloudHeartbeatRef=String(++cloudRef);
+            if(!cloudSend('phoenix','heartbeat',{},cloudHeartbeatRef,null))failed();
+          },20000);
+        };
+        socket.onmessage=function(e){
+          if(cloudSocket!==socket)return;
+          var msg;try{msg=JSON.parse(e.data);}catch(err){return;}
+          if(msg.event==='phx_reply'&&msg.topic==='phoenix'&&msg.ref===cloudHeartbeatRef){cloudHeartbeatRef=null;return;}
+          if(msg.topic!==cloudTopic())return;
+          if(msg.event==='phx_reply'&&msg.ref===cloudJoinRef){
+            if(!msg.payload||msg.payload.status!=='ok'){failed();return;}
+            var changes=msg.payload.response&&msg.payload.response.postgres_changes;
+            if(!Array.isArray(changes)||!changes.length){failed();return;}
+            clearTimeout(cloudJoinTimeout);cloudJoined=true;cloudConnectionLabel();cloudTick(true);return;
+          }
+          if(msg.event==='postgres_changes'&&cloudJoined){cloudTick(true);return;}
+          if(msg.event==='phx_error'||msg.event==='phx_close'||(msg.event==='system'&&msg.payload&&msg.payload.status==='error'))failed();
+        };
+        socket.onerror=failed;socket.onclose=failed;
+      }
+      function cloudStartSync(){
+        cloudConnectionLabel();cloudSocketStart();
+        if(!cloudPoll)cloudPoll=setInterval(function(){cloudSocketStart();cloudTick(false);},10000);
+      }
+      window.addEventListener('online',function(){cloudConnectionLabel();if(cloudSession){cloudSocketStart();cloudTick(true);}});
+      window.addEventListener('offline',function(){cloudSocketStop();if(cloudDirty)cloudStatus.textContent='Offline — alterações pendentes nesta sessão. Exporte uma cópia se precisar fechar.';});
+      document.addEventListener('visibilitychange',function(){if(!document.hidden&&cloudSession){cloudSocketStart();cloudTick(true);}});
+      window.addEventListener('focus',function(){if(cloudSession){cloudSocketStart();cloudTick(true);}});
+      cloudResolve.onclick=async function(){
+        if(!cloudConflict||cloudBusy||!navigator.onLine)return;
+        if(cloudEditProtected()){alert('Feche os formulários antes de resolver.');return;}
+        if(!confirm('Exporte primeiro uma cópia das alterações locais. A cópia online substituirá as alterações pendentes nesta sessão. Confirma?'))return;
+        cloudBusy=true;var epoch=cloudEditEpoch, mutation=cloudMutationEpoch;
+        try{
+          var rows=await cloudRequest(cloudPath()+'&select=payload,updated_at');
+          if(cloudEditProtected()||epoch!==cloudEditEpoch||mutation!==cloudMutationEpoch)throw new Error('Alteração durante a sincronização. Nenhum dado foi substituído.');
+          if(!Array.isArray(rows)||rows.length!==1)throw new Error('Banco indisponível.');
+          cloudApplyRemote(rows[0]);cloudDirty=false;cloudConflict=false;cloudResolve.hidden=true;
+        }catch(e){cloudStatus.textContent=e.message;}finally{cloudBusy=false;}
+      };
+      document.getElementById('cloudExport').onclick=exportBackup;
+
+      async function cloudRequest(path, method, body, extra){
+        if(cloudSession && cloudSession.refresh_token && !path.startsWith('/auth/v1/token') && !(extra&&extra.Authorization) && cloudSession.expires_at && cloudSession.expires_at <= Date.now()/1000+60){
+          if(!cloudRefresh)cloudRefresh=(async function(){try{cloudSession=await cloudRequest('/auth/v1/token?grant_type=refresh_token','POST',{refresh_token:cloudSession.refresh_token});cloudRealtimeToken();}finally{cloudRefresh=null;}})();
+          await cloudRefresh;
+        }
+        var headers=Object.assign({'apikey':cloudKey,'Content-Type':'application/json'},extra||{});
+        if(cloudSession && !headers.Authorization) headers.Authorization='Bearer '+cloudSession.access_token;
+        var controller=new AbortController(), timer=setTimeout(function(){controller.abort();},15000), r;try{r=await fetch(cloudURL+path,{method:method||'GET',headers:headers,body:body===undefined?undefined:JSON.stringify(body),signal:controller.signal});}finally{clearTimeout(timer);}
+        if(!r.ok) { var detail; try{detail=await r.json();}catch(e){} var error=new Error((detail&&(detail.msg||detail.message||detail.error_description))||('Falha na conexão ('+r.status+').')); error.code=detail&&(detail.error_code||detail.code); throw error; }
+        var responseText=await r.text();return responseText?JSON.parse(responseText):null;
+      }
+      function cloudPath(){return '/rest/v1/cpvidros_app_state?organization_id=eq.'+encodeURIComponent(cloudOrg);}
+      function cloudNormalize(data){
+        var state=Object.assign({quotes:[],cash:[],products:[],projects:[],nextProject:1,pixKey:'',nextQuote:1,nextItem:1,nextCash:1,nextProduct:1},data||{});
+        if(!Array.isArray(state.quotes)||!Array.isArray(state.cash))throw new Error('Formato de dados incompatível.');
+        if(!Array.isArray(state.products))state.products=[];
+        if(!Array.isArray(state.projects))state.projects=[];
+        ['stockItems','stockMoves','suppliers','temperaOrders','profiles','productionOrders','cutScraps','scrapHistory','techModels','techCalculations'].forEach(k=>{if(!Array.isArray(state[k]))state[k]=[];});
+        if(typeof state.pixKey!=='string')state.pixKey='';
+        function nextId(list){return list.reduce(function(m,v){return Math.max(m,Number(v.id)||0);},0)+1;}
+        ['Quote','Cash','Product','Project'].forEach(function(k){var field=k==='Cash'?'cash':k.toLowerCase()+'s';state['next'+k]=Math.max(Number(state['next'+k])||1,nextId(state[field]));});
+        var items=state.quotes.reduce(function(all,q){return all.concat(Array.isArray(q.items)?q.items:[]);},[]);
+        state.nextItem=Math.max(Number(state.nextItem)||1,nextId(items));
+        return state;
+      }
+      async function cloudRead(allowLocalImport){
+        var rows=await cloudRequest(cloudPath()+'&select=payload,updated_at');
+        if(!Array.isArray(rows)||rows.length>1)throw new Error('Resposta inesperada do banco online.');
+        var row=rows[0],remote=row&&row.payload;
+        var empty=!row||(remote&&typeof remote==='object'&&!Array.isArray(remote)&&Object.keys(remote).length===0);
+        if(!empty&&(!remote||!Array.isArray(remote.quotes)||!Array.isArray(remote.cash)))throw new Error('Formato de dados online incompatível. Nenhum dado foi substituído.');
+        cloudVersion=row?row.updated_at:null;
+        cloudEmpty=empty;
+        var local=empty?cloudLegacy():null;
+        var migrate=!!(allowLocalImport&&local&&confirm('O banco online está vazio. Importar os dados deste navegador para a empresa CPVIDROS? A cópia local original será preservada.'));
+        if(empty){DB=migrate?local:cloudNormalize({});}else{DB=cloudNormalize(remote);}
+        ensureProducts(true);
+        render();cloudStatus.textContent=empty?(local?'Online — dados antigos disponíveis para recuperação':'Online — banco vazio; importe uma cópia se necessário'):'Online — dados carregados';
+        cloudRecoveryVisibility();
+        if(migrate){cloudDirty=true;await cloudWrite();}
+      }
+      async function cloudWrite(){
+        if(cloudBusy||!cloudSession||!teamAdmin()||!cloudDirty||cloudConflict)return;
+        if(!navigator.onLine){cloudStatus.textContent='Offline — alterações pendentes nesta sessão. Exporte uma cópia se precisar fechar.';return;}
+        cloudBusy=true; cloudDirty=false; cloudStatus.textContent='Salvando…';
+        try{
+          var stamp=new Date().toISOString(), data={payload:JSON.parse(JSON.stringify(DB)),updated_at:stamp,updated_by:cloudSession.user.id};
+          var rows=cloudVersion?await cloudRequest(cloudPath()+'&updated_at=eq.'+encodeURIComponent(cloudVersion),'PATCH',data,{'Prefer':'return=representation'}):await cloudRequest('/rest/v1/cpvidros_app_state','POST',Object.assign({organization_id:cloudOrg},data),{'Prefer':'return=representation'});
+          if(!Array.isArray(rows)||rows.length!==1){cloudSetConflict();cloudBusy=false;return;}
+          cloudVersion=rows[0].updated_at; cloudEmpty=false; cloudRecoveryVisibility(); cloudStatus.textContent='Salvo online — '+new Date().toLocaleTimeString('pt-BR');
+        }catch(e){if(e.code==='23505'){cloudSetConflict();}else{cloudDirty=true;cloudStatus.textContent=e.message+' Dados ainda não enviados. Nova tentativa automática; exporte uma cópia antes de fechar.';}cloudBusy=false;return;}
+        cloudBusy=false;if(cloudDirty)cloudWrite();
+      }
+      document.getElementById('cloudLogin').addEventListener('submit',async function(e){e.preventDefault();var b=this.querySelector('button');b.disabled=true;cloudMessage.textContent='Conectando…';try{
+        cloudSession=await cloudRequest('/auth/v1/token?grant_type=password','POST',{email:document.getElementById('cloudEmail').value.trim(),password:document.getElementById('cloudPassword').value});
+        var memberPath='/rest/v1/cpvidros_members?select=organization_id,role&user_id=eq.'+encodeURIComponent(cloudSession.user.id);var members=await cloudRequest(memberPath);if(Array.isArray(members)&&members.length===0){var inviteCode=prompt('Informe o código de convite individual enviado pelo proprietário.');if(!inviteCode)throw new Error('Código de convite necessário.');var activated=await teamRpc('cpvidros_claim_invite_code',{p_code:inviteCode.trim()});if(!activated)throw new Error('Código inválido, vencido ou e-mail não confirmado.');members=await cloudRequest(memberPath);}
+        if(!Array.isArray(members)||members.length!==1||!roleNames[members[0].role])throw new Error('Acesso à empresa não autorizado. Solicite autorização ao proprietário e confirme seu e-mail.');cloudOrg=members[0].organization_id;cloudRole=members[0].role;if(teamAdmin())await cloudRead(true);teamSetIdentity();document.getElementById('cloudPassword').value='';document.getElementById('cloudGate').hidden=true;document.body.classList.add('cloud-ready');if(teamAdmin())cloudStartSync();else cloudConnectionLabel();teamStart();
+      }catch(e){cloudSession=null;cloudRole=null;cloudMessage.textContent=e.message;}finally{b.disabled=false;}});
+      cloudRecoverLocal.onclick=async function(){
+        if(!cloudSession||cloudBusy||cloudDirty||!cloudEmpty)return;
+        var local=cloudLegacy();if(!local){cloudRecoveryVisibility();return;}
+        if(!confirm('Recuperar '+local.quotes.length+' orçamento(s) deste aparelho para o banco online vazio? A cópia original será preservada.'))return;
+        cloudBusy=true;
+        try{
+          var rows=await cloudRequest(cloudPath()+'&select=payload,updated_at');
+          if(!Array.isArray(rows)||rows.length>1)throw new Error('Resposta inesperada do banco.');
+          var row=rows[0];
+          if(row&&(!row.payload||typeof row.payload!=='object'||Array.isArray(row.payload)||Object.keys(row.payload).length)){cloudEmpty=false;cloudRecoveryVisibility();throw new Error('O banco já contém dados. Sincronize antes de continuar; nada foi substituído.');}
+          if(cloudDirty)throw new Error('Há alterações em andamento. Sincronize antes de recuperar.');
+          if(DB.quotes.length||DB.cash.length||DB.products.length||DB.projects.length||DB.pixKey)throw new Error('Existem dados na tela. Exporte uma cópia antes de recuperar.');
+          cloudVersion=row?row.updated_at:null;DB=local;ensureProducts(true);render();cloudDirty=true;
+        }catch(e){cloudStatus.textContent=e.message;return;}finally{cloudBusy=false;}
+        await cloudWrite();
+      };
+      document.getElementById('cloudSync').onclick=async function(){if(!cloudSession||cloudBusy)return;if(cloudConflict){alert('Exporte uma cópia e use Resolver conflito.');return;}if(!navigator.onLine){alert('Sem conexão. A sincronização será retomada quando a internet voltar.');return;}await cloudTick(true);};
+      document.getElementById('cloudExit').onclick=async function(){if(cloudBusy||cloudDirty){alert('Sincronize os dados antes de sair.');return;}cloudSocketStop();clearInterval(cloudPoll);clearInterval(teamTimer);cloudPoll=null;try{await cloudRequest('/auth/v1/logout','POST');}catch(e){}location.reload();};
+
+      // Recuperação de senha: tokens somente em memória; nenhum dado comercial é alterado.
+      var recoveryToken=null, passwordMode=null, passwordBusy=false;
+      var gate=document.getElementById('cloudGate'), loginForm=document.getElementById('cloudLogin'), passwordForm=document.getElementById('passwordForm'), passwordMessage=document.getElementById('passwordMessage');
+      var resetRedirect='https://cpvidrosv3projetostecnicos.vercel.app/';
+      function showPassword(mode){
+        passwordMode=mode; gate.hidden=false; loginForm.hidden=true; passwordForm.hidden=false;
+        passwordForm.reset(); passwordMessage.textContent='';
+        document.getElementById('passwordInfo').textContent=mode==='recovery'?'Crie uma nova senha para sua conta.':'Altere a senha da conta conectada.';
+      }
+      function closePassword(){
+        passwordForm.reset();passwordMessage.textContent='';passwordForm.hidden=true;loginForm.hidden=false;
+        recoveryToken=null;passwordMode=null;gate.hidden=!!cloudSession;
+      }
+      function authMessage(e){
+        if(e.code==='reauthentication_needed'||e.code==='reauthentication_not_valid'||e.code==='session_expired'||e.code==='session_not_found')return 'Sua sessão precisa ser confirmada. Use Esqueci minha senha para receber um novo link.';
+        return e.message||'Não foi possível concluir. Tente novamente.';
+      }
+      document.getElementById('cloudForgot').onclick=async function(){
+        var email=document.getElementById('cloudEmail'), b=this;
+        if(!email.value.trim()||!email.checkValidity()){cloudMessage.textContent='Informe seu e-mail cadastrado acima.';email.focus();return;}
+        b.disabled=true;cloudMessage.textContent='Solicitando link de recuperação…';
+        try{
+          await cloudRequest('/auth/v1/recover?redirect_to='+encodeURIComponent(resetRedirect),'POST',{email:email.value.trim()});
+          cloudMessage.textContent='Se o e-mail estiver cadastrado, você receberá um link. Confira também a caixa de spam.';
+        }catch(e){cloudMessage.textContent=authMessage(e);}finally{b.disabled=false;}
+      };
+      document.getElementById('cloudChange').onclick=function(){if(cloudSession)showPassword('change');};
+      document.getElementById('cancelPassword').onclick=function(){if(!passwordBusy)closePassword();};
+      passwordForm.onsubmit=async function(e){
+        e.preventDefault();if(passwordBusy)return;
+        var a=document.getElementById('newPassword').value,b=document.getElementById('confirmPassword').value;
+        if(a.length<8||a!==b){passwordMessage.textContent='Use pelo menos 8 caracteres e confirme a mesma senha.';return;}
+        var token=passwordMode==='recovery'?recoveryToken:cloudSession&&cloudSession.access_token;
+        if(!token){passwordMessage.textContent='Sessão inválida. Solicite outro link.';return;}
+        var submit=this.querySelector('button[type="submit"]');passwordBusy=true;submit.disabled=true;passwordMessage.textContent='Atualizando senha…';
+        try{
+          await cloudRequest('/auth/v1/user','PUT',{password:a},{Authorization:'Bearer '+token});
+          var wasRecovery=passwordMode==='recovery';closePassword();
+          if(wasRecovery){cloudMessage.textContent='Senha alterada. Entre com seu e-mail e a nova senha.';}
+          else {alert('Senha alterada com sucesso. Guarde sua nova senha em local seguro.');}
+        }catch(e){passwordMessage.textContent=authMessage(e);}finally{passwordBusy=false;submit.disabled=false;}
+      };
+      (async function handleRecovery(){
+        var hash=new URLSearchParams(location.hash.slice(1)), query=new URLSearchParams(location.search);
+        var isRecovery=hash.get('type')==='recovery'||query.get('type')==='recovery';
+        var token=hash.get('access_token'), tokenHash=query.get('token_hash');
+        var error=hash.get('error')||query.get('error');
+        if(!isRecovery&&!error){if(hash.get('type')==='signup'||hash.get('type')==='email'||query.get('type')==='signup'){history.replaceState(null,'',location.pathname);cloudMessage.textContent='E-mail confirmado. Entre com sua conta.';}return;}
+        // Remover credenciais do endereço antes de qualquer nova operação.
+        history.replaceState(null,'',location.pathname);
+        if(error){cloudMessage.textContent='Link inválido ou expirado. Solicite outro em Esqueci minha senha.';return;}
+        try{
+          if(!token&&tokenHash){var verified=await cloudRequest('/auth/v1/verify','POST',{token_hash:tokenHash,type:'recovery'});token=verified&&verified.access_token;}
+          if(!token)throw new Error('Link incompleto. Solicite uma nova recuperação.');
+          recoveryToken=token;showPassword('recovery');
+        }catch(e){cloudMessage.textContent=authMessage(e);}
+      })();
+
+      window.addEventListener('beforeunload',function(e){if(cloudDirty||cloudBusy){e.preventDefault();e.returnValue='';}});
+    </script>
+  </body>
+</html>
+),div=new RegExp('^\\(([LA])(?:([+-])('+num+'))?\\)/('+num+')
+      var cloudRole=null, teamTimer=null, teamChecking=false, teamSerial=0, teamBusy=false;
+      var sectorNames={comercial:'Comercial',producao:'Produção',instalacao:'Instalação'};
+      var roleNames={owner:'Proprietário',admin:'Administrador',member:'Funcionário'};
+      var taskStatuses={recebido:'Recebido',andamento:'Em andamento',impedido:'Impedido',concluido:'Concluído'};
+      function teamAdmin(){return cloudRole==='owner'||cloudRole==='admin';}
+      function teamUrl(table){return '/rest/v1/'+table+'?organization_id=eq.'+encodeURIComponent(cloudOrg);}
+      function teamRpc(name,args){return cloudRequest('/rest/v1/rpc/'+name,'POST',args);}
+      function teamDate(value){return value?new Date(value).toLocaleString('pt-BR'):'—';}
+      function teamSectorText(sectors){return (sectors||[]).map(function(s){return sectorNames[s]||s;}).join(', ')||'Nenhum';}
+      function teamCheckboxes(selected){return Object.keys(sectorNames).map(function(s){return '<label style="display:block;padding:6px"><input type="checkbox" name="team-sector" value="'+s+'" '+((selected||[]).includes(s)?'checked':'')+'> '+sectorNames[s]+'</label>';}).join('');}
+      function teamOptions(values,selected){return Object.keys(values).map(function(k){return '<option value="'+esc(k)+'" '+(k===selected?'selected':'')+'>'+esc(values[k])+'</option>';}).join('');}
+      function teamSetIdentity(){
+        document.body.classList.toggle('employee-mode',!teamAdmin());
+        document.getElementById('cloudRoleLabel').textContent=roleNames[cloudRole]||'';
+        document.getElementById('cloudTeam').hidden=!teamAdmin();
+        if(!teamAdmin()){DB=cloudNormalize({});draft=null;projectDraft=null;cloudDirty=false;cloudStatus.textContent='Acesso aos setores';setTab('sectors');}
+      }
+      async function teamCheckAccess(){
+        if(!cloudSession||teamChecking||!navigator.onLine)return;
+        teamChecking=true;
+        try{
+          var list=await cloudRequest('/rest/v1/cpvidros_members?select=organization_id,role&user_id=eq.'+encodeURIComponent(cloudSession.user.id));
+          if(!Array.isArray(list)||list.length!==1||list[0].organization_id!==cloudOrg||list[0].role!==cloudRole){
+            cloudSocketStop();clearInterval(cloudPoll);clearInterval(teamTimer);cloudSession=null;cloudDirty=false;cloudBusy=false;DB=cloudNormalize({});app.innerHTML='';
+            alert('Seu acesso foi alterado. Entre novamente.');location.reload();
+          }
+        }catch(e){if(!teamAdmin())cloudStatus.textContent='Acesso: conexão pendente';}
+        finally{teamChecking=false;}
+      }
+      function teamStart(){
+        if(!teamTimer)teamTimer=setInterval(teamCheckAccess,10000);
+        window.addEventListener('online',teamCheckAccess);window.addEventListener('focus',teamCheckAccess);
+      }
+      document.getElementById('cloudTeam').onclick=function(){if(teamAdmin())setTab('team');};
+      document.getElementById('cloudSectors').onclick=function(){if(cloudSession)setTab('sectors');};
+      document.getElementById('cloudRegister').onclick=async function(){
+        var email=document.getElementById('cloudEmail'),pw=document.getElementById('cloudPassword'),btn=this;
+        if(!email.value.trim()||!email.checkValidity()||pw.value.length<8){cloudMessage.textContent='Informe o e-mail autorizado pelo proprietário e uma senha com pelo menos 8 caracteres.';return;}
+        if(!confirm('Criar conta individual? O acesso à empresa depende da autorização do proprietário.'))return;
+        btn.disabled=true;
+        try{await cloudRequest('/auth/v1/signup?redirect_to='+encodeURIComponent(location.origin+'/'),'POST',{email:email.value.trim(),password:pw.value});pw.value='';cloudMessage.textContent='Conta solicitada. Confirme o e-mail recebido e depois entre. Se já tem conta, use Entrar ou Esqueci minha senha.';}
+        catch(e){cloudMessage.textContent=e.message;}finally{btn.disabled=false;}
+      };
+      function teamPanel(){
+        if(!teamAdmin()){setTab('sectors');return;}
+        var seq=++teamSerial;app.innerHTML='<h2>Equipe e administração</h2><p>Carregando…</p>';
+        (async function(){try{
+          var d=await Promise.all([teamRpc('cpvidros_team_directory',{p_org:cloudOrg}),cloudRequest(teamUrl('cpvidros_team_invites')+'&select=email,display_name,role,sectors,created_at,invite_code&order=created_at.desc'),cloudRequest(teamUrl('cpvidros_team_audit')+'&select=actor_id,action,subject,occurred_at&order=occurred_at.desc&limit=50'),cloudRequest(teamUrl('cpvidros_change_audit')+'&select=actor_id,operation,occurred_at&order=occurred_at.desc&limit=50'),cloudRequest(teamUrl('cpvidros_state_backups')+'&select=id,captured_at&order=captured_at.desc&limit=30')]);
+          if(seq!==teamSerial||ui.tab!=='team'||!teamAdmin())return;
+          var people=d[0],invites=d[1],events=d[2],writes=d[3],backups=d[4],owner=cloudRole==='owner',byId={};
+          people.forEach(function(p){byId[p.user_id]=p.name||p.email;});
+          var html='<h2>Equipe e administração</h2><p>'+people.length+' usuário(s) ativo(s) · '+invites.length+' autorização(ões) pendente(s)</p>';
+          if(owner)html+='<form id="team-form" class="card stack" style="padding:14px"><h3 id="team-form-title">Autorizar funcionário</h3><label class="field">Nome<input id="team-name" class="input" required maxlength="120"></label><label class="field">E-mail<input id="team-email" class="input" type="email" required maxlength="254"></label><label class="field">Perfil<select id="team-role" class="input">'+teamOptions({member:roleNames.member,admin:roleNames.admin},'member')+'</select></label><div id="team-sector-box">'+teamCheckboxes([])+'</div><p class="dim">Funcionário: tarefas dos setores. Administrador: acesso comercial, financeiro e a todos os setores. Somente o proprietário altera usuários.</p><button class="btn-accent">Salvar autorização</button><button id="team-reset" type="button" class="pill" hidden>Cancelar edição</button><p id="team-msg" role="status"></p></form><p class="dim">Envie o endereço do aplicativo e o código individual ao funcionário, em particular. Ele usa Criar conta, confirma o e-mail, entra e informa o código. A autorização vence em 30 dias; não envia convite por e-mail automaticamente.</p>';
+          html+='<h3>Usuários ativos</h3>'+people.map(function(p,i){return '<div class="card stack-sm" style="padding:12px;margin:8px 0"><b>'+esc(p.name||p.email)+'</b><span>'+esc(p.email||'')+'</span><span>'+esc(roleNames[p.role]||p.role)+' · '+esc(teamSectorText(p.sectors))+'</span>'+(owner&&p.role!=='owner'?'<div class="row"><button class="pill" data-team-edit="'+i+'">Editar</button><button class="pill" data-team-revoke="'+i+'">Revogar acesso</button></div>':'')+'</div>';}).join('');
+          html+='<h3>Autorizações pendentes</h3>'+(invites.length?invites.map(function(p,i){return '<div class="card stack-sm" style="padding:12px;margin:8px 0"><b>'+esc(p.display_name)+'</b><span>'+esc(p.email)+' · '+esc(roleNames[p.role])+'</span><span>'+esc(teamSectorText(p.sectors))+'</span><span class="dim">'+esc(teamDate(p.created_at))+'</span>'+(owner?'<button class="pill" data-team-code="'+i+'">Copiar código de convite</button><button class="pill" data-team-cancel="'+i+'">Cancelar autorização</button>':'')+'</div>';}).join(''):'<p class="dim">Nenhuma autorização pendente.</p>');
+          var combined=events.map(function(a){return {who:a.actor_id,action:({invite:'Autorização',edit:'Permissões alteradas',revoke:'Acesso revogado',cancel_invite:'Autorização cancelada',claim:'Conta ativada',task_create:'Tarefa criada',task_close:'Tarefa encerrada',task_reopen:'Tarefa reaberta'})[a.action]||a.action,subject:a.subject,date:a.occurred_at};}).concat(writes.map(function(a){return {who:a.actor_id,action:'Dados comerciais '+a.operation,subject:'',date:a.occurred_at};})).sort(function(a,b){return String(b.date).localeCompare(String(a.date));}).slice(0,50);
+          html+='<h3>Histórico administrativo</h3>'+(combined.length?combined.map(function(a){return '<div class="card" style="padding:10px;margin:6px 0"><b>'+esc(a.action)+'</b><p class="dim">'+esc(byId[a.who]||a.who)+' · '+esc(teamDate(a.date))+'</p><p>'+esc(a.subject||'')+'</p></div>';}).join(''):'<p>Nenhum registro.</p>');
+          html+='<h3>Backups online</h3>'+(backups.length?backups.map(function(b,i){return '<div class="card row" style="padding:10px;margin:6px 0"><span class="grow">'+esc(teamDate(b.captured_at))+'</span><button class="pill" data-team-backup="'+i+'">Baixar</button></div>';}).join(''):'<p>Nenhum backup anterior.</p>')+'<button id="team-refresh" class="pill">Atualizar painel</button>';
+          app.innerHTML=html;var editing=null;
+          function resetForm(){editing=null;document.getElementById('team-form').reset();document.getElementById('team-email').disabled=false;document.getElementById('team-sector-box').innerHTML=teamCheckboxes([]);document.getElementById('team-form-title').textContent='Autorizar funcionário';document.getElementById('team-reset').hidden=true;}
+          async function manage(action,p){if(teamBusy)return;teamBusy=true;try{await teamRpc('cpvidros_team_manage',{p_org:cloudOrg,p_action:action,p_email:p.email||null,p_name:p.name||null,p_role:p.role||null,p_sectors:p.sectors||null,p_user:p.user_id||null});if(ui.tab==='team')teamPanel();}catch(e){alert(e.message);}finally{teamBusy=false;}}
+          if(owner){
+            document.getElementById('team-reset').onclick=resetForm;
+            document.getElementById('team-form').onsubmit=function(e){e.preventDefault();var p={email:document.getElementById('team-email').value.trim(),name:document.getElementById('team-name').value.trim(),role:document.getElementById('team-role').value,sectors:Array.from(app.querySelectorAll('input[name="team-sector"]:checked')).map(function(x){return x.value;}),user_id:editing&&editing.user_id};if(p.role==='member'&&!p.sectors.length){document.getElementById('team-msg').textContent='Escolha pelo menos um setor.';return;}if(p.role==='admin'&&!confirm('Administrador terá acesso ao financeiro e todos os setores. Confirma?'))return;manage(editing?'edit':'invite',p);};
+            app.querySelectorAll('[data-team-edit]').forEach(function(b){b.onclick=function(){editing=people[Number(b.dataset.teamEdit)];document.getElementById('team-form-title').textContent='Editar acesso';document.getElementById('team-name').value=editing.name;document.getElementById('team-email').value=editing.email;document.getElementById('team-email').disabled=true;document.getElementById('team-role').value=editing.role;document.getElementById('team-sector-box').innerHTML=teamCheckboxes(editing.sectors);document.getElementById('team-reset').hidden=false;document.getElementById('team-form').scrollIntoView({behavior:'smooth'});};});
+            app.querySelectorAll('[data-team-revoke]').forEach(function(b){b.onclick=function(){var p=people[Number(b.dataset.teamRevoke)];if(confirm('Revogar acesso de '+p.name+'? O histórico será preservado.'))manage('revoke',p);};});
+            app.querySelectorAll('[data-team-code]').forEach(function(b){b.onclick=async function(){var code=invites[Number(b.dataset.teamCode)].invite_code;try{await navigator.clipboard.writeText(code);alert('Código copiado. Envie somente ao funcionário autorizado.');}catch(e){prompt('Copie o código individual:',code);}};});
+            app.querySelectorAll('[data-team-cancel]').forEach(function(b){b.onclick=function(){var p=invites[Number(b.dataset.teamCancel)];if(confirm('Cancelar autorização de '+p.email+'?'))manage('cancel_invite',p);};});
+          }
+          app.querySelectorAll('[data-team-backup]').forEach(function(b){b.onclick=async function(){try{var backup=backups[Number(b.dataset.teamBackup)],rows=await cloudRequest(teamUrl('cpvidros_state_backups')+'&id=eq.'+encodeURIComponent(backup.id)+'&select=payload');if(!rows.length)throw Error('Cópia indisponível.');var url=URL.createObjectURL(new Blob([JSON.stringify(rows[0].payload,null,2)],{type:'application/json'})),a=document.createElement('a');a.href=url;a.download='cpvidros-backup-'+backup.id+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(url);},2000);}catch(e){alert(e.message);}};});
+          document.getElementById('team-refresh').onclick=function(){if(confirm('Atualizar painel? Alterações não salvas serão descartadas.'))teamPanel();};
+        }catch(e){if(seq===teamSerial&&ui.tab==='team'){app.innerHTML='<h2>Equipe</h2><p class="err">'+esc(e.message)+'</p><button id="team-retry" class="pill">Tentar novamente</button>';document.getElementById('team-retry').onclick=teamPanel;}}})();
+      }
+      function sectorPanel(){
+        var seq=++teamSerial;app.innerHTML='<h2>Setores e tarefas</h2><p>Carregando…</p>';
+        (async function(){try{
+          var d=await Promise.all([cloudRequest(teamUrl('cpvidros_sector_tasks')+'&select=id,sector,title,description,due_date,closed,created_at,cpvidros_sector_updates(actor_id,status,note,created_at)&order=created_at.desc&limit=100'),cloudRequest(teamUrl('cpvidros_sector_access')+'&select=sector&user_id=eq.'+encodeURIComponent(cloudSession.user.id)),teamAdmin()?teamRpc('cpvidros_team_directory',{p_org:cloudOrg}):Promise.resolve([])]);
+          if(seq!==teamSerial||ui.tab!=='sectors'||!cloudSession)return;
+          var tasks=d[0],sectors=d[1].map(function(a){return a.sector;}),names={},admin=teamAdmin();d[2].forEach(function(p){names[p.user_id]=p.name;});
+          var html='<h2>Setores e tarefas</h2><p class="dim">'+(admin?'Todos os setores':esc(teamSectorText(sectors)))+' · '+tasks.length+' tarefa(s)</p>';
+          if(admin)html+='<form id="task-new" class="card stack" style="padding:12px"><h3>Nova tarefa</h3><label class="field">Setor<select id="task-sector" class="input">'+teamOptions(sectorNames,'comercial')+'</select></label><label class="field">Título<input id="task-title" class="input" maxlength="160" required></label><label class="field">Descrição / medidas<textarea id="task-description" class="input" maxlength="3000"></textarea></label><label class="field">Prazo<input id="task-due" class="input" type="date"></label><button class="btn-accent">Criar tarefa</button></form>';
+          Object.keys(sectorNames).filter(function(s){return admin||sectors.includes(s);}).forEach(function(s){
+            html+='<h3>'+sectorNames[s]+'</h3>';var items=tasks.filter(function(t){return t.sector===s;});
+            html+=items.length?items.map(function(t){var i=tasks.indexOf(t),updates=(t.cpvidros_sector_updates||[]).slice().sort(function(a,b){return String(b.created_at).localeCompare(String(a.created_at));});
+              return '<div class="card stack-sm" style="padding:12px;margin:8px 0"><strong>'+esc(t.title)+'</strong><p style="white-space:pre-wrap">'+esc(t.description||'')+'</p><span>Prazo: '+esc(t.due_date||'Sem prazo')+' · '+esc(t.closed?'Encerrada':updates.length?taskStatuses[updates[0].status]:'Aguardando')+'</span>'+(!t.closed?'<form class="stack-sm" data-task-update="'+i+'"><label class="field">Andamento<select class="input" name="status">'+teamOptions(taskStatuses,'andamento')+'</select></label><label class="field">Observação<textarea class="input" name="note" maxlength="2000"></textarea></label><button class="btn-accent">Registrar andamento</button></form>':'')+(admin?'<button class="pill" data-task-close="'+i+'">'+(t.closed?'Reabrir':'Encerrar tarefa')+'</button>':'')+'<details><summary>Histórico ('+updates.length+')</summary>'+updates.map(function(u){return '<p style="white-space:pre-wrap"><b>'+esc(taskStatuses[u.status]||u.status)+'</b> · '+esc(names[u.actor_id]||(u.actor_id===cloudSession.user.id?'Eu':'Funcionário'))+' · '+esc(teamDate(u.created_at))+'<br>'+esc(u.note||'')+'</p>';}).join('')+'</details></div>';}).join(''):'<p>Nenhuma tarefa cadastrada.</p>';
+          });
+          html+='<button class="pill" id="sector-refresh">Atualizar tarefas</button>';app.innerHTML=html;
+          async function taskAction(path,method,body){if(teamBusy)return;teamBusy=true;try{var rows=await cloudRequest(path,method,body,{'Prefer':'return=representation'});if(!Array.isArray(rows)||rows.length!==1)throw Error('A tarefa não foi confirmada pelo banco. Atualize a lista antes de tentar novamente.');if(ui.tab==='sectors')sectorPanel();}catch(e){alert(e.message);}finally{teamBusy=false;}}
+          var form=document.getElementById('task-new');if(form)form.onsubmit=function(e){e.preventDefault();taskAction('/rest/v1/cpvidros_sector_tasks','POST',{organization_id:cloudOrg,sector:document.getElementById('task-sector').value,title:document.getElementById('task-title').value.trim(),description:document.getElementById('task-description').value,due_date:document.getElementById('task-due').value||null});};
+          app.querySelectorAll('[data-task-update]').forEach(function(form){form.onsubmit=function(e){e.preventDefault();var t=tasks[Number(form.dataset.taskUpdate)];taskAction('/rest/v1/cpvidros_sector_updates','POST',{task_id:t.id,status:form.elements.status.value,note:form.elements.note.value});};});
+          app.querySelectorAll('[data-task-close]').forEach(function(b){b.onclick=function(){var t=tasks[Number(b.dataset.taskClose)];if(confirm((t.closed?'Reabrir':'Encerrar')+' esta tarefa?'))taskAction(teamUrl('cpvidros_sector_tasks')+'&id=eq.'+encodeURIComponent(t.id),'PATCH',{closed:!t.closed});};});
+          document.getElementById('sector-refresh').onclick=function(){if(confirm('Atualizar tarefas? Observações não enviadas serão descartadas.'))sectorPanel();};
+        }catch(e){if(seq===teamSerial&&ui.tab==='sectors'){app.innerHTML='<h2>Setores</h2><p class="err">'+esc(e.message)+'</p><button id="sector-retry" class="pill">Tentar novamente</button>';document.getElementById('sector-retry').onclick=sectorPanel;}}})();
+      }
+
+
+      // V3.2.3: Realtime autenticado + consulta de reserva, sem sobrescrever rascunhos.
+      var cloudSocket=null, cloudJoined=false, cloudJoinRef=null, cloudRef=0, cloudHeartbeat=null, cloudHeartbeatRef=null, cloudPoll=null, cloudReconnect=null, cloudJoinTimeout=null;
+      var cloudConflict=false, cloudEditNode=null, cloudEditEpoch=0, cloudMutationEpoch=0, cloudLastPoll=0;
+      var cloudConnection=document.getElementById('cloudConnection'), cloudResolve=document.getElementById('cloudResolve');
+      function cloudConnectionLabel(){
+        cloudConnection.textContent=!navigator.onLine?'Offline':cloudJoined?'Realtime conectado':'Online · verificando atualizações';
+      }
+      function cloudEditProtected(){
+        return (ui.tab==='quotes'&&(ui.view.kind==='new'||ui.view.kind==='edit')) ||
+          (ui.tab==='receivable'&&(ui.recvEditId!=null||(typeof recvUi!=='undefined'&&recvUi.pixTouched))) ||
+          (ui.tab==='projects'&&!!projectDraft) ||
+          (ui.tab==='cut') ||
+          (ui.tab==='cash'&&!!(cashForm.description||cashForm.amount||cashForm.confirmDeleteId!=null)) ||
+          !!(cloudEditNode&&app.contains(cloudEditNode)) ||
+          !!(document.activeElement&&app.contains(document.activeElement)&&document.activeElement.matches('input,textarea,select,[contenteditable=true]'));
+      }
+      function cloudMarkEdit(e){
+        if(!e.target.matches('input,textarea,select,[contenteditable=true]'))return;
+        cloudEditEpoch++;
+        cloudEditNode=e.target;
+      }
+      app.addEventListener('input',cloudMarkEdit,true);
+      app.addEventListener('change',cloudMarkEdit,true);
+      function cloudSetConflict(){
+        cloudConflict=true; cloudDirty=true; cloudResolve.hidden=false;
+        cloudStatus.textContent='Conflito: outra sessão alterou os dados. Exporte uma cópia e resolva antes de sincronizar.';
+      }
+      function cloudApplyRemote(row){
+        if(!row||!row.payload||!Array.isArray(row.payload.quotes)||!Array.isArray(row.payload.cash))throw new Error('Dados online incompatíveis. Nenhum dado foi substituído.');
+        DB=cloudNormalize(row.payload); cloudVersion=row.updated_at; cloudEmpty=false;
+        ensureProducts(true); if(ui.tab!=='team'&&ui.tab!=='sectors')render(); cloudRecoveryVisibility();
+        cloudStatus.textContent='Atualizado online — '+new Date().toLocaleTimeString('pt-BR');
+      }
+      async function cloudTick(force){
+        if(!cloudSession||!teamAdmin()||!cloudOrg||cloudBusy||cloudConflict||!navigator.onLine)return;
+        if(cloudDirty){await cloudWrite();return;}
+        if(document.hidden&&!force)return;
+        if(!force&&Date.now()-cloudLastPoll<9000)return;
+        cloudLastPoll=Date.now(); cloudBusy=true;
+        var epoch=cloudEditEpoch, org=cloudOrg;
+        try{
+          var meta=await cloudRequest(cloudPath()+'&select=updated_at');
+          if(!cloudSession||cloudOrg!==org||cloudDirty)return;
+          if(!Array.isArray(meta)||meta.length>1)throw new Error('Resposta inesperada do banco.');
+          if(!meta.length||meta[0].updated_at===cloudVersion)return;
+          if(cloudEditProtected()||epoch!==cloudEditEpoch){cloudStatus.textContent='Atualização disponível. Salve ou feche o formulário para sincronizar.';return;}
+          var rows=await cloudRequest(cloudPath()+'&select=payload,updated_at');
+          if(!cloudSession||cloudOrg!==org||cloudDirty||cloudEditProtected()||epoch!==cloudEditEpoch)return;
+          if(!Array.isArray(rows)||rows.length!==1)throw new Error('Resposta inesperada do banco.');
+          cloudApplyRemote(rows[0]);
+        }catch(e){if(!cloudDirty)cloudStatus.textContent='Sincronização pendente: '+e.message;}
+        finally{cloudBusy=false;if(cloudDirty&&!cloudConflict&&navigator.onLine)cloudWrite();}
+      }
+      function cloudSend(topic,event,payload,ref,joinRef){
+        if(!cloudSocket||cloudSocket.readyState!==1)return false;
+        try{cloudSocket.send(JSON.stringify({topic:topic,event:event,payload:payload,ref:ref,join_ref:joinRef}));return true;}catch(e){return false;}
+      }
+      function cloudTopic(){return 'realtime:cpvidros-'+cloudOrg;}
+      function cloudRealtimeToken(){
+        if(cloudJoined&&cloudSession)cloudSend(cloudTopic(),'access_token',{access_token:cloudSession.access_token},String(++cloudRef),cloudJoinRef);
+      }
+      function cloudSocketStop(){
+        clearInterval(cloudHeartbeat); clearTimeout(cloudJoinTimeout); clearTimeout(cloudReconnect);
+        cloudHeartbeat=null;cloudJoinTimeout=null;cloudReconnect=null;cloudHeartbeatRef=null;
+        var socket=cloudSocket;cloudSocket=null;cloudJoined=false;
+        if(socket){socket.onclose=null;socket.onmessage=null;socket.onopen=null;socket.onerror=null;try{socket.close();}catch(e){}}
+        cloudConnectionLabel();
+      }
+      function cloudSocketStart(){
+        if(!cloudSession||!teamAdmin()||!cloudOrg||!navigator.onLine||cloudSocket||typeof WebSocket==='undefined')return;
+        var socket;
+        try{socket=new WebSocket(cloudURL.replace(/^https:/,'wss:')+'/realtime/v1/websocket?apikey='+encodeURIComponent(cloudKey)+'&vsn=1.0.0');}
+        catch(e){return;}
+        cloudSocket=socket;
+        function failed(){
+          if(cloudSocket!==socket)return;
+          cloudSocketStop();
+          if(cloudSession&&navigator.onLine)cloudReconnect=setTimeout(cloudSocketStart,5000);
+        }
+        cloudJoinTimeout=setTimeout(failed,12000);
+        socket.onopen=function(){
+          if(cloudSocket!==socket||!cloudSession)return;
+          cloudJoinRef=String(++cloudRef);
+          cloudSend(cloudTopic(),'phx_join',{config:{broadcast:{ack:false,self:false},presence:{enabled:false},postgres_changes:[{event:'*',schema:'public',table:'cpvidros_app_state',filter:'organization_id=eq.'+cloudOrg}],private:false},access_token:cloudSession.access_token},cloudJoinRef,cloudJoinRef);
+          cloudHeartbeat=setInterval(function(){
+            if(cloudHeartbeatRef){failed();return;}
+            cloudHeartbeatRef=String(++cloudRef);
+            if(!cloudSend('phoenix','heartbeat',{},cloudHeartbeatRef,null))failed();
+          },20000);
+        };
+        socket.onmessage=function(e){
+          if(cloudSocket!==socket)return;
+          var msg;try{msg=JSON.parse(e.data);}catch(err){return;}
+          if(msg.event==='phx_reply'&&msg.topic==='phoenix'&&msg.ref===cloudHeartbeatRef){cloudHeartbeatRef=null;return;}
+          if(msg.topic!==cloudTopic())return;
+          if(msg.event==='phx_reply'&&msg.ref===cloudJoinRef){
+            if(!msg.payload||msg.payload.status!=='ok'){failed();return;}
+            var changes=msg.payload.response&&msg.payload.response.postgres_changes;
+            if(!Array.isArray(changes)||!changes.length){failed();return;}
+            clearTimeout(cloudJoinTimeout);cloudJoined=true;cloudConnectionLabel();cloudTick(true);return;
+          }
+          if(msg.event==='postgres_changes'&&cloudJoined){cloudTick(true);return;}
+          if(msg.event==='phx_error'||msg.event==='phx_close'||(msg.event==='system'&&msg.payload&&msg.payload.status==='error'))failed();
+        };
+        socket.onerror=failed;socket.onclose=failed;
+      }
+      function cloudStartSync(){
+        cloudConnectionLabel();cloudSocketStart();
+        if(!cloudPoll)cloudPoll=setInterval(function(){cloudSocketStart();cloudTick(false);},10000);
+      }
+      window.addEventListener('online',function(){cloudConnectionLabel();if(cloudSession){cloudSocketStart();cloudTick(true);}});
+      window.addEventListener('offline',function(){cloudSocketStop();if(cloudDirty)cloudStatus.textContent='Offline — alterações pendentes nesta sessão. Exporte uma cópia se precisar fechar.';});
+      document.addEventListener('visibilitychange',function(){if(!document.hidden&&cloudSession){cloudSocketStart();cloudTick(true);}});
+      window.addEventListener('focus',function(){if(cloudSession){cloudSocketStart();cloudTick(true);}});
+      cloudResolve.onclick=async function(){
+        if(!cloudConflict||cloudBusy||!navigator.onLine)return;
+        if(cloudEditProtected()){alert('Feche os formulários antes de resolver.');return;}
+        if(!confirm('Exporte primeiro uma cópia das alterações locais. A cópia online substituirá as alterações pendentes nesta sessão. Confirma?'))return;
+        cloudBusy=true;var epoch=cloudEditEpoch, mutation=cloudMutationEpoch;
+        try{
+          var rows=await cloudRequest(cloudPath()+'&select=payload,updated_at');
+          if(cloudEditProtected()||epoch!==cloudEditEpoch||mutation!==cloudMutationEpoch)throw new Error('Alteração durante a sincronização. Nenhum dado foi substituído.');
+          if(!Array.isArray(rows)||rows.length!==1)throw new Error('Banco indisponível.');
+          cloudApplyRemote(rows[0]);cloudDirty=false;cloudConflict=false;cloudResolve.hidden=true;
+        }catch(e){cloudStatus.textContent=e.message;}finally{cloudBusy=false;}
+      };
+      document.getElementById('cloudExport').onclick=exportBackup;
+
+      async function cloudRequest(path, method, body, extra){
+        if(cloudSession && cloudSession.refresh_token && !path.startsWith('/auth/v1/token') && !(extra&&extra.Authorization) && cloudSession.expires_at && cloudSession.expires_at <= Date.now()/1000+60){
+          if(!cloudRefresh)cloudRefresh=(async function(){try{cloudSession=await cloudRequest('/auth/v1/token?grant_type=refresh_token','POST',{refresh_token:cloudSession.refresh_token});cloudRealtimeToken();}finally{cloudRefresh=null;}})();
+          await cloudRefresh;
+        }
+        var headers=Object.assign({'apikey':cloudKey,'Content-Type':'application/json'},extra||{});
+        if(cloudSession && !headers.Authorization) headers.Authorization='Bearer '+cloudSession.access_token;
+        var controller=new AbortController(), timer=setTimeout(function(){controller.abort();},15000), r;try{r=await fetch(cloudURL+path,{method:method||'GET',headers:headers,body:body===undefined?undefined:JSON.stringify(body),signal:controller.signal});}finally{clearTimeout(timer);}
+        if(!r.ok) { var detail; try{detail=await r.json();}catch(e){} var error=new Error((detail&&(detail.msg||detail.message||detail.error_description))||('Falha na conexão ('+r.status+').')); error.code=detail&&(detail.error_code||detail.code); throw error; }
+        var responseText=await r.text();return responseText?JSON.parse(responseText):null;
+      }
+      function cloudPath(){return '/rest/v1/cpvidros_app_state?organization_id=eq.'+encodeURIComponent(cloudOrg);}
+      function cloudNormalize(data){
+        var state=Object.assign({quotes:[],cash:[],products:[],projects:[],nextProject:1,pixKey:'',nextQuote:1,nextItem:1,nextCash:1,nextProduct:1},data||{});
+        if(!Array.isArray(state.quotes)||!Array.isArray(state.cash))throw new Error('Formato de dados incompatível.');
+        if(!Array.isArray(state.products))state.products=[];
+        if(!Array.isArray(state.projects))state.projects=[];
+        ['stockItems','stockMoves','suppliers','temperaOrders','profiles','productionOrders','cutScraps','scrapHistory','techModels','techCalculations'].forEach(k=>{if(!Array.isArray(state[k]))state[k]=[];});
+        if(typeof state.pixKey!=='string')state.pixKey='';
+        function nextId(list){return list.reduce(function(m,v){return Math.max(m,Number(v.id)||0);},0)+1;}
+        ['Quote','Cash','Product','Project'].forEach(function(k){var field=k==='Cash'?'cash':k.toLowerCase()+'s';state['next'+k]=Math.max(Number(state['next'+k])||1,nextId(state[field]));});
+        var items=state.quotes.reduce(function(all,q){return all.concat(Array.isArray(q.items)?q.items:[]);},[]);
+        state.nextItem=Math.max(Number(state.nextItem)||1,nextId(items));
+        return state;
+      }
+      async function cloudRead(allowLocalImport){
+        var rows=await cloudRequest(cloudPath()+'&select=payload,updated_at');
+        if(!Array.isArray(rows)||rows.length>1)throw new Error('Resposta inesperada do banco online.');
+        var row=rows[0],remote=row&&row.payload;
+        var empty=!row||(remote&&typeof remote==='object'&&!Array.isArray(remote)&&Object.keys(remote).length===0);
+        if(!empty&&(!remote||!Array.isArray(remote.quotes)||!Array.isArray(remote.cash)))throw new Error('Formato de dados online incompatível. Nenhum dado foi substituído.');
+        cloudVersion=row?row.updated_at:null;
+        cloudEmpty=empty;
+        var local=empty?cloudLegacy():null;
+        var migrate=!!(allowLocalImport&&local&&confirm('O banco online está vazio. Importar os dados deste navegador para a empresa CPVIDROS? A cópia local original será preservada.'));
+        if(empty){DB=migrate?local:cloudNormalize({});}else{DB=cloudNormalize(remote);}
+        ensureProducts(true);
+        render();cloudStatus.textContent=empty?(local?'Online — dados antigos disponíveis para recuperação':'Online — banco vazio; importe uma cópia se necessário'):'Online — dados carregados';
+        cloudRecoveryVisibility();
+        if(migrate){cloudDirty=true;await cloudWrite();}
+      }
+      async function cloudWrite(){
+        if(cloudBusy||!cloudSession||!teamAdmin()||!cloudDirty||cloudConflict)return;
+        if(!navigator.onLine){cloudStatus.textContent='Offline — alterações pendentes nesta sessão. Exporte uma cópia se precisar fechar.';return;}
+        cloudBusy=true; cloudDirty=false; cloudStatus.textContent='Salvando…';
+        try{
+          var stamp=new Date().toISOString(), data={payload:JSON.parse(JSON.stringify(DB)),updated_at:stamp,updated_by:cloudSession.user.id};
+          var rows=cloudVersion?await cloudRequest(cloudPath()+'&updated_at=eq.'+encodeURIComponent(cloudVersion),'PATCH',data,{'Prefer':'return=representation'}):await cloudRequest('/rest/v1/cpvidros_app_state','POST',Object.assign({organization_id:cloudOrg},data),{'Prefer':'return=representation'});
+          if(!Array.isArray(rows)||rows.length!==1){cloudSetConflict();cloudBusy=false;return;}
+          cloudVersion=rows[0].updated_at; cloudEmpty=false; cloudRecoveryVisibility(); cloudStatus.textContent='Salvo online — '+new Date().toLocaleTimeString('pt-BR');
+        }catch(e){if(e.code==='23505'){cloudSetConflict();}else{cloudDirty=true;cloudStatus.textContent=e.message+' Dados ainda não enviados. Nova tentativa automática; exporte uma cópia antes de fechar.';}cloudBusy=false;return;}
+        cloudBusy=false;if(cloudDirty)cloudWrite();
+      }
+      document.getElementById('cloudLogin').addEventListener('submit',async function(e){e.preventDefault();var b=this.querySelector('button');b.disabled=true;cloudMessage.textContent='Conectando…';try{
+        cloudSession=await cloudRequest('/auth/v1/token?grant_type=password','POST',{email:document.getElementById('cloudEmail').value.trim(),password:document.getElementById('cloudPassword').value});
+        var memberPath='/rest/v1/cpvidros_members?select=organization_id,role&user_id=eq.'+encodeURIComponent(cloudSession.user.id);var members=await cloudRequest(memberPath);if(Array.isArray(members)&&members.length===0){var inviteCode=prompt('Informe o código de convite individual enviado pelo proprietário.');if(!inviteCode)throw new Error('Código de convite necessário.');var activated=await teamRpc('cpvidros_claim_invite_code',{p_code:inviteCode.trim()});if(!activated)throw new Error('Código inválido, vencido ou e-mail não confirmado.');members=await cloudRequest(memberPath);}
+        if(!Array.isArray(members)||members.length!==1||!roleNames[members[0].role])throw new Error('Acesso à empresa não autorizado. Solicite autorização ao proprietário e confirme seu e-mail.');cloudOrg=members[0].organization_id;cloudRole=members[0].role;if(teamAdmin())await cloudRead(true);teamSetIdentity();document.getElementById('cloudPassword').value='';document.getElementById('cloudGate').hidden=true;document.body.classList.add('cloud-ready');if(teamAdmin())cloudStartSync();else cloudConnectionLabel();teamStart();
+      }catch(e){cloudSession=null;cloudRole=null;cloudMessage.textContent=e.message;}finally{b.disabled=false;}});
+      cloudRecoverLocal.onclick=async function(){
+        if(!cloudSession||cloudBusy||cloudDirty||!cloudEmpty)return;
+        var local=cloudLegacy();if(!local){cloudRecoveryVisibility();return;}
+        if(!confirm('Recuperar '+local.quotes.length+' orçamento(s) deste aparelho para o banco online vazio? A cópia original será preservada.'))return;
+        cloudBusy=true;
+        try{
+          var rows=await cloudRequest(cloudPath()+'&select=payload,updated_at');
+          if(!Array.isArray(rows)||rows.length>1)throw new Error('Resposta inesperada do banco.');
+          var row=rows[0];
+          if(row&&(!row.payload||typeof row.payload!=='object'||Array.isArray(row.payload)||Object.keys(row.payload).length)){cloudEmpty=false;cloudRecoveryVisibility();throw new Error('O banco já contém dados. Sincronize antes de continuar; nada foi substituído.');}
+          if(cloudDirty)throw new Error('Há alterações em andamento. Sincronize antes de recuperar.');
+          if(DB.quotes.length||DB.cash.length||DB.products.length||DB.projects.length||DB.pixKey)throw new Error('Existem dados na tela. Exporte uma cópia antes de recuperar.');
+          cloudVersion=row?row.updated_at:null;DB=local;ensureProducts(true);render();cloudDirty=true;
+        }catch(e){cloudStatus.textContent=e.message;return;}finally{cloudBusy=false;}
+        await cloudWrite();
+      };
+      document.getElementById('cloudSync').onclick=async function(){if(!cloudSession||cloudBusy)return;if(cloudConflict){alert('Exporte uma cópia e use Resolver conflito.');return;}if(!navigator.onLine){alert('Sem conexão. A sincronização será retomada quando a internet voltar.');return;}await cloudTick(true);};
+      document.getElementById('cloudExit').onclick=async function(){if(cloudBusy||cloudDirty){alert('Sincronize os dados antes de sair.');return;}cloudSocketStop();clearInterval(cloudPoll);clearInterval(teamTimer);cloudPoll=null;try{await cloudRequest('/auth/v1/logout','POST');}catch(e){}location.reload();};
+
+      // Recuperação de senha: tokens somente em memória; nenhum dado comercial é alterado.
+      var recoveryToken=null, passwordMode=null, passwordBusy=false;
+      var gate=document.getElementById('cloudGate'), loginForm=document.getElementById('cloudLogin'), passwordForm=document.getElementById('passwordForm'), passwordMessage=document.getElementById('passwordMessage');
+      var resetRedirect='https://cpvidrosv3projetostecnicos.vercel.app/';
+      function showPassword(mode){
+        passwordMode=mode; gate.hidden=false; loginForm.hidden=true; passwordForm.hidden=false;
+        passwordForm.reset(); passwordMessage.textContent='';
+        document.getElementById('passwordInfo').textContent=mode==='recovery'?'Crie uma nova senha para sua conta.':'Altere a senha da conta conectada.';
+      }
+      function closePassword(){
+        passwordForm.reset();passwordMessage.textContent='';passwordForm.hidden=true;loginForm.hidden=false;
+        recoveryToken=null;passwordMode=null;gate.hidden=!!cloudSession;
+      }
+      function authMessage(e){
+        if(e.code==='reauthentication_needed'||e.code==='reauthentication_not_valid'||e.code==='session_expired'||e.code==='session_not_found')return 'Sua sessão precisa ser confirmada. Use Esqueci minha senha para receber um novo link.';
+        return e.message||'Não foi possível concluir. Tente novamente.';
+      }
+      document.getElementById('cloudForgot').onclick=async function(){
+        var email=document.getElementById('cloudEmail'), b=this;
+        if(!email.value.trim()||!email.checkValidity()){cloudMessage.textContent='Informe seu e-mail cadastrado acima.';email.focus();return;}
+        b.disabled=true;cloudMessage.textContent='Solicitando link de recuperação…';
+        try{
+          await cloudRequest('/auth/v1/recover?redirect_to='+encodeURIComponent(resetRedirect),'POST',{email:email.value.trim()});
+          cloudMessage.textContent='Se o e-mail estiver cadastrado, você receberá um link. Confira também a caixa de spam.';
+        }catch(e){cloudMessage.textContent=authMessage(e);}finally{b.disabled=false;}
+      };
+      document.getElementById('cloudChange').onclick=function(){if(cloudSession)showPassword('change');};
+      document.getElementById('cancelPassword').onclick=function(){if(!passwordBusy)closePassword();};
+      passwordForm.onsubmit=async function(e){
+        e.preventDefault();if(passwordBusy)return;
+        var a=document.getElementById('newPassword').value,b=document.getElementById('confirmPassword').value;
+        if(a.length<8||a!==b){passwordMessage.textContent='Use pelo menos 8 caracteres e confirme a mesma senha.';return;}
+        var token=passwordMode==='recovery'?recoveryToken:cloudSession&&cloudSession.access_token;
+        if(!token){passwordMessage.textContent='Sessão inválida. Solicite outro link.';return;}
+        var submit=this.querySelector('button[type="submit"]');passwordBusy=true;submit.disabled=true;passwordMessage.textContent='Atualizando senha…';
+        try{
+          await cloudRequest('/auth/v1/user','PUT',{password:a},{Authorization:'Bearer '+token});
+          var wasRecovery=passwordMode==='recovery';closePassword();
+          if(wasRecovery){cloudMessage.textContent='Senha alterada. Entre com seu e-mail e a nova senha.';}
+          else {alert('Senha alterada com sucesso. Guarde sua nova senha em local seguro.');}
+        }catch(e){passwordMessage.textContent=authMessage(e);}finally{passwordBusy=false;submit.disabled=false;}
+      };
+      (async function handleRecovery(){
+        var hash=new URLSearchParams(location.hash.slice(1)), query=new URLSearchParams(location.search);
+        var isRecovery=hash.get('type')==='recovery'||query.get('type')==='recovery';
+        var token=hash.get('access_token'), tokenHash=query.get('token_hash');
+        var error=hash.get('error')||query.get('error');
+        if(!isRecovery&&!error){if(hash.get('type')==='signup'||hash.get('type')==='email'||query.get('type')==='signup'){history.replaceState(null,'',location.pathname);cloudMessage.textContent='E-mail confirmado. Entre com sua conta.';}return;}
+        // Remover credenciais do endereço antes de qualquer nova operação.
+        history.replaceState(null,'',location.pathname);
+        if(error){cloudMessage.textContent='Link inválido ou expirado. Solicite outro em Esqueci minha senha.';return;}
+        try{
+          if(!token&&tokenHash){var verified=await cloudRequest('/auth/v1/verify','POST',{token_hash:tokenHash,type:'recovery'});token=verified&&verified.access_token;}
+          if(!token)throw new Error('Link incompleto. Solicite uma nova recuperação.');
+          recoveryToken=token;showPassword('recovery');
+        }catch(e){cloudMessage.textContent=authMessage(e);}
+      })();
+
+      window.addEventListener('beforeunload',function(e){if(cloudDirty||cloudBusy){e.preventDefault();e.returnValue='';}});
+    </script>
+  </body>
+</html>
+),direct=new RegExp('^([LA])/('+num+')
+      var cloudRole=null, teamTimer=null, teamChecking=false, teamSerial=0, teamBusy=false;
+      var sectorNames={comercial:'Comercial',producao:'Produção',instalacao:'Instalação'};
+      var roleNames={owner:'Proprietário',admin:'Administrador',member:'Funcionário'};
+      var taskStatuses={recebido:'Recebido',andamento:'Em andamento',impedido:'Impedido',concluido:'Concluído'};
+      function teamAdmin(){return cloudRole==='owner'||cloudRole==='admin';}
+      function teamUrl(table){return '/rest/v1/'+table+'?organization_id=eq.'+encodeURIComponent(cloudOrg);}
+      function teamRpc(name,args){return cloudRequest('/rest/v1/rpc/'+name,'POST',args);}
+      function teamDate(value){return value?new Date(value).toLocaleString('pt-BR'):'—';}
+      function teamSectorText(sectors){return (sectors||[]).map(function(s){return sectorNames[s]||s;}).join(', ')||'Nenhum';}
+      function teamCheckboxes(selected){return Object.keys(sectorNames).map(function(s){return '<label style="display:block;padding:6px"><input type="checkbox" name="team-sector" value="'+s+'" '+((selected||[]).includes(s)?'checked':'')+'> '+sectorNames[s]+'</label>';}).join('');}
+      function teamOptions(values,selected){return Object.keys(values).map(function(k){return '<option value="'+esc(k)+'" '+(k===selected?'selected':'')+'>'+esc(values[k])+'</option>';}).join('');}
+      function teamSetIdentity(){
+        document.body.classList.toggle('employee-mode',!teamAdmin());
+        document.getElementById('cloudRoleLabel').textContent=roleNames[cloudRole]||'';
+        document.getElementById('cloudTeam').hidden=!teamAdmin();
+        if(!teamAdmin()){DB=cloudNormalize({});draft=null;projectDraft=null;cloudDirty=false;cloudStatus.textContent='Acesso aos setores';setTab('sectors');}
+      }
+      async function teamCheckAccess(){
+        if(!cloudSession||teamChecking||!navigator.onLine)return;
+        teamChecking=true;
+        try{
+          var list=await cloudRequest('/rest/v1/cpvidros_members?select=organization_id,role&user_id=eq.'+encodeURIComponent(cloudSession.user.id));
+          if(!Array.isArray(list)||list.length!==1||list[0].organization_id!==cloudOrg||list[0].role!==cloudRole){
+            cloudSocketStop();clearInterval(cloudPoll);clearInterval(teamTimer);cloudSession=null;cloudDirty=false;cloudBusy=false;DB=cloudNormalize({});app.innerHTML='';
+            alert('Seu acesso foi alterado. Entre novamente.');location.reload();
+          }
+        }catch(e){if(!teamAdmin())cloudStatus.textContent='Acesso: conexão pendente';}
+        finally{teamChecking=false;}
+      }
+      function teamStart(){
+        if(!teamTimer)teamTimer=setInterval(teamCheckAccess,10000);
+        window.addEventListener('online',teamCheckAccess);window.addEventListener('focus',teamCheckAccess);
+      }
+      document.getElementById('cloudTeam').onclick=function(){if(teamAdmin())setTab('team');};
+      document.getElementById('cloudSectors').onclick=function(){if(cloudSession)setTab('sectors');};
+      document.getElementById('cloudRegister').onclick=async function(){
+        var email=document.getElementById('cloudEmail'),pw=document.getElementById('cloudPassword'),btn=this;
+        if(!email.value.trim()||!email.checkValidity()||pw.value.length<8){cloudMessage.textContent='Informe o e-mail autorizado pelo proprietário e uma senha com pelo menos 8 caracteres.';return;}
+        if(!confirm('Criar conta individual? O acesso à empresa depende da autorização do proprietário.'))return;
+        btn.disabled=true;
+        try{await cloudRequest('/auth/v1/signup?redirect_to='+encodeURIComponent(location.origin+'/'),'POST',{email:email.value.trim(),password:pw.value});pw.value='';cloudMessage.textContent='Conta solicitada. Confirme o e-mail recebido e depois entre. Se já tem conta, use Entrar ou Esqueci minha senha.';}
+        catch(e){cloudMessage.textContent=e.message;}finally{btn.disabled=false;}
+      };
+      function teamPanel(){
+        if(!teamAdmin()){setTab('sectors');return;}
+        var seq=++teamSerial;app.innerHTML='<h2>Equipe e administração</h2><p>Carregando…</p>';
+        (async function(){try{
+          var d=await Promise.all([teamRpc('cpvidros_team_directory',{p_org:cloudOrg}),cloudRequest(teamUrl('cpvidros_team_invites')+'&select=email,display_name,role,sectors,created_at,invite_code&order=created_at.desc'),cloudRequest(teamUrl('cpvidros_team_audit')+'&select=actor_id,action,subject,occurred_at&order=occurred_at.desc&limit=50'),cloudRequest(teamUrl('cpvidros_change_audit')+'&select=actor_id,operation,occurred_at&order=occurred_at.desc&limit=50'),cloudRequest(teamUrl('cpvidros_state_backups')+'&select=id,captured_at&order=captured_at.desc&limit=30')]);
+          if(seq!==teamSerial||ui.tab!=='team'||!teamAdmin())return;
+          var people=d[0],invites=d[1],events=d[2],writes=d[3],backups=d[4],owner=cloudRole==='owner',byId={};
+          people.forEach(function(p){byId[p.user_id]=p.name||p.email;});
+          var html='<h2>Equipe e administração</h2><p>'+people.length+' usuário(s) ativo(s) · '+invites.length+' autorização(ões) pendente(s)</p>';
+          if(owner)html+='<form id="team-form" class="card stack" style="padding:14px"><h3 id="team-form-title">Autorizar funcionário</h3><label class="field">Nome<input id="team-name" class="input" required maxlength="120"></label><label class="field">E-mail<input id="team-email" class="input" type="email" required maxlength="254"></label><label class="field">Perfil<select id="team-role" class="input">'+teamOptions({member:roleNames.member,admin:roleNames.admin},'member')+'</select></label><div id="team-sector-box">'+teamCheckboxes([])+'</div><p class="dim">Funcionário: tarefas dos setores. Administrador: acesso comercial, financeiro e a todos os setores. Somente o proprietário altera usuários.</p><button class="btn-accent">Salvar autorização</button><button id="team-reset" type="button" class="pill" hidden>Cancelar edição</button><p id="team-msg" role="status"></p></form><p class="dim">Envie o endereço do aplicativo e o código individual ao funcionário, em particular. Ele usa Criar conta, confirma o e-mail, entra e informa o código. A autorização vence em 30 dias; não envia convite por e-mail automaticamente.</p>';
+          html+='<h3>Usuários ativos</h3>'+people.map(function(p,i){return '<div class="card stack-sm" style="padding:12px;margin:8px 0"><b>'+esc(p.name||p.email)+'</b><span>'+esc(p.email||'')+'</span><span>'+esc(roleNames[p.role]||p.role)+' · '+esc(teamSectorText(p.sectors))+'</span>'+(owner&&p.role!=='owner'?'<div class="row"><button class="pill" data-team-edit="'+i+'">Editar</button><button class="pill" data-team-revoke="'+i+'">Revogar acesso</button></div>':'')+'</div>';}).join('');
+          html+='<h3>Autorizações pendentes</h3>'+(invites.length?invites.map(function(p,i){return '<div class="card stack-sm" style="padding:12px;margin:8px 0"><b>'+esc(p.display_name)+'</b><span>'+esc(p.email)+' · '+esc(roleNames[p.role])+'</span><span>'+esc(teamSectorText(p.sectors))+'</span><span class="dim">'+esc(teamDate(p.created_at))+'</span>'+(owner?'<button class="pill" data-team-code="'+i+'">Copiar código de convite</button><button class="pill" data-team-cancel="'+i+'">Cancelar autorização</button>':'')+'</div>';}).join(''):'<p class="dim">Nenhuma autorização pendente.</p>');
+          var combined=events.map(function(a){return {who:a.actor_id,action:({invite:'Autorização',edit:'Permissões alteradas',revoke:'Acesso revogado',cancel_invite:'Autorização cancelada',claim:'Conta ativada',task_create:'Tarefa criada',task_close:'Tarefa encerrada',task_reopen:'Tarefa reaberta'})[a.action]||a.action,subject:a.subject,date:a.occurred_at};}).concat(writes.map(function(a){return {who:a.actor_id,action:'Dados comerciais '+a.operation,subject:'',date:a.occurred_at};})).sort(function(a,b){return String(b.date).localeCompare(String(a.date));}).slice(0,50);
+          html+='<h3>Histórico administrativo</h3>'+(combined.length?combined.map(function(a){return '<div class="card" style="padding:10px;margin:6px 0"><b>'+esc(a.action)+'</b><p class="dim">'+esc(byId[a.who]||a.who)+' · '+esc(teamDate(a.date))+'</p><p>'+esc(a.subject||'')+'</p></div>';}).join(''):'<p>Nenhum registro.</p>');
+          html+='<h3>Backups online</h3>'+(backups.length?backups.map(function(b,i){return '<div class="card row" style="padding:10px;margin:6px 0"><span class="grow">'+esc(teamDate(b.captured_at))+'</span><button class="pill" data-team-backup="'+i+'">Baixar</button></div>';}).join(''):'<p>Nenhum backup anterior.</p>')+'<button id="team-refresh" class="pill">Atualizar painel</button>';
+          app.innerHTML=html;var editing=null;
+          function resetForm(){editing=null;document.getElementById('team-form').reset();document.getElementById('team-email').disabled=false;document.getElementById('team-sector-box').innerHTML=teamCheckboxes([]);document.getElementById('team-form-title').textContent='Autorizar funcionário';document.getElementById('team-reset').hidden=true;}
+          async function manage(action,p){if(teamBusy)return;teamBusy=true;try{await teamRpc('cpvidros_team_manage',{p_org:cloudOrg,p_action:action,p_email:p.email||null,p_name:p.name||null,p_role:p.role||null,p_sectors:p.sectors||null,p_user:p.user_id||null});if(ui.tab==='team')teamPanel();}catch(e){alert(e.message);}finally{teamBusy=false;}}
+          if(owner){
+            document.getElementById('team-reset').onclick=resetForm;
+            document.getElementById('team-form').onsubmit=function(e){e.preventDefault();var p={email:document.getElementById('team-email').value.trim(),name:document.getElementById('team-name').value.trim(),role:document.getElementById('team-role').value,sectors:Array.from(app.querySelectorAll('input[name="team-sector"]:checked')).map(function(x){return x.value;}),user_id:editing&&editing.user_id};if(p.role==='member'&&!p.sectors.length){document.getElementById('team-msg').textContent='Escolha pelo menos um setor.';return;}if(p.role==='admin'&&!confirm('Administrador terá acesso ao financeiro e todos os setores. Confirma?'))return;manage(editing?'edit':'invite',p);};
+            app.querySelectorAll('[data-team-edit]').forEach(function(b){b.onclick=function(){editing=people[Number(b.dataset.teamEdit)];document.getElementById('team-form-title').textContent='Editar acesso';document.getElementById('team-name').value=editing.name;document.getElementById('team-email').value=editing.email;document.getElementById('team-email').disabled=true;document.getElementById('team-role').value=editing.role;document.getElementById('team-sector-box').innerHTML=teamCheckboxes(editing.sectors);document.getElementById('team-reset').hidden=false;document.getElementById('team-form').scrollIntoView({behavior:'smooth'});};});
+            app.querySelectorAll('[data-team-revoke]').forEach(function(b){b.onclick=function(){var p=people[Number(b.dataset.teamRevoke)];if(confirm('Revogar acesso de '+p.name+'? O histórico será preservado.'))manage('revoke',p);};});
+            app.querySelectorAll('[data-team-code]').forEach(function(b){b.onclick=async function(){var code=invites[Number(b.dataset.teamCode)].invite_code;try{await navigator.clipboard.writeText(code);alert('Código copiado. Envie somente ao funcionário autorizado.');}catch(e){prompt('Copie o código individual:',code);}};});
+            app.querySelectorAll('[data-team-cancel]').forEach(function(b){b.onclick=function(){var p=invites[Number(b.dataset.teamCancel)];if(confirm('Cancelar autorização de '+p.email+'?'))manage('cancel_invite',p);};});
+          }
+          app.querySelectorAll('[data-team-backup]').forEach(function(b){b.onclick=async function(){try{var backup=backups[Number(b.dataset.teamBackup)],rows=await cloudRequest(teamUrl('cpvidros_state_backups')+'&id=eq.'+encodeURIComponent(backup.id)+'&select=payload');if(!rows.length)throw Error('Cópia indisponível.');var url=URL.createObjectURL(new Blob([JSON.stringify(rows[0].payload,null,2)],{type:'application/json'})),a=document.createElement('a');a.href=url;a.download='cpvidros-backup-'+backup.id+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(url);},2000);}catch(e){alert(e.message);}};});
+          document.getElementById('team-refresh').onclick=function(){if(confirm('Atualizar painel? Alterações não salvas serão descartadas.'))teamPanel();};
+        }catch(e){if(seq===teamSerial&&ui.tab==='team'){app.innerHTML='<h2>Equipe</h2><p class="err">'+esc(e.message)+'</p><button id="team-retry" class="pill">Tentar novamente</button>';document.getElementById('team-retry').onclick=teamPanel;}}})();
+      }
+      function sectorPanel(){
+        var seq=++teamSerial;app.innerHTML='<h2>Setores e tarefas</h2><p>Carregando…</p>';
+        (async function(){try{
+          var d=await Promise.all([cloudRequest(teamUrl('cpvidros_sector_tasks')+'&select=id,sector,title,description,due_date,closed,created_at,cpvidros_sector_updates(actor_id,status,note,created_at)&order=created_at.desc&limit=100'),cloudRequest(teamUrl('cpvidros_sector_access')+'&select=sector&user_id=eq.'+encodeURIComponent(cloudSession.user.id)),teamAdmin()?teamRpc('cpvidros_team_directory',{p_org:cloudOrg}):Promise.resolve([])]);
+          if(seq!==teamSerial||ui.tab!=='sectors'||!cloudSession)return;
+          var tasks=d[0],sectors=d[1].map(function(a){return a.sector;}),names={},admin=teamAdmin();d[2].forEach(function(p){names[p.user_id]=p.name;});
+          var html='<h2>Setores e tarefas</h2><p class="dim">'+(admin?'Todos os setores':esc(teamSectorText(sectors)))+' · '+tasks.length+' tarefa(s)</p>';
+          if(admin)html+='<form id="task-new" class="card stack" style="padding:12px"><h3>Nova tarefa</h3><label class="field">Setor<select id="task-sector" class="input">'+teamOptions(sectorNames,'comercial')+'</select></label><label class="field">Título<input id="task-title" class="input" maxlength="160" required></label><label class="field">Descrição / medidas<textarea id="task-description" class="input" maxlength="3000"></textarea></label><label class="field">Prazo<input id="task-due" class="input" type="date"></label><button class="btn-accent">Criar tarefa</button></form>';
+          Object.keys(sectorNames).filter(function(s){return admin||sectors.includes(s);}).forEach(function(s){
+            html+='<h3>'+sectorNames[s]+'</h3>';var items=tasks.filter(function(t){return t.sector===s;});
+            html+=items.length?items.map(function(t){var i=tasks.indexOf(t),updates=(t.cpvidros_sector_updates||[]).slice().sort(function(a,b){return String(b.created_at).localeCompare(String(a.created_at));});
+              return '<div class="card stack-sm" style="padding:12px;margin:8px 0"><strong>'+esc(t.title)+'</strong><p style="white-space:pre-wrap">'+esc(t.description||'')+'</p><span>Prazo: '+esc(t.due_date||'Sem prazo')+' · '+esc(t.closed?'Encerrada':updates.length?taskStatuses[updates[0].status]:'Aguardando')+'</span>'+(!t.closed?'<form class="stack-sm" data-task-update="'+i+'"><label class="field">Andamento<select class="input" name="status">'+teamOptions(taskStatuses,'andamento')+'</select></label><label class="field">Observação<textarea class="input" name="note" maxlength="2000"></textarea></label><button class="btn-accent">Registrar andamento</button></form>':'')+(admin?'<button class="pill" data-task-close="'+i+'">'+(t.closed?'Reabrir':'Encerrar tarefa')+'</button>':'')+'<details><summary>Histórico ('+updates.length+')</summary>'+updates.map(function(u){return '<p style="white-space:pre-wrap"><b>'+esc(taskStatuses[u.status]||u.status)+'</b> · '+esc(names[u.actor_id]||(u.actor_id===cloudSession.user.id?'Eu':'Funcionário'))+' · '+esc(teamDate(u.created_at))+'<br>'+esc(u.note||'')+'</p>';}).join('')+'</details></div>';}).join(''):'<p>Nenhuma tarefa cadastrada.</p>';
+          });
+          html+='<button class="pill" id="sector-refresh">Atualizar tarefas</button>';app.innerHTML=html;
+          async function taskAction(path,method,body){if(teamBusy)return;teamBusy=true;try{var rows=await cloudRequest(path,method,body,{'Prefer':'return=representation'});if(!Array.isArray(rows)||rows.length!==1)throw Error('A tarefa não foi confirmada pelo banco. Atualize a lista antes de tentar novamente.');if(ui.tab==='sectors')sectorPanel();}catch(e){alert(e.message);}finally{teamBusy=false;}}
+          var form=document.getElementById('task-new');if(form)form.onsubmit=function(e){e.preventDefault();taskAction('/rest/v1/cpvidros_sector_tasks','POST',{organization_id:cloudOrg,sector:document.getElementById('task-sector').value,title:document.getElementById('task-title').value.trim(),description:document.getElementById('task-description').value,due_date:document.getElementById('task-due').value||null});};
+          app.querySelectorAll('[data-task-update]').forEach(function(form){form.onsubmit=function(e){e.preventDefault();var t=tasks[Number(form.dataset.taskUpdate)];taskAction('/rest/v1/cpvidros_sector_updates','POST',{task_id:t.id,status:form.elements.status.value,note:form.elements.note.value});};});
+          app.querySelectorAll('[data-task-close]').forEach(function(b){b.onclick=function(){var t=tasks[Number(b.dataset.taskClose)];if(confirm((t.closed?'Reabrir':'Encerrar')+' esta tarefa?'))taskAction(teamUrl('cpvidros_sector_tasks')+'&id=eq.'+encodeURIComponent(t.id),'PATCH',{closed:!t.closed});};});
+          document.getElementById('sector-refresh').onclick=function(){if(confirm('Atualizar tarefas? Observações não enviadas serão descartadas.'))sectorPanel();};
+        }catch(e){if(seq===teamSerial&&ui.tab==='sectors'){app.innerHTML='<h2>Setores</h2><p class="err">'+esc(e.message)+'</p><button id="sector-retry" class="pill">Tentar novamente</button>';document.getElementById('sector-retry').onclick=sectorPanel;}}})();
+      }
+
+
+      // V3.2.3: Realtime autenticado + consulta de reserva, sem sobrescrever rascunhos.
+      var cloudSocket=null, cloudJoined=false, cloudJoinRef=null, cloudRef=0, cloudHeartbeat=null, cloudHeartbeatRef=null, cloudPoll=null, cloudReconnect=null, cloudJoinTimeout=null;
+      var cloudConflict=false, cloudEditNode=null, cloudEditEpoch=0, cloudMutationEpoch=0, cloudLastPoll=0;
+      var cloudConnection=document.getElementById('cloudConnection'), cloudResolve=document.getElementById('cloudResolve');
+      function cloudConnectionLabel(){
+        cloudConnection.textContent=!navigator.onLine?'Offline':cloudJoined?'Realtime conectado':'Online · verificando atualizações';
+      }
+      function cloudEditProtected(){
+        return (ui.tab==='quotes'&&(ui.view.kind==='new'||ui.view.kind==='edit')) ||
+          (ui.tab==='receivable'&&(ui.recvEditId!=null||(typeof recvUi!=='undefined'&&recvUi.pixTouched))) ||
+          (ui.tab==='projects'&&!!projectDraft) ||
+          (ui.tab==='cut') ||
+          (ui.tab==='cash'&&!!(cashForm.description||cashForm.amount||cashForm.confirmDeleteId!=null)) ||
+          !!(cloudEditNode&&app.contains(cloudEditNode)) ||
+          !!(document.activeElement&&app.contains(document.activeElement)&&document.activeElement.matches('input,textarea,select,[contenteditable=true]'));
+      }
+      function cloudMarkEdit(e){
+        if(!e.target.matches('input,textarea,select,[contenteditable=true]'))return;
+        cloudEditEpoch++;
+        cloudEditNode=e.target;
+      }
+      app.addEventListener('input',cloudMarkEdit,true);
+      app.addEventListener('change',cloudMarkEdit,true);
+      function cloudSetConflict(){
+        cloudConflict=true; cloudDirty=true; cloudResolve.hidden=false;
+        cloudStatus.textContent='Conflito: outra sessão alterou os dados. Exporte uma cópia e resolva antes de sincronizar.';
+      }
+      function cloudApplyRemote(row){
+        if(!row||!row.payload||!Array.isArray(row.payload.quotes)||!Array.isArray(row.payload.cash))throw new Error('Dados online incompatíveis. Nenhum dado foi substituído.');
+        DB=cloudNormalize(row.payload); cloudVersion=row.updated_at; cloudEmpty=false;
+        ensureProducts(true); if(ui.tab!=='team'&&ui.tab!=='sectors')render(); cloudRecoveryVisibility();
+        cloudStatus.textContent='Atualizado online — '+new Date().toLocaleTimeString('pt-BR');
+      }
+      async function cloudTick(force){
+        if(!cloudSession||!teamAdmin()||!cloudOrg||cloudBusy||cloudConflict||!navigator.onLine)return;
+        if(cloudDirty){await cloudWrite();return;}
+        if(document.hidden&&!force)return;
+        if(!force&&Date.now()-cloudLastPoll<9000)return;
+        cloudLastPoll=Date.now(); cloudBusy=true;
+        var epoch=cloudEditEpoch, org=cloudOrg;
+        try{
+          var meta=await cloudRequest(cloudPath()+'&select=updated_at');
+          if(!cloudSession||cloudOrg!==org||cloudDirty)return;
+          if(!Array.isArray(meta)||meta.length>1)throw new Error('Resposta inesperada do banco.');
+          if(!meta.length||meta[0].updated_at===cloudVersion)return;
+          if(cloudEditProtected()||epoch!==cloudEditEpoch){cloudStatus.textContent='Atualização disponível. Salve ou feche o formulário para sincronizar.';return;}
+          var rows=await cloudRequest(cloudPath()+'&select=payload,updated_at');
+          if(!cloudSession||cloudOrg!==org||cloudDirty||cloudEditProtected()||epoch!==cloudEditEpoch)return;
+          if(!Array.isArray(rows)||rows.length!==1)throw new Error('Resposta inesperada do banco.');
+          cloudApplyRemote(rows[0]);
+        }catch(e){if(!cloudDirty)cloudStatus.textContent='Sincronização pendente: '+e.message;}
+        finally{cloudBusy=false;if(cloudDirty&&!cloudConflict&&navigator.onLine)cloudWrite();}
+      }
+      function cloudSend(topic,event,payload,ref,joinRef){
+        if(!cloudSocket||cloudSocket.readyState!==1)return false;
+        try{cloudSocket.send(JSON.stringify({topic:topic,event:event,payload:payload,ref:ref,join_ref:joinRef}));return true;}catch(e){return false;}
+      }
+      function cloudTopic(){return 'realtime:cpvidros-'+cloudOrg;}
+      function cloudRealtimeToken(){
+        if(cloudJoined&&cloudSession)cloudSend(cloudTopic(),'access_token',{access_token:cloudSession.access_token},String(++cloudRef),cloudJoinRef);
+      }
+      function cloudSocketStop(){
+        clearInterval(cloudHeartbeat); clearTimeout(cloudJoinTimeout); clearTimeout(cloudReconnect);
+        cloudHeartbeat=null;cloudJoinTimeout=null;cloudReconnect=null;cloudHeartbeatRef=null;
+        var socket=cloudSocket;cloudSocket=null;cloudJoined=false;
+        if(socket){socket.onclose=null;socket.onmessage=null;socket.onopen=null;socket.onerror=null;try{socket.close();}catch(e){}}
+        cloudConnectionLabel();
+      }
+      function cloudSocketStart(){
+        if(!cloudSession||!teamAdmin()||!cloudOrg||!navigator.onLine||cloudSocket||typeof WebSocket==='undefined')return;
+        var socket;
+        try{socket=new WebSocket(cloudURL.replace(/^https:/,'wss:')+'/realtime/v1/websocket?apikey='+encodeURIComponent(cloudKey)+'&vsn=1.0.0');}
+        catch(e){return;}
+        cloudSocket=socket;
+        function failed(){
+          if(cloudSocket!==socket)return;
+          cloudSocketStop();
+          if(cloudSession&&navigator.onLine)cloudReconnect=setTimeout(cloudSocketStart,5000);
+        }
+        cloudJoinTimeout=setTimeout(failed,12000);
+        socket.onopen=function(){
+          if(cloudSocket!==socket||!cloudSession)return;
+          cloudJoinRef=String(++cloudRef);
+          cloudSend(cloudTopic(),'phx_join',{config:{broadcast:{ack:false,self:false},presence:{enabled:false},postgres_changes:[{event:'*',schema:'public',table:'cpvidros_app_state',filter:'organization_id=eq.'+cloudOrg}],private:false},access_token:cloudSession.access_token},cloudJoinRef,cloudJoinRef);
+          cloudHeartbeat=setInterval(function(){
+            if(cloudHeartbeatRef){failed();return;}
+            cloudHeartbeatRef=String(++cloudRef);
+            if(!cloudSend('phoenix','heartbeat',{},cloudHeartbeatRef,null))failed();
+          },20000);
+        };
+        socket.onmessage=function(e){
+          if(cloudSocket!==socket)return;
+          var msg;try{msg=JSON.parse(e.data);}catch(err){return;}
+          if(msg.event==='phx_reply'&&msg.topic==='phoenix'&&msg.ref===cloudHeartbeatRef){cloudHeartbeatRef=null;return;}
+          if(msg.topic!==cloudTopic())return;
+          if(msg.event==='phx_reply'&&msg.ref===cloudJoinRef){
+            if(!msg.payload||msg.payload.status!=='ok'){failed();return;}
+            var changes=msg.payload.response&&msg.payload.response.postgres_changes;
+            if(!Array.isArray(changes)||!changes.length){failed();return;}
+            clearTimeout(cloudJoinTimeout);cloudJoined=true;cloudConnectionLabel();cloudTick(true);return;
+          }
+          if(msg.event==='postgres_changes'&&cloudJoined){cloudTick(true);return;}
+          if(msg.event==='phx_error'||msg.event==='phx_close'||(msg.event==='system'&&msg.payload&&msg.payload.status==='error'))failed();
+        };
+        socket.onerror=failed;socket.onclose=failed;
+      }
+      function cloudStartSync(){
+        cloudConnectionLabel();cloudSocketStart();
+        if(!cloudPoll)cloudPoll=setInterval(function(){cloudSocketStart();cloudTick(false);},10000);
+      }
+      window.addEventListener('online',function(){cloudConnectionLabel();if(cloudSession){cloudSocketStart();cloudTick(true);}});
+      window.addEventListener('offline',function(){cloudSocketStop();if(cloudDirty)cloudStatus.textContent='Offline — alterações pendentes nesta sessão. Exporte uma cópia se precisar fechar.';});
+      document.addEventListener('visibilitychange',function(){if(!document.hidden&&cloudSession){cloudSocketStart();cloudTick(true);}});
+      window.addEventListener('focus',function(){if(cloudSession){cloudSocketStart();cloudTick(true);}});
+      cloudResolve.onclick=async function(){
+        if(!cloudConflict||cloudBusy||!navigator.onLine)return;
+        if(cloudEditProtected()){alert('Feche os formulários antes de resolver.');return;}
+        if(!confirm('Exporte primeiro uma cópia das alterações locais. A cópia online substituirá as alterações pendentes nesta sessão. Confirma?'))return;
+        cloudBusy=true;var epoch=cloudEditEpoch, mutation=cloudMutationEpoch;
+        try{
+          var rows=await cloudRequest(cloudPath()+'&select=payload,updated_at');
+          if(cloudEditProtected()||epoch!==cloudEditEpoch||mutation!==cloudMutationEpoch)throw new Error('Alteração durante a sincronização. Nenhum dado foi substituído.');
+          if(!Array.isArray(rows)||rows.length!==1)throw new Error('Banco indisponível.');
+          cloudApplyRemote(rows[0]);cloudDirty=false;cloudConflict=false;cloudResolve.hidden=true;
+        }catch(e){cloudStatus.textContent=e.message;}finally{cloudBusy=false;}
+      };
+      document.getElementById('cloudExport').onclick=exportBackup;
+
+      async function cloudRequest(path, method, body, extra){
+        if(cloudSession && cloudSession.refresh_token && !path.startsWith('/auth/v1/token') && !(extra&&extra.Authorization) && cloudSession.expires_at && cloudSession.expires_at <= Date.now()/1000+60){
+          if(!cloudRefresh)cloudRefresh=(async function(){try{cloudSession=await cloudRequest('/auth/v1/token?grant_type=refresh_token','POST',{refresh_token:cloudSession.refresh_token});cloudRealtimeToken();}finally{cloudRefresh=null;}})();
+          await cloudRefresh;
+        }
+        var headers=Object.assign({'apikey':cloudKey,'Content-Type':'application/json'},extra||{});
+        if(cloudSession && !headers.Authorization) headers.Authorization='Bearer '+cloudSession.access_token;
+        var controller=new AbortController(), timer=setTimeout(function(){controller.abort();},15000), r;try{r=await fetch(cloudURL+path,{method:method||'GET',headers:headers,body:body===undefined?undefined:JSON.stringify(body),signal:controller.signal});}finally{clearTimeout(timer);}
+        if(!r.ok) { var detail; try{detail=await r.json();}catch(e){} var error=new Error((detail&&(detail.msg||detail.message||detail.error_description))||('Falha na conexão ('+r.status+').')); error.code=detail&&(detail.error_code||detail.code); throw error; }
+        var responseText=await r.text();return responseText?JSON.parse(responseText):null;
+      }
+      function cloudPath(){return '/rest/v1/cpvidros_app_state?organization_id=eq.'+encodeURIComponent(cloudOrg);}
+      function cloudNormalize(data){
+        var state=Object.assign({quotes:[],cash:[],products:[],projects:[],nextProject:1,pixKey:'',nextQuote:1,nextItem:1,nextCash:1,nextProduct:1},data||{});
+        if(!Array.isArray(state.quotes)||!Array.isArray(state.cash))throw new Error('Formato de dados incompatível.');
+        if(!Array.isArray(state.products))state.products=[];
+        if(!Array.isArray(state.projects))state.projects=[];
+        ['stockItems','stockMoves','suppliers','temperaOrders','profiles','productionOrders','cutScraps','scrapHistory','techModels','techCalculations'].forEach(k=>{if(!Array.isArray(state[k]))state[k]=[];});
+        if(typeof state.pixKey!=='string')state.pixKey='';
+        function nextId(list){return list.reduce(function(m,v){return Math.max(m,Number(v.id)||0);},0)+1;}
+        ['Quote','Cash','Product','Project'].forEach(function(k){var field=k==='Cash'?'cash':k.toLowerCase()+'s';state['next'+k]=Math.max(Number(state['next'+k])||1,nextId(state[field]));});
+        var items=state.quotes.reduce(function(all,q){return all.concat(Array.isArray(q.items)?q.items:[]);},[]);
+        state.nextItem=Math.max(Number(state.nextItem)||1,nextId(items));
+        return state;
+      }
+      async function cloudRead(allowLocalImport){
+        var rows=await cloudRequest(cloudPath()+'&select=payload,updated_at');
+        if(!Array.isArray(rows)||rows.length>1)throw new Error('Resposta inesperada do banco online.');
+        var row=rows[0],remote=row&&row.payload;
+        var empty=!row||(remote&&typeof remote==='object'&&!Array.isArray(remote)&&Object.keys(remote).length===0);
+        if(!empty&&(!remote||!Array.isArray(remote.quotes)||!Array.isArray(remote.cash)))throw new Error('Formato de dados online incompatível. Nenhum dado foi substituído.');
+        cloudVersion=row?row.updated_at:null;
+        cloudEmpty=empty;
+        var local=empty?cloudLegacy():null;
+        var migrate=!!(allowLocalImport&&local&&confirm('O banco online está vazio. Importar os dados deste navegador para a empresa CPVIDROS? A cópia local original será preservada.'));
+        if(empty){DB=migrate?local:cloudNormalize({});}else{DB=cloudNormalize(remote);}
+        ensureProducts(true);
+        render();cloudStatus.textContent=empty?(local?'Online — dados antigos disponíveis para recuperação':'Online — banco vazio; importe uma cópia se necessário'):'Online — dados carregados';
+        cloudRecoveryVisibility();
+        if(migrate){cloudDirty=true;await cloudWrite();}
+      }
+      async function cloudWrite(){
+        if(cloudBusy||!cloudSession||!teamAdmin()||!cloudDirty||cloudConflict)return;
+        if(!navigator.onLine){cloudStatus.textContent='Offline — alterações pendentes nesta sessão. Exporte uma cópia se precisar fechar.';return;}
+        cloudBusy=true; cloudDirty=false; cloudStatus.textContent='Salvando…';
+        try{
+          var stamp=new Date().toISOString(), data={payload:JSON.parse(JSON.stringify(DB)),updated_at:stamp,updated_by:cloudSession.user.id};
+          var rows=cloudVersion?await cloudRequest(cloudPath()+'&updated_at=eq.'+encodeURIComponent(cloudVersion),'PATCH',data,{'Prefer':'return=representation'}):await cloudRequest('/rest/v1/cpvidros_app_state','POST',Object.assign({organization_id:cloudOrg},data),{'Prefer':'return=representation'});
+          if(!Array.isArray(rows)||rows.length!==1){cloudSetConflict();cloudBusy=false;return;}
+          cloudVersion=rows[0].updated_at; cloudEmpty=false; cloudRecoveryVisibility(); cloudStatus.textContent='Salvo online — '+new Date().toLocaleTimeString('pt-BR');
+        }catch(e){if(e.code==='23505'){cloudSetConflict();}else{cloudDirty=true;cloudStatus.textContent=e.message+' Dados ainda não enviados. Nova tentativa automática; exporte uma cópia antes de fechar.';}cloudBusy=false;return;}
+        cloudBusy=false;if(cloudDirty)cloudWrite();
+      }
+      document.getElementById('cloudLogin').addEventListener('submit',async function(e){e.preventDefault();var b=this.querySelector('button');b.disabled=true;cloudMessage.textContent='Conectando…';try{
+        cloudSession=await cloudRequest('/auth/v1/token?grant_type=password','POST',{email:document.getElementById('cloudEmail').value.trim(),password:document.getElementById('cloudPassword').value});
+        var memberPath='/rest/v1/cpvidros_members?select=organization_id,role&user_id=eq.'+encodeURIComponent(cloudSession.user.id);var members=await cloudRequest(memberPath);if(Array.isArray(members)&&members.length===0){var inviteCode=prompt('Informe o código de convite individual enviado pelo proprietário.');if(!inviteCode)throw new Error('Código de convite necessário.');var activated=await teamRpc('cpvidros_claim_invite_code',{p_code:inviteCode.trim()});if(!activated)throw new Error('Código inválido, vencido ou e-mail não confirmado.');members=await cloudRequest(memberPath);}
+        if(!Array.isArray(members)||members.length!==1||!roleNames[members[0].role])throw new Error('Acesso à empresa não autorizado. Solicite autorização ao proprietário e confirme seu e-mail.');cloudOrg=members[0].organization_id;cloudRole=members[0].role;if(teamAdmin())await cloudRead(true);teamSetIdentity();document.getElementById('cloudPassword').value='';document.getElementById('cloudGate').hidden=true;document.body.classList.add('cloud-ready');if(teamAdmin())cloudStartSync();else cloudConnectionLabel();teamStart();
+      }catch(e){cloudSession=null;cloudRole=null;cloudMessage.textContent=e.message;}finally{b.disabled=false;}});
+      cloudRecoverLocal.onclick=async function(){
+        if(!cloudSession||cloudBusy||cloudDirty||!cloudEmpty)return;
+        var local=cloudLegacy();if(!local){cloudRecoveryVisibility();return;}
+        if(!confirm('Recuperar '+local.quotes.length+' orçamento(s) deste aparelho para o banco online vazio? A cópia original será preservada.'))return;
+        cloudBusy=true;
+        try{
+          var rows=await cloudRequest(cloudPath()+'&select=payload,updated_at');
+          if(!Array.isArray(rows)||rows.length>1)throw new Error('Resposta inesperada do banco.');
+          var row=rows[0];
+          if(row&&(!row.payload||typeof row.payload!=='object'||Array.isArray(row.payload)||Object.keys(row.payload).length)){cloudEmpty=false;cloudRecoveryVisibility();throw new Error('O banco já contém dados. Sincronize antes de continuar; nada foi substituído.');}
+          if(cloudDirty)throw new Error('Há alterações em andamento. Sincronize antes de recuperar.');
+          if(DB.quotes.length||DB.cash.length||DB.products.length||DB.projects.length||DB.pixKey)throw new Error('Existem dados na tela. Exporte uma cópia antes de recuperar.');
+          cloudVersion=row?row.updated_at:null;DB=local;ensureProducts(true);render();cloudDirty=true;
+        }catch(e){cloudStatus.textContent=e.message;return;}finally{cloudBusy=false;}
+        await cloudWrite();
+      };
+      document.getElementById('cloudSync').onclick=async function(){if(!cloudSession||cloudBusy)return;if(cloudConflict){alert('Exporte uma cópia e use Resolver conflito.');return;}if(!navigator.onLine){alert('Sem conexão. A sincronização será retomada quando a internet voltar.');return;}await cloudTick(true);};
+      document.getElementById('cloudExit').onclick=async function(){if(cloudBusy||cloudDirty){alert('Sincronize os dados antes de sair.');return;}cloudSocketStop();clearInterval(cloudPoll);clearInterval(teamTimer);cloudPoll=null;try{await cloudRequest('/auth/v1/logout','POST');}catch(e){}location.reload();};
+
+      // Recuperação de senha: tokens somente em memória; nenhum dado comercial é alterado.
+      var recoveryToken=null, passwordMode=null, passwordBusy=false;
+      var gate=document.getElementById('cloudGate'), loginForm=document.getElementById('cloudLogin'), passwordForm=document.getElementById('passwordForm'), passwordMessage=document.getElementById('passwordMessage');
+      var resetRedirect='https://cpvidrosv3projetostecnicos.vercel.app/';
+      function showPassword(mode){
+        passwordMode=mode; gate.hidden=false; loginForm.hidden=true; passwordForm.hidden=false;
+        passwordForm.reset(); passwordMessage.textContent='';
+        document.getElementById('passwordInfo').textContent=mode==='recovery'?'Crie uma nova senha para sua conta.':'Altere a senha da conta conectada.';
+      }
+      function closePassword(){
+        passwordForm.reset();passwordMessage.textContent='';passwordForm.hidden=true;loginForm.hidden=false;
+        recoveryToken=null;passwordMode=null;gate.hidden=!!cloudSession;
+      }
+      function authMessage(e){
+        if(e.code==='reauthentication_needed'||e.code==='reauthentication_not_valid'||e.code==='session_expired'||e.code==='session_not_found')return 'Sua sessão precisa ser confirmada. Use Esqueci minha senha para receber um novo link.';
+        return e.message||'Não foi possível concluir. Tente novamente.';
+      }
+      document.getElementById('cloudForgot').onclick=async function(){
+        var email=document.getElementById('cloudEmail'), b=this;
+        if(!email.value.trim()||!email.checkValidity()){cloudMessage.textContent='Informe seu e-mail cadastrado acima.';email.focus();return;}
+        b.disabled=true;cloudMessage.textContent='Solicitando link de recuperação…';
+        try{
+          await cloudRequest('/auth/v1/recover?redirect_to='+encodeURIComponent(resetRedirect),'POST',{email:email.value.trim()});
+          cloudMessage.textContent='Se o e-mail estiver cadastrado, você receberá um link. Confira também a caixa de spam.';
+        }catch(e){cloudMessage.textContent=authMessage(e);}finally{b.disabled=false;}
+      };
+      document.getElementById('cloudChange').onclick=function(){if(cloudSession)showPassword('change');};
+      document.getElementById('cancelPassword').onclick=function(){if(!passwordBusy)closePassword();};
+      passwordForm.onsubmit=async function(e){
+        e.preventDefault();if(passwordBusy)return;
+        var a=document.getElementById('newPassword').value,b=document.getElementById('confirmPassword').value;
+        if(a.length<8||a!==b){passwordMessage.textContent='Use pelo menos 8 caracteres e confirme a mesma senha.';return;}
+        var token=passwordMode==='recovery'?recoveryToken:cloudSession&&cloudSession.access_token;
+        if(!token){passwordMessage.textContent='Sessão inválida. Solicite outro link.';return;}
+        var submit=this.querySelector('button[type="submit"]');passwordBusy=true;submit.disabled=true;passwordMessage.textContent='Atualizando senha…';
+        try{
+          await cloudRequest('/auth/v1/user','PUT',{password:a},{Authorization:'Bearer '+token});
+          var wasRecovery=passwordMode==='recovery';closePassword();
+          if(wasRecovery){cloudMessage.textContent='Senha alterada. Entre com seu e-mail e a nova senha.';}
+          else {alert('Senha alterada com sucesso. Guarde sua nova senha em local seguro.');}
+        }catch(e){passwordMessage.textContent=authMessage(e);}finally{passwordBusy=false;submit.disabled=false;}
+      };
+      (async function handleRecovery(){
+        var hash=new URLSearchParams(location.hash.slice(1)), query=new URLSearchParams(location.search);
+        var isRecovery=hash.get('type')==='recovery'||query.get('type')==='recovery';
+        var token=hash.get('access_token'), tokenHash=query.get('token_hash');
+        var error=hash.get('error')||query.get('error');
+        if(!isRecovery&&!error){if(hash.get('type')==='signup'||hash.get('type')==='email'||query.get('type')==='signup'){history.replaceState(null,'',location.pathname);cloudMessage.textContent='E-mail confirmado. Entre com sua conta.';}return;}
+        // Remover credenciais do endereço antes de qualquer nova operação.
+        history.replaceState(null,'',location.pathname);
+        if(error){cloudMessage.textContent='Link inválido ou expirado. Solicite outro em Esqueci minha senha.';return;}
+        try{
+          if(!token&&tokenHash){var verified=await cloudRequest('/auth/v1/verify','POST',{token_hash:tokenHash,type:'recovery'});token=verified&&verified.access_token;}
+          if(!token)throw new Error('Link incompleto. Solicite uma nova recuperação.');
+          recoveryToken=token;showPassword('recovery');
+        }catch(e){cloudMessage.textContent=authMessage(e);}
+      })();
+
+      window.addEventListener('beforeunload',function(e){if(cloudDirty||cloudBusy){e.preventDefault();e.returnValue='';}});
+    </script>
+  </body>
+</html>
+);
+ if(fixed.test(s))value=Number(s);else if((m=s.match(simple))||(m=s.match(div))){value=(m[1]==='L'?L:A)+(m[2]==='-'?-1:1)*Number(m[3]||0);if(m[4]){if(Number(m[4])<=0)throw Error('Divisor inválido.');value/=Number(m[4]);}}else if((m=s.match(direct))){if(Number(m[2])<=0)throw Error('Divisor inválido.');value=(m[1]==='L'?L:A)/Number(m[2]);}else throw Error('Fórmula inválida: '+raw);
+ if(!Number.isFinite(value)||value<=0||value>30000)throw Error('Resultado fora dos limites: '+raw);const result=Math.round(value*10)/10;if(result<=0)throw Error('Resultado arredondado inválido.');return result;
+}
+      function cpTechCalculate(m,L,A,units,profiles,items){
+ if(!Number.isFinite(L)||!Number.isFinite(A)||L<=0||A<=0||L>30000||A>30000||!Number.isInteger(units)||units<1||units>100)throw Error('Dimensões ou quantidade inválidas.');
+ if(!m||!m.source||!m.confirmed||!Array.isArray(m.rows)||!m.rows.length||m.rows.length>50)throw Error('Modelo sem regras conferidas.');
+ let total=0;return m.rows.map(r=>{const qty=r.qty*units;if(!r.name||!Number.isInteger(r.qty)||r.qty<1||qty>1000||(total+=qty)>2000)throw Error('Quantidade inválida; limite de 2.000 peças.');
+ if(r.kind==='perfil'){const p=profiles.find(p=>p.id===r.ref),i=p&&items.find(i=>i.id===p.item&&i.type==='aluminio'&&i.unit==='barra');if(!p||!i)throw Error('Perfil indisponível: '+r.name);const length=cpTechFormula(r.f1,L,A);if(length>p.length)throw Error('Peça maior que a barra: '+r.name);return {kind:r.kind,name:r.name,qty,profile:p.id,item:i.id,label:p.code+' · '+i.name+' '+i.detail,length,note:r.note};}
+ if(r.kind==='vidro'){const w=cpTechFormula(r.f1,L,A),h=cpTechFormula(r.f2,L,A);if(w>10000||h>10000||![4,5,6,8,10,12,15,19].includes(r.thickness))throw Error('Vidro fora dos limites.');return {kind:r.kind,name:r.name,qty,w,h,thickness:r.thickness,area:w*h*qty/1000000,note:r.note};}
+ if(r.kind==='ferragem'){const i=items.find(i=>i.id===r.ref&&i.unit==='un');if(!i)throw Error('Material indisponível: '+r.name);return {kind:r.kind,name:r.name,qty,item:i.id,label:i.name+' '+i.detail,note:r.note};}throw Error('Tipo inválido.');});
+}
+      var cpTechOpen=null,cpTechMode='calc',cpTechGlassPrefill=null;
+      function cpTechRow(){
+        var div=document.createElement('div');div.className='card stack-sm';div.style.padding='12px';
+        div.innerHTML='<label class="field">Tipo<select class="input" data-r="kind"><option value="perfil">Perfil</option><option value="vidro">Vidro</option><option value="ferragem">Ferragem / material unitário</option></select></label><label class="field">Peça / posição<input class="input" data-r="name" maxlength="100" required></label><label class="field" data-box="perfil">Perfil<select class="input" data-r="profile"><option value="">Selecione</option>'+DB.profiles.map(p=>{var i=DB.stockItems.find(i=>i.id===p.item);return '<option value="'+esc(p.id)+'">'+esc(p.line+' · '+p.code+' · '+(i?i.name+' '+i.detail:''))+'</option>';}).join('')+'</select></label><label class="field" data-box="ferragem" hidden>Material unitário<select class="input" data-r="item"><option value="">Selecione</option>'+DB.stockItems.filter(i=>i.unit==='un').map(i=>'<option value="'+esc(i.id)+'">'+esc(i.name+' '+i.detail)+'</option>').join('')+'</select></label><label class="field" data-box="formula">Fórmula de comprimento / largura<input class="input" data-r="f1" maxlength="60" placeholder="A-30"></label><label class="field" data-box="vidro" hidden>Fórmula de altura<input class="input" data-r="f2" maxlength="60"></label><label class="field" data-box="vidro" hidden>Espessura (mm)<select class="input" data-r="thickness">'+[4,5,6,8,10,12,15,19].map(n=>'<option '+(n===10?'selected':'')+'>'+n+'</option>').join('')+'</select></label><label class="field">Quantidade por esquadria<input class="input" data-r="qty" type="number" min="1" max="1000" step="1" value="1" required></label><label class="field">Orientação de corte, usinagem, acabamento e notas<textarea class="input" data-r="note" maxlength="500"></textarea></label><button type="button" class="pill" data-remove>Remover peça</button>';
+        var k=div.querySelector('[data-r="kind"]');k.onchange=()=>div.querySelectorAll('[data-box]').forEach(el=>el.hidden=!(el.dataset.box===k.value||(el.dataset.box==='formula'&&k.value!=='ferragem')));div.querySelector('[data-remove]').onclick=()=>div.remove();return div;
+      }
+      function cpTech(){
+        if(!cpBizReady())return;cpBizFields();var t=DB.techCalculations.find(x=>x.id===cpTechOpen);if(t){cpTechDetail(t);return;}
+        var tabs='<div class="cp-actions cp-no-print"><button id="tech-calc-tab" class="pill">Calculadora</button><button id="tech-model-tab" class="pill">Modelos técnicos</button></div>';
+        if(cpTechMode==='models'){
+          app.innerHTML='<h2>Modelos técnicos de esquadrias</h2>'+tabs+'<p class="dim">L = largura; A = altura. Sintaxe: L-30, (L-30)/2, A, 100. Exemplos de sintaxe, não descontos recomendados. Resultado arredondado a 0,1 mm. Cadastre somente regras verificadas.</p>'+cpBizForm('tech-model',cpBizField('tm-name','Nome do modelo','required maxlength="120"')+cpBizSelect('tm-type','Tipo',[['Porta','Porta'],['Janela','Janela'],['Fachada','Fachada'],['Painel fixo','Painel fixo'],['Outro','Outro']])+cpBizField('tm-line','Linha e variante exata','required maxlength="120"')+cpBizField('tm-source','Fabricante, catálogo, revisão e página','required maxlength="200"')+cpBizField('tm-leaves','Folhas / módulos','type="number" min="1" max="12" value="1" required')+'<div id="tm-rows" class="stack"></div><button type="button" class="pill" id="tm-add">+ Adicionar peça</button><label><input type="checkbox" id="tm-confirm" required> Conferi fórmulas, quantidades, folgas, corte e usinagens no catálogo aplicável.</label>','Salvar modelo')+'<h3>Modelos registrados</h3>'+DB.techModels.map(m=>'<div class="card" style="padding:12px;margin:8px 0"><b>'+esc(m.name)+'</b><p>'+esc(m.line)+' · '+esc(m.source)+'</p><details><summary>'+m.rows.length+' regras · '+m.leaves+' folhas</summary>'+m.rows.map(r=>'<p>'+esc(r.name)+' · '+esc(r.f1||'')+' '+esc(r.f2||'')+' · Qtd. '+r.qty+' · '+esc(r.note)+'</p>').join('')+'</details></div>').join('');
+          var rows=document.getElementById('tm-rows');rows.appendChild(cpTechRow());document.getElementById('tm-add').onclick=()=>{if(rows.children.length>=50){alert('Máximo de 50 regras.');return;}rows.appendChild(cpTechRow());};
+          cpBizSubmit('tech-model',()=>{cpProdGuard();var name=cpBizText('tm-name'),line=cpBizText('tm-line'),source=cpBizText('tm-source'),leaves=Number(cpBizText('tm-leaves'));if(!name||!line||!source||!Number.isInteger(leaves)||leaves<1||leaves>12||!document.getElementById('tm-confirm').checked)throw Error('Confira os dados e a referência.');var rules=Array.from(rows.children).map(el=>{var get=k=>el.querySelector('[data-r="'+k+'"]').value.trim(),kind=get('kind'),r={kind,name:get('name'),qty:Number(get('qty')),ref:kind==='perfil'?get('profile'):kind==='ferragem'?get('item'):'',f1:kind==='ferragem'?'':get('f1'),f2:kind==='vidro'?get('f2'):'',thickness:Number(get('thickness')),note:get('note')};if(!r.name||!Number.isInteger(r.qty)||r.qty<1||r.qty>1000)throw Error('Confira nome e quantidade.');if(kind==='perfil'&&(!DB.profiles.some(p=>p.id===r.ref)||!r.note))throw Error('Escolha o perfil e informe orientação de corte.');if(kind==='ferragem'&&!DB.stockItems.some(i=>i.id===r.ref&&i.unit==='un'))throw Error('Escolha material unitário.');if(kind!=='ferragem'&&!r.f1)throw Error('Informe a fórmula.');if(kind==='vidro'&&!r.f2)throw Error('Informe a fórmula de altura.');return r;});if(!rules.length)throw Error('Adicione uma peça.');DB.techModels.push({id:cpBizId(),name,line,source,leaves,type:cpBizText('tm-type'),confirmed:true,rows:rules,date:new Date().toISOString()});save();cpTech();});
+        }else{
+          var models=DB.techModels,quotes=DB.quotes.filter(q=>q.status==='aprovado');
+          app.innerHTML='<h2>Calculadora técnica</h2>'+tabs+'<p class="dim">Calcule por modelo conferido. Vincule um projeto ou orçamento aprovado, se desejar.</p>'+(models.length?cpBizForm('tech-calc',cpBizSelect('tc-model','Modelo',models.map(m=>[m.id,m.name+' · '+m.line]))+cpBizSelect('tc-project','Projeto',[['','Medidas avulsas']].concat(DB.projects.map(p=>[String(p.id),p.name+' · '+p.width+' × '+p.height])))+cpBizSelect('tc-quote','Orçamento',[['','Sem orçamento']].concat(quotes.map(q=>[String(q.id),q.clientName+' · '+(q.title||q.id)])))+cpBizField('tc-name','Obra / referência','required maxlength="150"')+cpBizField('tc-l','Largura de referência (mm)','type="number" min="1" max="30000" step=".1" required')+cpBizField('tc-a','Altura de referência (mm)','type="number" min="1" max="30000" step=".1" required')+cpBizField('tc-units','Esquadrias iguais','type="number" min="1" max="100" value="1" step="1" required')+'<label><input id="tc-confirm" type="checkbox" required> Conferi medidas e modelo aplicável à obra.</label>','Calcular e salvar ficha'):'<p>Cadastre primeiro um modelo com fórmulas conferidas.</p>')+'<h3>Fichas salvas</h3>'+DB.techCalculations.slice().reverse().map(t=>'<div class="card" style="padding:12px;margin:8px 0"><b>'+esc(t.name)+'</b><p>'+esc(t.model.name)+' · '+esc(t.L)+' × '+esc(t.A)+' mm</p><button class="pill" data-tech-open="'+esc(t.id)+'">Abrir ficha</button></div>').join('');
+          if(models.length){document.getElementById('tc-project').onchange=function(){var p=DB.projects.find(p=>String(p.id)===this.value);if(p){document.getElementById('tc-l').value=p.width;document.getElementById('tc-a').value=p.height;document.getElementById('tc-name').value=p.name||'';}document.getElementById('tc-confirm').checked=false;};
+          cpBizSubmit('tech-calc',()=>{cpProdGuard();var m=models.find(m=>m.id===cpBizText('tc-model')),pr=DB.projects.find(p=>String(p.id)===cpBizText('tc-project')),q=quotes.find(q=>String(q.id)===cpBizText('tc-quote')),name=cpBizText('tc-name'),L=Number(cpBizText('tc-l')),A=Number(cpBizText('tc-a')),units=Number(cpBizText('tc-units'));if(!m||!name||!document.getElementById('tc-confirm').checked)throw Error('Confira modelo e medidas.');if(pr&&(Number(pr.leaves)!==m.leaves||L!==Number(pr.width)||A!==Number(pr.height)))throw Error('Projeto difere do modelo ou das medidas.');var result=cpTechCalculate(m,L,A,units,DB.profiles,DB.stockItems),t={id:cpBizId(),name,L,A,units,model:JSON.parse(JSON.stringify(m)),result,projectId:pr?pr.id:null,quoteId:q?q.id:null,quoteLabel:q?q.clientName+' · '+(q.title||''):null,date:new Date().toISOString()};DB.techCalculations.push(t);save();cpTechOpen=t.id;cpTech();});}
+          app.querySelectorAll('[data-tech-open]').forEach(b=>b.onclick=()=>{cpTechOpen=b.dataset.techOpen;cpTech();});
+        }
+        document.getElementById('tech-calc-tab').onclick=()=>{cpTechMode='calc';cpTech();};document.getElementById('tech-model-tab').onclick=()=>{cpTechMode='models';cpTech();};
+      }
+      function cpTechList(rows,glassButtons){return rows.map((r,i)=>{var content=r.kind==='perfil'?esc(r.label)+' · '+esc(r.length)+' mm':r.kind==='vidro'?esc(r.w)+' × '+esc(r.h)+' mm · '+esc(r.thickness)+' mm · '+cpBizNum(r.area)+' m² total':esc(r.label);return '<div class="card cp-cut-bar" style="padding:12px;margin:8px 0"><b>'+esc(r.name)+' · '+esc(r.qty)+' un.</b><p>'+content+'</p><p style="white-space:pre-wrap">'+esc(r.note||'')+'</p>'+(glassButtons&&r.kind==='vidro'?'<button class="pill cp-no-print" data-tech-glass="'+i+'">Preparar pedido de têmpera</button>':'')+'</div>';}).join('');}
+      function cpTechDetail(t){
+        var order=DB.productionOrders.find(o=>o.techId===t.id),pr={name:t.name,type:t.model.type,width:t.L,height:t.A,leaves:t.model.leaves,glass:'Representação ilustrativa',finish:'Natural (alumínio)',profile:t.model.line};
+        app.innerHTML='<button id="tech-back" class="pill cp-no-print">Voltar</button><h2>Ficha técnica · '+esc(t.name)+'</h2><p>'+esc(t.model.name)+' · '+esc(t.model.line)+' · '+esc(t.units)+' un.</p><p>Referência: '+esc(t.model.source)+'</p><p>'+esc(t.L)+' × '+esc(t.A)+' mm · '+esc(t.model.leaves)+' folha(s)</p>'+projectSvg2D(pr)+'<p class="dim">Vista geométrica ilustrativa. Regras informadas pelo responsável, não certificadas pelo aplicativo. Confira antes de fabricar.</p><h3>Lista de materiais e corte</h3>'+cpTechList(t.result,true)+'<div class="cp-actions cp-no-print"><button class="pill" id="tech-print">Imprimir / salvar PDF</button><button class="btn-accent" id="tech-op">'+(order?'Abrir ordem vinculada':'Criar ordem de produção')+'</button></div>';
+        document.getElementById('tech-back').onclick=()=>{cpTechOpen=null;cpTech();};document.getElementById('tech-print').onclick=()=>window.print();
+        document.getElementById('tech-op').onclick=()=>{try{cpProdGuard();var existing=DB.productionOrders.find(o=>o.techId===t.id);if(existing){cpProdOpen=existing.id;setTab('production');return;}if(!confirm('Criar ordem com a lista técnica? Nenhum material será baixado agora.'))return;var date=new Date().toISOString(),o={id:cpBizId(),techId:t.id,title:t.name,quoteId:t.quoteId,quoteLabel:t.quoteLabel,due:'',notes:'Ficha '+t.id.slice(0,8)+' · '+t.model.name+' · '+t.model.source,status:'planejada',batches:[],technical:JSON.parse(JSON.stringify(t.result)),history:[{status:'planejada',date}]};DB.productionOrders.push(o);save();cpProdOpen=o.id;setTab('production');}catch(e){alert(e.message);}};
+        app.querySelectorAll('[data-tech-glass]').forEach(b=>b.onclick=()=>{var r=t.result[Number(b.dataset.techGlass)];if(!r||r.kind!=='vidro')return;cpTechGlassPrefill={ref:(t.name+' · '+r.name).slice(0,120),w:r.w,h:r.h,qty:r.qty,thickness:r.thickness};cpOrderOpen=null;setTab('tempera');});
+      }
+      function cpTechLoadCut(o){if(!Array.isArray(o.technical))return;app.querySelectorAll('[data-tech-cut]').forEach(b=>b.onclick=()=>{var r=o.technical[Number(b.dataset.techCut)],p=document.getElementById('op-profile'),l=document.getElementById('op-pieces'),m=document.getElementById('op-machining');if(!r||r.kind!=='perfil'||!p||!l||!m)return;if(!Array.from(p.options).some(x=>x.value===r.profile)){alert('Perfil indisponível.');return;}if(l.value&&!confirm('Substituir o lote não confirmado?'))return;p.value=r.profile;l.value=r.length+' x '+r.qty;m.value=r.name+' · '+r.note;l.dispatchEvent(new Event('input',{bubbles:true}));l.scrollIntoView();});}
+      document.getElementById('cloudTechnical').onclick=()=>{if(cpBizReady()){cpTechOpen=null;cpTechMode='calc';setTab('technical');}};
+
+      // CPVIDROS V3.7: equipe e setores
+      var cloudRole=null, teamTimer=null, teamChecking=false, teamSerial=0, teamBusy=false;
+      var sectorNames={comercial:'Comercial',producao:'Produção',instalacao:'Instalação'};
+      var roleNames={owner:'Proprietário',admin:'Administrador',member:'Funcionário'};
+      var taskStatuses={recebido:'Recebido',andamento:'Em andamento',impedido:'Impedido',concluido:'Concluído'};
+      function teamAdmin(){return cloudRole==='owner'||cloudRole==='admin';}
+      function teamUrl(table){return '/rest/v1/'+table+'?organization_id=eq.'+encodeURIComponent(cloudOrg);}
+      function teamRpc(name,args){return cloudRequest('/rest/v1/rpc/'+name,'POST',args);}
+      function teamDate(value){return value?new Date(value).toLocaleString('pt-BR'):'—';}
+      function teamSectorText(sectors){return (sectors||[]).map(function(s){return sectorNames[s]||s;}).join(', ')||'Nenhum';}
+      function teamCheckboxes(selected){return Object.keys(sectorNames).map(function(s){return '<label style="display:block;padding:6px"><input type="checkbox" name="team-sector" value="'+s+'" '+((selected||[]).includes(s)?'checked':'')+'> '+sectorNames[s]+'</label>';}).join('');}
+      function teamOptions(values,selected){return Object.keys(values).map(function(k){return '<option value="'+esc(k)+'" '+(k===selected?'selected':'')+'>'+esc(values[k])+'</option>';}).join('');}
+      function teamSetIdentity(){
+        document.body.classList.toggle('employee-mode',!teamAdmin());
+        document.getElementById('cloudRoleLabel').textContent=roleNames[cloudRole]||'';
+        document.getElementById('cloudTeam').hidden=!teamAdmin();
+        if(!teamAdmin()){DB=cloudNormalize({});draft=null;projectDraft=null;cloudDirty=false;cloudStatus.textContent='Acesso aos setores';setTab('sectors');}
+      }
+      async function teamCheckAccess(){
+        if(!cloudSession||teamChecking||!navigator.onLine)return;
+        teamChecking=true;
+        try{
+          var list=await cloudRequest('/rest/v1/cpvidros_members?select=organization_id,role&user_id=eq.'+encodeURIComponent(cloudSession.user.id));
+          if(!Array.isArray(list)||list.length!==1||list[0].organization_id!==cloudOrg||list[0].role!==cloudRole){
+            cloudSocketStop();clearInterval(cloudPoll);clearInterval(teamTimer);cloudSession=null;cloudDirty=false;cloudBusy=false;DB=cloudNormalize({});app.innerHTML='';
+            alert('Seu acesso foi alterado. Entre novamente.');location.reload();
+          }
+        }catch(e){if(!teamAdmin())cloudStatus.textContent='Acesso: conexão pendente';}
+        finally{teamChecking=false;}
+      }
+      function teamStart(){
+        if(!teamTimer)teamTimer=setInterval(teamCheckAccess,10000);
+        window.addEventListener('online',teamCheckAccess);window.addEventListener('focus',teamCheckAccess);
+      }
+      document.getElementById('cloudTeam').onclick=function(){if(teamAdmin())setTab('team');};
+      document.getElementById('cloudSectors').onclick=function(){if(cloudSession)setTab('sectors');};
+      document.getElementById('cloudRegister').onclick=async function(){
+        var email=document.getElementById('cloudEmail'),pw=document.getElementById('cloudPassword'),btn=this;
+        if(!email.value.trim()||!email.checkValidity()||pw.value.length<8){cloudMessage.textContent='Informe o e-mail autorizado pelo proprietário e uma senha com pelo menos 8 caracteres.';return;}
+        if(!confirm('Criar conta individual? O acesso à empresa depende da autorização do proprietário.'))return;
+        btn.disabled=true;
+        try{await cloudRequest('/auth/v1/signup?redirect_to='+encodeURIComponent(location.origin+'/'),'POST',{email:email.value.trim(),password:pw.value});pw.value='';cloudMessage.textContent='Conta solicitada. Confirme o e-mail recebido e depois entre. Se já tem conta, use Entrar ou Esqueci minha senha.';}
+        catch(e){cloudMessage.textContent=e.message;}finally{btn.disabled=false;}
+      };
+      function teamPanel(){
+        if(!teamAdmin()){setTab('sectors');return;}
+        var seq=++teamSerial;app.innerHTML='<h2>Equipe e administração</h2><p>Carregando…</p>';
+        (async function(){try{
+          var d=await Promise.all([teamRpc('cpvidros_team_directory',{p_org:cloudOrg}),cloudRequest(teamUrl('cpvidros_team_invites')+'&select=email,display_name,role,sectors,created_at,invite_code&order=created_at.desc'),cloudRequest(teamUrl('cpvidros_team_audit')+'&select=actor_id,action,subject,occurred_at&order=occurred_at.desc&limit=50'),cloudRequest(teamUrl('cpvidros_change_audit')+'&select=actor_id,operation,occurred_at&order=occurred_at.desc&limit=50'),cloudRequest(teamUrl('cpvidros_state_backups')+'&select=id,captured_at&order=captured_at.desc&limit=30')]);
+          if(seq!==teamSerial||ui.tab!=='team'||!teamAdmin())return;
+          var people=d[0],invites=d[1],events=d[2],writes=d[3],backups=d[4],owner=cloudRole==='owner',byId={};
+          people.forEach(function(p){byId[p.user_id]=p.name||p.email;});
+          var html='<h2>Equipe e administração</h2><p>'+people.length+' usuário(s) ativo(s) · '+invites.length+' autorização(ões) pendente(s)</p>';
+          if(owner)html+='<form id="team-form" class="card stack" style="padding:14px"><h3 id="team-form-title">Autorizar funcionário</h3><label class="field">Nome<input id="team-name" class="input" required maxlength="120"></label><label class="field">E-mail<input id="team-email" class="input" type="email" required maxlength="254"></label><label class="field">Perfil<select id="team-role" class="input">'+teamOptions({member:roleNames.member,admin:roleNames.admin},'member')+'</select></label><div id="team-sector-box">'+teamCheckboxes([])+'</div><p class="dim">Funcionário: tarefas dos setores. Administrador: acesso comercial, financeiro e a todos os setores. Somente o proprietário altera usuários.</p><button class="btn-accent">Salvar autorização</button><button id="team-reset" type="button" class="pill" hidden>Cancelar edição</button><p id="team-msg" role="status"></p></form><p class="dim">Envie o endereço do aplicativo e o código individual ao funcionário, em particular. Ele usa Criar conta, confirma o e-mail, entra e informa o código. A autorização vence em 30 dias; não envia convite por e-mail automaticamente.</p>';
+          html+='<h3>Usuários ativos</h3>'+people.map(function(p,i){return '<div class="card stack-sm" style="padding:12px;margin:8px 0"><b>'+esc(p.name||p.email)+'</b><span>'+esc(p.email||'')+'</span><span>'+esc(roleNames[p.role]||p.role)+' · '+esc(teamSectorText(p.sectors))+'</span>'+(owner&&p.role!=='owner'?'<div class="row"><button class="pill" data-team-edit="'+i+'">Editar</button><button class="pill" data-team-revoke="'+i+'">Revogar acesso</button></div>':'')+'</div>';}).join('');
+          html+='<h3>Autorizações pendentes</h3>'+(invites.length?invites.map(function(p,i){return '<div class="card stack-sm" style="padding:12px;margin:8px 0"><b>'+esc(p.display_name)+'</b><span>'+esc(p.email)+' · '+esc(roleNames[p.role])+'</span><span>'+esc(teamSectorText(p.sectors))+'</span><span class="dim">'+esc(teamDate(p.created_at))+'</span>'+(owner?'<button class="pill" data-team-code="'+i+'">Copiar código de convite</button><button class="pill" data-team-cancel="'+i+'">Cancelar autorização</button>':'')+'</div>';}).join(''):'<p class="dim">Nenhuma autorização pendente.</p>');
+          var combined=events.map(function(a){return {who:a.actor_id,action:({invite:'Autorização',edit:'Permissões alteradas',revoke:'Acesso revogado',cancel_invite:'Autorização cancelada',claim:'Conta ativada',task_create:'Tarefa criada',task_close:'Tarefa encerrada',task_reopen:'Tarefa reaberta'})[a.action]||a.action,subject:a.subject,date:a.occurred_at};}).concat(writes.map(function(a){return {who:a.actor_id,action:'Dados comerciais '+a.operation,subject:'',date:a.occurred_at};})).sort(function(a,b){return String(b.date).localeCompare(String(a.date));}).slice(0,50);
+          html+='<h3>Histórico administrativo</h3>'+(combined.length?combined.map(function(a){return '<div class="card" style="padding:10px;margin:6px 0"><b>'+esc(a.action)+'</b><p class="dim">'+esc(byId[a.who]||a.who)+' · '+esc(teamDate(a.date))+'</p><p>'+esc(a.subject||'')+'</p></div>';}).join(''):'<p>Nenhum registro.</p>');
+          html+='<h3>Backups online</h3>'+(backups.length?backups.map(function(b,i){return '<div class="card row" style="padding:10px;margin:6px 0"><span class="grow">'+esc(teamDate(b.captured_at))+'</span><button class="pill" data-team-backup="'+i+'">Baixar</button></div>';}).join(''):'<p>Nenhum backup anterior.</p>')+'<button id="team-refresh" class="pill">Atualizar painel</button>';
+          app.innerHTML=html;var editing=null;
+          function resetForm(){editing=null;document.getElementById('team-form').reset();document.getElementById('team-email').disabled=false;document.getElementById('team-sector-box').innerHTML=teamCheckboxes([]);document.getElementById('team-form-title').textContent='Autorizar funcionário';document.getElementById('team-reset').hidden=true;}
+          async function manage(action,p){if(teamBusy)return;teamBusy=true;try{await teamRpc('cpvidros_team_manage',{p_org:cloudOrg,p_action:action,p_email:p.email||null,p_name:p.name||null,p_role:p.role||null,p_sectors:p.sectors||null,p_user:p.user_id||null});if(ui.tab==='team')teamPanel();}catch(e){alert(e.message);}finally{teamBusy=false;}}
+          if(owner){
+            document.getElementById('team-reset').onclick=resetForm;
+            document.getElementById('team-form').onsubmit=function(e){e.preventDefault();var p={email:document.getElementById('team-email').value.trim(),name:document.getElementById('team-name').value.trim(),role:document.getElementById('team-role').value,sectors:Array.from(app.querySelectorAll('input[name="team-sector"]:checked')).map(function(x){return x.value;}),user_id:editing&&editing.user_id};if(p.role==='member'&&!p.sectors.length){document.getElementById('team-msg').textContent='Escolha pelo menos um setor.';return;}if(p.role==='admin'&&!confirm('Administrador terá acesso ao financeiro e todos os setores. Confirma?'))return;manage(editing?'edit':'invite',p);};
+            app.querySelectorAll('[data-team-edit]').forEach(function(b){b.onclick=function(){editing=people[Number(b.dataset.teamEdit)];document.getElementById('team-form-title').textContent='Editar acesso';document.getElementById('team-name').value=editing.name;document.getElementById('team-email').value=editing.email;document.getElementById('team-email').disabled=true;document.getElementById('team-role').value=editing.role;document.getElementById('team-sector-box').innerHTML=teamCheckboxes(editing.sectors);document.getElementById('team-reset').hidden=false;document.getElementById('team-form').scrollIntoView({behavior:'smooth'});};});
+            app.querySelectorAll('[data-team-revoke]').forEach(function(b){b.onclick=function(){var p=people[Number(b.dataset.teamRevoke)];if(confirm('Revogar acesso de '+p.name+'? O histórico será preservado.'))manage('revoke',p);};});
+            app.querySelectorAll('[data-team-code]').forEach(function(b){b.onclick=async function(){var code=invites[Number(b.dataset.teamCode)].invite_code;try{await navigator.clipboard.writeText(code);alert('Código copiado. Envie somente ao funcionário autorizado.');}catch(e){prompt('Copie o código individual:',code);}};});
+            app.querySelectorAll('[data-team-cancel]').forEach(function(b){b.onclick=function(){var p=invites[Number(b.dataset.teamCancel)];if(confirm('Cancelar autorização de '+p.email+'?'))manage('cancel_invite',p);};});
+          }
+          app.querySelectorAll('[data-team-backup]').forEach(function(b){b.onclick=async function(){try{var backup=backups[Number(b.dataset.teamBackup)],rows=await cloudRequest(teamUrl('cpvidros_state_backups')+'&id=eq.'+encodeURIComponent(backup.id)+'&select=payload');if(!rows.length)throw Error('Cópia indisponível.');var url=URL.createObjectURL(new Blob([JSON.stringify(rows[0].payload,null,2)],{type:'application/json'})),a=document.createElement('a');a.href=url;a.download='cpvidros-backup-'+backup.id+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(url);},2000);}catch(e){alert(e.message);}};});
+          document.getElementById('team-refresh').onclick=function(){if(confirm('Atualizar painel? Alterações não salvas serão descartadas.'))teamPanel();};
+        }catch(e){if(seq===teamSerial&&ui.tab==='team'){app.innerHTML='<h2>Equipe</h2><p class="err">'+esc(e.message)+'</p><button id="team-retry" class="pill">Tentar novamente</button>';document.getElementById('team-retry').onclick=teamPanel;}}})();
+      }
+      function sectorPanel(){
+        var seq=++teamSerial;app.innerHTML='<h2>Setores e tarefas</h2><p>Carregando…</p>';
+        (async function(){try{
+          var d=await Promise.all([cloudRequest(teamUrl('cpvidros_sector_tasks')+'&select=id,sector,title,description,due_date,closed,created_at,cpvidros_sector_updates(actor_id,status,note,created_at)&order=created_at.desc&limit=100'),cloudRequest(teamUrl('cpvidros_sector_access')+'&select=sector&user_id=eq.'+encodeURIComponent(cloudSession.user.id)),teamAdmin()?teamRpc('cpvidros_team_directory',{p_org:cloudOrg}):Promise.resolve([])]);
+          if(seq!==teamSerial||ui.tab!=='sectors'||!cloudSession)return;
+          var tasks=d[0],sectors=d[1].map(function(a){return a.sector;}),names={},admin=teamAdmin();d[2].forEach(function(p){names[p.user_id]=p.name;});
+          var html='<h2>Setores e tarefas</h2><p class="dim">'+(admin?'Todos os setores':esc(teamSectorText(sectors)))+' · '+tasks.length+' tarefa(s)</p>';
+          if(admin)html+='<form id="task-new" class="card stack" style="padding:12px"><h3>Nova tarefa</h3><label class="field">Setor<select id="task-sector" class="input">'+teamOptions(sectorNames,'comercial')+'</select></label><label class="field">Título<input id="task-title" class="input" maxlength="160" required></label><label class="field">Descrição / medidas<textarea id="task-description" class="input" maxlength="3000"></textarea></label><label class="field">Prazo<input id="task-due" class="input" type="date"></label><button class="btn-accent">Criar tarefa</button></form>';
+          Object.keys(sectorNames).filter(function(s){return admin||sectors.includes(s);}).forEach(function(s){
+            html+='<h3>'+sectorNames[s]+'</h3>';var items=tasks.filter(function(t){return t.sector===s;});
+            html+=items.length?items.map(function(t){var i=tasks.indexOf(t),updates=(t.cpvidros_sector_updates||[]).slice().sort(function(a,b){return String(b.created_at).localeCompare(String(a.created_at));});
+              return '<div class="card stack-sm" style="padding:12px;margin:8px 0"><strong>'+esc(t.title)+'</strong><p style="white-space:pre-wrap">'+esc(t.description||'')+'</p><span>Prazo: '+esc(t.due_date||'Sem prazo')+' · '+esc(t.closed?'Encerrada':updates.length?taskStatuses[updates[0].status]:'Aguardando')+'</span>'+(!t.closed?'<form class="stack-sm" data-task-update="'+i+'"><label class="field">Andamento<select class="input" name="status">'+teamOptions(taskStatuses,'andamento')+'</select></label><label class="field">Observação<textarea class="input" name="note" maxlength="2000"></textarea></label><button class="btn-accent">Registrar andamento</button></form>':'')+(admin?'<button class="pill" data-task-close="'+i+'">'+(t.closed?'Reabrir':'Encerrar tarefa')+'</button>':'')+'<details><summary>Histórico ('+updates.length+')</summary>'+updates.map(function(u){return '<p style="white-space:pre-wrap"><b>'+esc(taskStatuses[u.status]||u.status)+'</b> · '+esc(names[u.actor_id]||(u.actor_id===cloudSession.user.id?'Eu':'Funcionário'))+' · '+esc(teamDate(u.created_at))+'<br>'+esc(u.note||'')+'</p>';}).join('')+'</details></div>';}).join(''):'<p>Nenhuma tarefa cadastrada.</p>';
+          });
+          html+='<button class="pill" id="sector-refresh">Atualizar tarefas</button>';app.innerHTML=html;
+          async function taskAction(path,method,body){if(teamBusy)return;teamBusy=true;try{var rows=await cloudRequest(path,method,body,{'Prefer':'return=representation'});if(!Array.isArray(rows)||rows.length!==1)throw Error('A tarefa não foi confirmada pelo banco. Atualize a lista antes de tentar novamente.');if(ui.tab==='sectors')sectorPanel();}catch(e){alert(e.message);}finally{teamBusy=false;}}
+          var form=document.getElementById('task-new');if(form)form.onsubmit=function(e){e.preventDefault();taskAction('/rest/v1/cpvidros_sector_tasks','POST',{organization_id:cloudOrg,sector:document.getElementById('task-sector').value,title:document.getElementById('task-title').value.trim(),description:document.getElementById('task-description').value,due_date:document.getElementById('task-due').value||null});};
+          app.querySelectorAll('[data-task-update]').forEach(function(form){form.onsubmit=function(e){e.preventDefault();var t=tasks[Number(form.dataset.taskUpdate)];taskAction('/rest/v1/cpvidros_sector_updates','POST',{task_id:t.id,status:form.elements.status.value,note:form.elements.note.value});};});
+          app.querySelectorAll('[data-task-close]').forEach(function(b){b.onclick=function(){var t=tasks[Number(b.dataset.taskClose)];if(confirm((t.closed?'Reabrir':'Encerrar')+' esta tarefa?'))taskAction(teamUrl('cpvidros_sector_tasks')+'&id=eq.'+encodeURIComponent(t.id),'PATCH',{closed:!t.closed});};});
+          document.getElementById('sector-refresh').onclick=function(){if(confirm('Atualizar tarefas? Observações não enviadas serão descartadas.'))sectorPanel();};
+        }catch(e){if(seq===teamSerial&&ui.tab==='sectors'){app.innerHTML='<h2>Setores</h2><p class="err">'+esc(e.message)+'</p><button id="sector-retry" class="pill">Tentar novamente</button>';document.getElementById('sector-retry').onclick=sectorPanel;}}})();
+      }
+
+
+      // V3.2.3: Realtime autenticado + consulta de reserva, sem sobrescrever rascunhos.
+      var cloudSocket=null, cloudJoined=false, cloudJoinRef=null, cloudRef=0, cloudHeartbeat=null, cloudHeartbeatRef=null, cloudPoll=null, cloudReconnect=null, cloudJoinTimeout=null;
+      var cloudConflict=false, cloudEditNode=null, cloudEditEpoch=0, cloudMutationEpoch=0, cloudLastPoll=0;
+      var cloudConnection=document.getElementById('cloudConnection'), cloudResolve=document.getElementById('cloudResolve');
+      function cloudConnectionLabel(){
+        cloudConnection.textContent=!navigator.onLine?'Offline':cloudJoined?'Realtime conectado':'Online · verificando atualizações';
+      }
+      function cloudEditProtected(){
+        return (ui.tab==='quotes'&&(ui.view.kind==='new'||ui.view.kind==='edit')) ||
+          (ui.tab==='receivable'&&(ui.recvEditId!=null||(typeof recvUi!=='undefined'&&recvUi.pixTouched))) ||
+          (ui.tab==='projects'&&!!projectDraft) ||
+          (ui.tab==='cut') ||
+          (ui.tab==='cash'&&!!(cashForm.description||cashForm.amount||cashForm.confirmDeleteId!=null)) ||
+          !!(cloudEditNode&&app.contains(cloudEditNode)) ||
+          !!(document.activeElement&&app.contains(document.activeElement)&&document.activeElement.matches('input,textarea,select,[contenteditable=true]'));
+      }
+      function cloudMarkEdit(e){
+        if(!e.target.matches('input,textarea,select,[contenteditable=true]'))return;
+        cloudEditEpoch++;
+        cloudEditNode=e.target;
+      }
+      app.addEventListener('input',cloudMarkEdit,true);
+      app.addEventListener('change',cloudMarkEdit,true);
+      function cloudSetConflict(){
+        cloudConflict=true; cloudDirty=true; cloudResolve.hidden=false;
+        cloudStatus.textContent='Conflito: outra sessão alterou os dados. Exporte uma cópia e resolva antes de sincronizar.';
+      }
+      function cloudApplyRemote(row){
+        if(!row||!row.payload||!Array.isArray(row.payload.quotes)||!Array.isArray(row.payload.cash))throw new Error('Dados online incompatíveis. Nenhum dado foi substituído.');
+        DB=cloudNormalize(row.payload); cloudVersion=row.updated_at; cloudEmpty=false;
+        ensureProducts(true); if(ui.tab!=='team'&&ui.tab!=='sectors')render(); cloudRecoveryVisibility();
+        cloudStatus.textContent='Atualizado online — '+new Date().toLocaleTimeString('pt-BR');
+      }
+      async function cloudTick(force){
+        if(!cloudSession||!teamAdmin()||!cloudOrg||cloudBusy||cloudConflict||!navigator.onLine)return;
+        if(cloudDirty){await cloudWrite();return;}
+        if(document.hidden&&!force)return;
+        if(!force&&Date.now()-cloudLastPoll<9000)return;
+        cloudLastPoll=Date.now(); cloudBusy=true;
+        var epoch=cloudEditEpoch, org=cloudOrg;
+        try{
+          var meta=await cloudRequest(cloudPath()+'&select=updated_at');
+          if(!cloudSession||cloudOrg!==org||cloudDirty)return;
+          if(!Array.isArray(meta)||meta.length>1)throw new Error('Resposta inesperada do banco.');
+          if(!meta.length||meta[0].updated_at===cloudVersion)return;
+          if(cloudEditProtected()||epoch!==cloudEditEpoch){cloudStatus.textContent='Atualização disponível. Salve ou feche o formulário para sincronizar.';return;}
+          var rows=await cloudRequest(cloudPath()+'&select=payload,updated_at');
+          if(!cloudSession||cloudOrg!==org||cloudDirty||cloudEditProtected()||epoch!==cloudEditEpoch)return;
+          if(!Array.isArray(rows)||rows.length!==1)throw new Error('Resposta inesperada do banco.');
+          cloudApplyRemote(rows[0]);
+        }catch(e){if(!cloudDirty)cloudStatus.textContent='Sincronização pendente: '+e.message;}
+        finally{cloudBusy=false;if(cloudDirty&&!cloudConflict&&navigator.onLine)cloudWrite();}
+      }
+      function cloudSend(topic,event,payload,ref,joinRef){
+        if(!cloudSocket||cloudSocket.readyState!==1)return false;
+        try{cloudSocket.send(JSON.stringify({topic:topic,event:event,payload:payload,ref:ref,join_ref:joinRef}));return true;}catch(e){return false;}
+      }
+      function cloudTopic(){return 'realtime:cpvidros-'+cloudOrg;}
+      function cloudRealtimeToken(){
+        if(cloudJoined&&cloudSession)cloudSend(cloudTopic(),'access_token',{access_token:cloudSession.access_token},String(++cloudRef),cloudJoinRef);
+      }
+      function cloudSocketStop(){
+        clearInterval(cloudHeartbeat); clearTimeout(cloudJoinTimeout); clearTimeout(cloudReconnect);
+        cloudHeartbeat=null;cloudJoinTimeout=null;cloudReconnect=null;cloudHeartbeatRef=null;
+        var socket=cloudSocket;cloudSocket=null;cloudJoined=false;
+        if(socket){socket.onclose=null;socket.onmessage=null;socket.onopen=null;socket.onerror=null;try{socket.close();}catch(e){}}
+        cloudConnectionLabel();
+      }
+      function cloudSocketStart(){
+        if(!cloudSession||!teamAdmin()||!cloudOrg||!navigator.onLine||cloudSocket||typeof WebSocket==='undefined')return;
+        var socket;
+        try{socket=new WebSocket(cloudURL.replace(/^https:/,'wss:')+'/realtime/v1/websocket?apikey='+encodeURIComponent(cloudKey)+'&vsn=1.0.0');}
+        catch(e){return;}
+        cloudSocket=socket;
+        function failed(){
+          if(cloudSocket!==socket)return;
+          cloudSocketStop();
+          if(cloudSession&&navigator.onLine)cloudReconnect=setTimeout(cloudSocketStart,5000);
+        }
+        cloudJoinTimeout=setTimeout(failed,12000);
+        socket.onopen=function(){
+          if(cloudSocket!==socket||!cloudSession)return;
+          cloudJoinRef=String(++cloudRef);
+          cloudSend(cloudTopic(),'phx_join',{config:{broadcast:{ack:false,self:false},presence:{enabled:false},postgres_changes:[{event:'*',schema:'public',table:'cpvidros_app_state',filter:'organization_id=eq.'+cloudOrg}],private:false},access_token:cloudSession.access_token},cloudJoinRef,cloudJoinRef);
+          cloudHeartbeat=setInterval(function(){
+            if(cloudHeartbeatRef){failed();return;}
+            cloudHeartbeatRef=String(++cloudRef);
+            if(!cloudSend('phoenix','heartbeat',{},cloudHeartbeatRef,null))failed();
+          },20000);
+        };
+        socket.onmessage=function(e){
+          if(cloudSocket!==socket)return;
+          var msg;try{msg=JSON.parse(e.data);}catch(err){return;}
+          if(msg.event==='phx_reply'&&msg.topic==='phoenix'&&msg.ref===cloudHeartbeatRef){cloudHeartbeatRef=null;return;}
+          if(msg.topic!==cloudTopic())return;
+          if(msg.event==='phx_reply'&&msg.ref===cloudJoinRef){
+            if(!msg.payload||msg.payload.status!=='ok'){failed();return;}
+            var changes=msg.payload.response&&msg.payload.response.postgres_changes;
+            if(!Array.isArray(changes)||!changes.length){failed();return;}
+            clearTimeout(cloudJoinTimeout);cloudJoined=true;cloudConnectionLabel();cloudTick(true);return;
+          }
+          if(msg.event==='postgres_changes'&&cloudJoined){cloudTick(true);return;}
+          if(msg.event==='phx_error'||msg.event==='phx_close'||(msg.event==='system'&&msg.payload&&msg.payload.status==='error'))failed();
+        };
+        socket.onerror=failed;socket.onclose=failed;
+      }
+      function cloudStartSync(){
+        cloudConnectionLabel();cloudSocketStart();
+        if(!cloudPoll)cloudPoll=setInterval(function(){cloudSocketStart();cloudTick(false);},10000);
+      }
+      window.addEventListener('online',function(){cloudConnectionLabel();if(cloudSession){cloudSocketStart();cloudTick(true);}});
+      window.addEventListener('offline',function(){cloudSocketStop();if(cloudDirty)cloudStatus.textContent='Offline — alterações pendentes nesta sessão. Exporte uma cópia se precisar fechar.';});
+      document.addEventListener('visibilitychange',function(){if(!document.hidden&&cloudSession){cloudSocketStart();cloudTick(true);}});
+      window.addEventListener('focus',function(){if(cloudSession){cloudSocketStart();cloudTick(true);}});
+      cloudResolve.onclick=async function(){
+        if(!cloudConflict||cloudBusy||!navigator.onLine)return;
+        if(cloudEditProtected()){alert('Feche os formulários antes de resolver.');return;}
+        if(!confirm('Exporte primeiro uma cópia das alterações locais. A cópia online substituirá as alterações pendentes nesta sessão. Confirma?'))return;
+        cloudBusy=true;var epoch=cloudEditEpoch, mutation=cloudMutationEpoch;
+        try{
+          var rows=await cloudRequest(cloudPath()+'&select=payload,updated_at');
+          if(cloudEditProtected()||epoch!==cloudEditEpoch||mutation!==cloudMutationEpoch)throw new Error('Alteração durante a sincronização. Nenhum dado foi substituído.');
+          if(!Array.isArray(rows)||rows.length!==1)throw new Error('Banco indisponível.');
+          cloudApplyRemote(rows[0]);cloudDirty=false;cloudConflict=false;cloudResolve.hidden=true;
+        }catch(e){cloudStatus.textContent=e.message;}finally{cloudBusy=false;}
+      };
+      document.getElementById('cloudExport').onclick=exportBackup;
+
+      async function cloudRequest(path, method, body, extra){
+        if(cloudSession && cloudSession.refresh_token && !path.startsWith('/auth/v1/token') && !(extra&&extra.Authorization) && cloudSession.expires_at && cloudSession.expires_at <= Date.now()/1000+60){
+          if(!cloudRefresh)cloudRefresh=(async function(){try{cloudSession=await cloudRequest('/auth/v1/token?grant_type=refresh_token','POST',{refresh_token:cloudSession.refresh_token});cloudRealtimeToken();}finally{cloudRefresh=null;}})();
+          await cloudRefresh;
+        }
+        var headers=Object.assign({'apikey':cloudKey,'Content-Type':'application/json'},extra||{});
+        if(cloudSession && !headers.Authorization) headers.Authorization='Bearer '+cloudSession.access_token;
+        var controller=new AbortController(), timer=setTimeout(function(){controller.abort();},15000), r;try{r=await fetch(cloudURL+path,{method:method||'GET',headers:headers,body:body===undefined?undefined:JSON.stringify(body),signal:controller.signal});}finally{clearTimeout(timer);}
+        if(!r.ok) { var detail; try{detail=await r.json();}catch(e){} var error=new Error((detail&&(detail.msg||detail.message||detail.error_description))||('Falha na conexão ('+r.status+').')); error.code=detail&&(detail.error_code||detail.code); throw error; }
+        var responseText=await r.text();return responseText?JSON.parse(responseText):null;
+      }
+      function cloudPath(){return '/rest/v1/cpvidros_app_state?organization_id=eq.'+encodeURIComponent(cloudOrg);}
+      function cloudNormalize(data){
+        var state=Object.assign({quotes:[],cash:[],products:[],projects:[],nextProject:1,pixKey:'',nextQuote:1,nextItem:1,nextCash:1,nextProduct:1},data||{});
+        if(!Array.isArray(state.quotes)||!Array.isArray(state.cash))throw new Error('Formato de dados incompatível.');
+        if(!Array.isArray(state.products))state.products=[];
+        if(!Array.isArray(state.projects))state.projects=[];
+        ['stockItems','stockMoves','suppliers','temperaOrders','profiles','productionOrders','cutScraps','scrapHistory','techModels','techCalculations'].forEach(k=>{if(!Array.isArray(state[k]))state[k]=[];});
         if(typeof state.pixKey!=='string')state.pixKey='';
         function nextId(list){return list.reduce(function(m,v){return Math.max(m,Number(v.id)||0);},0)+1;}
         ['Quote','Cash','Product','Project'].forEach(function(k){var field=k==='Cash'?'cash':k.toLowerCase()+'s';state['next'+k]=Math.max(Number(state['next'+k])||1,nextId(state[field]));});
