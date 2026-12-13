@@ -6,7 +6,7 @@
     <meta name="referrer" content="no-referrer" />
     <meta name="color-scheme" content="light dark" />
     <link rel="icon" href="data:," />
-    <title>CPVIDROS V3.2.2 Online</title>
+    <title>CPVIDROS V3.2.3 Online</title>
     <style>
       :root {
         color-scheme: light dark;
@@ -123,7 +123,7 @@
     </style>
   </head>
   <body>
-    <section id="cloudGate" style="position:fixed;inset:0;z-index:99999;background:var(--bg);padding:24px;overflow:auto"><form id="cloudLogin" class="card stack" style="max-width:420px;margin:40px auto;padding:24px"><h2>CPVIDROS V3.2.2 Online</h2><label class="field">E-mail<input class="input" id="cloudEmail" type="email" required></label><label class="field">Senha<input class="input" id="cloudPassword" type="password" required></label><button class="btn-accent" type="submit">Entrar</button><button type="button" id="cloudForgot" class="pill">Esqueci minha senha</button><p id="cloudMessage" role="status"></p></form><form id="passwordForm" class="card stack" hidden style="max-width:420px;margin:40px auto;padding:24px"><h2>Nova senha CPVIDROS</h2><p id="passwordInfo">Digite e confirme sua nova senha.</p><label class="field">Nova senha<input class="input" id="newPassword" type="password" autocomplete="new-password" minlength="8" required></label><label class="field">Confirmar nova senha<input class="input" id="confirmPassword" type="password" autocomplete="new-password" minlength="8" required></label><button class="btn-accent" type="submit">Salvar nova senha</button> <button type="button" id="cancelPassword" class="pill">Cancelar</button><p id="passwordMessage" role="status"></p></form></section><header style="padding:10px;text-align:center"><strong>CPVIDROS V3.2.2</strong> · <span id="cloudStatus" role="status" aria-live="polite">Desconectado</span> · <button id="cloudSync">Sincronizar</button> · <button id="cloudRecoverLocal" hidden>Recuperar dados deste aparelho</button> · <button id="cloudChange">Alterar senha</button> · <button id="cloudExit">Sair</button></header><main id="app"></main>
+    <section id="cloudGate" style="position:fixed;inset:0;z-index:99999;background:var(--bg);padding:24px;overflow:auto"><form id="cloudLogin" class="card stack" style="max-width:420px;margin:40px auto;padding:24px"><h2>CPVIDROS V3.2.3 Online</h2><label class="field">E-mail<input class="input" id="cloudEmail" type="email" required></label><label class="field">Senha<input class="input" id="cloudPassword" type="password" required></label><button class="btn-accent" type="submit">Entrar</button><button type="button" id="cloudForgot" class="pill">Esqueci minha senha</button><p id="cloudMessage" role="status"></p></form><form id="passwordForm" class="card stack" hidden style="max-width:420px;margin:40px auto;padding:24px"><h2>Nova senha CPVIDROS</h2><p id="passwordInfo">Digite e confirme sua nova senha.</p><label class="field">Nova senha<input class="input" id="newPassword" type="password" autocomplete="new-password" minlength="8" required></label><label class="field">Confirmar nova senha<input class="input" id="confirmPassword" type="password" autocomplete="new-password" minlength="8" required></label><button class="btn-accent" type="submit">Salvar nova senha</button> <button type="button" id="cancelPassword" class="pill">Cancelar</button><p id="passwordMessage" role="status"></p></form></section><header style="padding:10px;text-align:center"><strong>CPVIDROS V3.2.3</strong> · <span id="cloudStatus" role="status" aria-live="polite">Desconectado</span> · <span id="cloudConnection" role="status">Desconectado</span> · <button id="cloudSync">Sincronizar</button> · <button id="cloudExport">Exportar cópia</button> · <button id="cloudResolve" hidden>Resolver conflito</button> · <button id="cloudRecoverLocal" hidden>Recuperar dados deste aparelho</button> · <button id="cloudChange">Alterar senha</button> · <button id="cloudExit">Sair</button></header><main id="app"></main>
     <nav class="tabs" aria-label="Seções do aplicativo">
       <div class="inner">
         <button type="button" id="tab-quotes" class="on" aria-pressed="true">Orçamentos</button>
@@ -2352,14 +2352,142 @@
       var cloudURL='https://zkpjnqfdnsnsmwydnjem.supabase.co', cloudKey='sb_publishable_Chovax_sMPgXs6Eo6I0zEw_O6502Bhj';
       var cloudStatus=document.getElementById('cloudStatus'), cloudMessage=document.getElementById('cloudMessage');
       var cloudRefresh=null;
+
+      // V3.2.3: Realtime autenticado + consulta de reserva, sem sobrescrever rascunhos.
+      var cloudSocket=null, cloudJoined=false, cloudJoinRef=null, cloudRef=0, cloudHeartbeat=null, cloudHeartbeatRef=null, cloudPoll=null, cloudReconnect=null, cloudJoinTimeout=null;
+      var cloudConflict=false, cloudEditNode=null, cloudEditEpoch=0, cloudLastPoll=0;
+      var cloudConnection=document.getElementById('cloudConnection'), cloudResolve=document.getElementById('cloudResolve');
+      function cloudConnectionLabel(){
+        cloudConnection.textContent=!navigator.onLine?'Offline':cloudJoined?'Realtime conectado':'Online · verificando atualizações';
+      }
+      function cloudEditProtected(){
+        return (ui.tab==='quotes'&&(ui.view.kind==='new'||ui.view.kind==='edit')) ||
+          (ui.tab==='receivable'&&(ui.recvEditId!=null||(typeof recvUi!=='undefined'&&recvUi.pixTouched))) ||
+          (ui.tab==='projects'&&!!projectDraft) ||
+          (ui.tab==='cash'&&!!(cashForm.description||cashForm.amount||cashForm.confirmDeleteId!=null)) ||
+          !!(cloudEditNode&&app.contains(cloudEditNode)) ||
+          !!(document.activeElement&&app.contains(document.activeElement)&&document.activeElement.matches('input,textarea,select,[contenteditable=true]'));
+      }
+      function cloudMarkEdit(e){
+        if(!e.target.matches('input,textarea,select,[contenteditable=true]'))return;
+        cloudEditEpoch++;
+        cloudEditNode=e.target;
+      }
+      app.addEventListener('input',cloudMarkEdit,true);
+      app.addEventListener('change',cloudMarkEdit,true);
+      function cloudSetConflict(){
+        cloudConflict=true; cloudDirty=true; cloudResolve.hidden=false;
+        cloudStatus.textContent='Conflito: outra sessão alterou os dados. Exporte uma cópia e resolva antes de sincronizar.';
+      }
+      function cloudApplyRemote(row){
+        if(!row||!row.payload||!Array.isArray(row.payload.quotes)||!Array.isArray(row.payload.cash))throw new Error('Dados online incompatíveis. Nenhum dado foi substituído.');
+        DB=cloudNormalize(row.payload); cloudVersion=row.updated_at; cloudEmpty=false;
+        ensureProducts(true); render(); cloudRecoveryVisibility();
+        cloudStatus.textContent='Atualizado online — '+new Date().toLocaleTimeString('pt-BR');
+      }
+      async function cloudTick(force){
+        if(!cloudSession||!cloudOrg||cloudBusy||cloudConflict||!navigator.onLine)return;
+        if(cloudDirty){await cloudWrite();return;}
+        if(document.hidden&&!force)return;
+        if(!force&&Date.now()-cloudLastPoll<9000)return;
+        cloudLastPoll=Date.now(); cloudBusy=true;
+        var epoch=cloudEditEpoch, org=cloudOrg;
+        try{
+          var meta=await cloudRequest(cloudPath()+'&select=updated_at');
+          if(!cloudSession||cloudOrg!==org||cloudDirty)return;
+          if(!Array.isArray(meta)||meta.length>1)throw new Error('Resposta inesperada do banco.');
+          if(!meta.length||meta[0].updated_at===cloudVersion)return;
+          if(cloudEditProtected()||epoch!==cloudEditEpoch){cloudStatus.textContent='Atualização disponível. Salve ou feche o formulário para sincronizar.';return;}
+          var rows=await cloudRequest(cloudPath()+'&select=payload,updated_at');
+          if(!cloudSession||cloudOrg!==org||cloudDirty||cloudEditProtected()||epoch!==cloudEditEpoch)return;
+          if(!Array.isArray(rows)||rows.length!==1)throw new Error('Resposta inesperada do banco.');
+          cloudApplyRemote(rows[0]);
+        }catch(e){if(!cloudDirty)cloudStatus.textContent='Sincronização pendente: '+e.message;}
+        finally{cloudBusy=false;if(cloudDirty&&!cloudConflict&&navigator.onLine)cloudWrite();}
+      }
+      function cloudSend(topic,event,payload,ref,joinRef){
+        if(!cloudSocket||cloudSocket.readyState!==1)return false;
+        try{cloudSocket.send(JSON.stringify({topic:topic,event:event,payload:payload,ref:ref,join_ref:joinRef}));return true;}catch(e){return false;}
+      }
+      function cloudTopic(){return 'realtime:cpvidros-'+cloudOrg;}
+      function cloudRealtimeToken(){
+        if(cloudJoined&&cloudSession)cloudSend(cloudTopic(),'access_token',{access_token:cloudSession.access_token},String(++cloudRef),cloudJoinRef);
+      }
+      function cloudSocketStop(){
+        clearInterval(cloudHeartbeat); clearTimeout(cloudJoinTimeout); clearTimeout(cloudReconnect);
+        cloudHeartbeat=null;cloudJoinTimeout=null;cloudReconnect=null;cloudHeartbeatRef=null;
+        var socket=cloudSocket;cloudSocket=null;cloudJoined=false;
+        if(socket){socket.onclose=null;socket.onmessage=null;socket.onopen=null;socket.onerror=null;try{socket.close();}catch(e){}}
+        cloudConnectionLabel();
+      }
+      function cloudSocketStart(){
+        if(!cloudSession||!cloudOrg||!navigator.onLine||cloudSocket||typeof WebSocket==='undefined')return;
+        var socket;
+        try{socket=new WebSocket(cloudURL.replace(/^https:/,'wss:')+'/realtime/v1/websocket?apikey='+encodeURIComponent(cloudKey)+'&vsn=1.0.0');}
+        catch(e){return;}
+        cloudSocket=socket;
+        function failed(){
+          if(cloudSocket!==socket)return;
+          cloudSocketStop();
+          if(cloudSession&&navigator.onLine)cloudReconnect=setTimeout(cloudSocketStart,5000);
+        }
+        cloudJoinTimeout=setTimeout(failed,12000);
+        socket.onopen=function(){
+          if(cloudSocket!==socket||!cloudSession)return;
+          cloudJoinRef=String(++cloudRef);
+          cloudSend(cloudTopic(),'phx_join',{config:{broadcast:{ack:false,self:false},presence:{enabled:false},postgres_changes:[{event:'*',schema:'public',table:'cpvidros_app_state',filter:'organization_id=eq.'+cloudOrg}],private:false},access_token:cloudSession.access_token},cloudJoinRef,cloudJoinRef);
+          cloudHeartbeat=setInterval(function(){
+            if(cloudHeartbeatRef){failed();return;}
+            cloudHeartbeatRef=String(++cloudRef);
+            if(!cloudSend('phoenix','heartbeat',{},cloudHeartbeatRef,null))failed();
+          },20000);
+        };
+        socket.onmessage=function(e){
+          if(cloudSocket!==socket)return;
+          var msg;try{msg=JSON.parse(e.data);}catch(err){return;}
+          if(msg.event==='phx_reply'&&msg.topic==='phoenix'&&msg.ref===cloudHeartbeatRef){cloudHeartbeatRef=null;return;}
+          if(msg.topic!==cloudTopic())return;
+          if(msg.event==='phx_reply'&&msg.ref===cloudJoinRef){
+            if(!msg.payload||msg.payload.status!=='ok'){failed();return;}
+            var changes=msg.payload.response&&msg.payload.response.postgres_changes;
+            if(!Array.isArray(changes)||!changes.length){failed();return;}
+            clearTimeout(cloudJoinTimeout);cloudJoined=true;cloudConnectionLabel();cloudTick(true);return;
+          }
+          if(msg.event==='postgres_changes'&&cloudJoined){cloudTick(true);return;}
+          if(msg.event==='phx_error'||msg.event==='phx_close'||(msg.event==='system'&&msg.payload&&msg.payload.status==='error'))failed();
+        };
+        socket.onerror=failed;socket.onclose=failed;
+      }
+      function cloudStartSync(){
+        cloudConnectionLabel();cloudSocketStart();
+        if(!cloudPoll)cloudPoll=setInterval(function(){cloudSocketStart();cloudTick(false);},10000);
+      }
+      window.addEventListener('online',function(){cloudConnectionLabel();if(cloudSession){cloudSocketStart();cloudTick(true);}});
+      window.addEventListener('offline',function(){cloudSocketStop();if(cloudDirty)cloudStatus.textContent='Offline — alterações pendentes nesta sessão. Exporte uma cópia se precisar fechar.';});
+      document.addEventListener('visibilitychange',function(){if(!document.hidden&&cloudSession){cloudSocketStart();cloudTick(true);}});
+      window.addEventListener('focus',function(){if(cloudSession){cloudSocketStart();cloudTick(true);}});
+      cloudResolve.onclick=async function(){
+        if(!cloudConflict||cloudBusy||!navigator.onLine)return;
+        if(cloudEditProtected()){alert('Feche os formulários antes de resolver.');return;}
+        if(!confirm('Exporte primeiro uma cópia das alterações locais. A cópia online substituirá as alterações pendentes nesta sessão. Confirma?'))return;
+        cloudBusy=true;var epoch=cloudEditEpoch;
+        try{
+          var rows=await cloudRequest(cloudPath()+'&select=payload,updated_at');
+          if(cloudEditProtected()||epoch!==cloudEditEpoch)throw new Error('Formulário em edição. Nenhum dado foi substituído.');
+          if(!Array.isArray(rows)||rows.length!==1)throw new Error('Banco indisponível.');
+          cloudApplyRemote(rows[0]);cloudDirty=false;cloudConflict=false;cloudResolve.hidden=true;
+        }catch(e){cloudStatus.textContent=e.message;}finally{cloudBusy=false;}
+      };
+      document.getElementById('cloudExport').onclick=exportBackup;
+
       async function cloudRequest(path, method, body, extra){
         if(cloudSession && cloudSession.refresh_token && !path.startsWith('/auth/v1/token') && !(extra&&extra.Authorization) && cloudSession.expires_at && cloudSession.expires_at <= Date.now()/1000+60){
-          if(!cloudRefresh)cloudRefresh=(async function(){try{cloudSession=await cloudRequest('/auth/v1/token?grant_type=refresh_token','POST',{refresh_token:cloudSession.refresh_token});}finally{cloudRefresh=null;}})();
+          if(!cloudRefresh)cloudRefresh=(async function(){try{cloudSession=await cloudRequest('/auth/v1/token?grant_type=refresh_token','POST',{refresh_token:cloudSession.refresh_token});cloudRealtimeToken();}finally{cloudRefresh=null;}})();
           await cloudRefresh;
         }
         var headers=Object.assign({'apikey':cloudKey,'Content-Type':'application/json'},extra||{});
         if(cloudSession && !headers.Authorization) headers.Authorization='Bearer '+cloudSession.access_token;
-        var r=await fetch(cloudURL+path,{method:method||'GET',headers:headers,body:body===undefined?undefined:JSON.stringify(body)});
+        var controller=new AbortController(), timer=setTimeout(function(){controller.abort();},15000), r;try{r=await fetch(cloudURL+path,{method:method||'GET',headers:headers,body:body===undefined?undefined:JSON.stringify(body),signal:controller.signal});}finally{clearTimeout(timer);}
         if(!r.ok) { var detail; try{detail=await r.json();}catch(e){} var error=new Error((detail&&(detail.msg||detail.message||detail.error_description))||('Falha na conexão ('+r.status+').')); error.code=detail&&(detail.error_code||detail.code); throw error; }
         return r.status===204?null:await r.json();
       }
@@ -2393,20 +2521,21 @@
         if(migrate){cloudDirty=true;await cloudWrite();}
       }
       async function cloudWrite(){
-        if(cloudBusy||!cloudSession||!cloudDirty)return;
+        if(cloudBusy||!cloudSession||!cloudDirty||cloudConflict)return;
+        if(!navigator.onLine){cloudStatus.textContent='Offline — alterações pendentes nesta sessão. Exporte uma cópia se precisar fechar.';return;}
         cloudBusy=true; cloudDirty=false; cloudStatus.textContent='Salvando…';
         try{
           var stamp=new Date().toISOString(), data={payload:JSON.parse(JSON.stringify(DB)),updated_at:stamp,updated_by:cloudSession.user.id};
           var rows=cloudVersion?await cloudRequest(cloudPath()+'&updated_at=eq.'+encodeURIComponent(cloudVersion),'PATCH',data,{'Prefer':'return=representation'}):await cloudRequest('/rest/v1/cpvidros_app_state','POST',Object.assign({organization_id:cloudOrg},data),{'Prefer':'return=representation'});
-          if(!rows||rows.length!==1)throw new Error('Conflito de edição. Exporte um backup antes de recarregar.');
+          if(!Array.isArray(rows)||rows.length!==1){cloudSetConflict();cloudBusy=false;return;}
           cloudVersion=rows[0].updated_at; cloudEmpty=false; cloudRecoveryVisibility(); cloudStatus.textContent='Salvo online — '+new Date().toLocaleTimeString('pt-BR');
-        }catch(e){cloudDirty=true;cloudStatus.textContent=e.message+' Dados ainda não enviados.';cloudBusy=false;return;}
+        }catch(e){if(e.code==='23505'){cloudSetConflict();}else{cloudDirty=true;cloudStatus.textContent=e.message+' Dados ainda não enviados. Nova tentativa automática; exporte uma cópia antes de fechar.';}cloudBusy=false;return;}
         cloudBusy=false;if(cloudDirty)cloudWrite();
       }
       document.getElementById('cloudLogin').addEventListener('submit',async function(e){e.preventDefault();var b=this.querySelector('button');b.disabled=true;cloudMessage.textContent='Conectando…';try{
         cloudSession=await cloudRequest('/auth/v1/token?grant_type=password','POST',{email:document.getElementById('cloudEmail').value.trim(),password:document.getElementById('cloudPassword').value});
         var members=await cloudRequest('/rest/v1/cpvidros_members?select=organization_id&user_id=eq.'+cloudSession.user.id);
-        if(members.length!==1)throw new Error('Acesso à empresa não identificado.');cloudOrg=members[0].organization_id;await cloudRead(true);document.getElementById('cloudPassword').value='';document.getElementById('cloudGate').hidden=true;document.body.classList.add('cloud-ready');
+        if(members.length!==1)throw new Error('Acesso à empresa não identificado.');cloudOrg=members[0].organization_id;await cloudRead(true);document.getElementById('cloudPassword').value='';document.getElementById('cloudGate').hidden=true;document.body.classList.add('cloud-ready');cloudStartSync();
       }catch(e){cloudSession=null;cloudMessage.textContent=e.message;}finally{b.disabled=false;}});
       cloudRecoverLocal.onclick=async function(){
         if(!cloudSession||cloudBusy||cloudDirty||!cloudEmpty)return;
@@ -2424,8 +2553,8 @@
         }catch(e){cloudStatus.textContent=e.message;return;}finally{cloudBusy=false;}
         await cloudWrite();
       };
-      document.getElementById('cloudSync').onclick=async function(){if(!cloudSession)return;if(cloudBusy)return;if(cloudDirty){await cloudWrite();return;}if(!confirm('Atualizar dados online? Alterações em formulários ainda não salvos podem ser perdidas.'))return;try{await cloudRead();}catch(e){cloudStatus.textContent=e.message;}};
-      document.getElementById('cloudExit').onclick=async function(){if(cloudBusy||cloudDirty){alert('Sincronize os dados antes de sair.');return;}try{await cloudRequest('/auth/v1/logout','POST');}catch(e){}location.reload();};
+      document.getElementById('cloudSync').onclick=async function(){if(!cloudSession||cloudBusy)return;if(cloudConflict){alert('Exporte uma cópia e use Resolver conflito.');return;}if(!navigator.onLine){alert('Sem conexão. A sincronização será retomada quando a internet voltar.');return;}await cloudTick(true);};
+      document.getElementById('cloudExit').onclick=async function(){if(cloudBusy||cloudDirty){alert('Sincronize os dados antes de sair.');return;}cloudSocketStop();clearInterval(cloudPoll);cloudPoll=null;try{await cloudRequest('/auth/v1/logout','POST');}catch(e){}location.reload();};
 
       // Recuperação de senha: tokens somente em memória; nenhum dado comercial é alterado.
       var recoveryToken=null, passwordMode=null, passwordBusy=false;
