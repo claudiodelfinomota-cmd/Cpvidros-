@@ -162,7 +162,7 @@
       if (!DB.nextProject) DB.nextProject = DB.projects.reduce(function(m,p){ return Math.max(m,p.id||0); },0)+1;
 
       function save() {
-        if (cloudSession) { cloudDirty = true; cloudWrite(); }
+        if (cloudSession) { cloudMutationEpoch++; cloudDirty = true; cloudWrite(); }
       }
 
       // --------------------- produtos salvos ---------------------
@@ -2355,7 +2355,7 @@
 
       // V3.2.3: Realtime autenticado + consulta de reserva, sem sobrescrever rascunhos.
       var cloudSocket=null, cloudJoined=false, cloudJoinRef=null, cloudRef=0, cloudHeartbeat=null, cloudHeartbeatRef=null, cloudPoll=null, cloudReconnect=null, cloudJoinTimeout=null;
-      var cloudConflict=false, cloudEditNode=null, cloudEditEpoch=0, cloudLastPoll=0;
+      var cloudConflict=false, cloudEditNode=null, cloudEditEpoch=0, cloudMutationEpoch=0, cloudLastPoll=0;
       var cloudConnection=document.getElementById('cloudConnection'), cloudResolve=document.getElementById('cloudResolve');
       function cloudConnectionLabel(){
         cloudConnection.textContent=!navigator.onLine?'Offline':cloudJoined?'Realtime conectado':'Online · verificando atualizações';
@@ -2470,10 +2470,10 @@
         if(!cloudConflict||cloudBusy||!navigator.onLine)return;
         if(cloudEditProtected()){alert('Feche os formulários antes de resolver.');return;}
         if(!confirm('Exporte primeiro uma cópia das alterações locais. A cópia online substituirá as alterações pendentes nesta sessão. Confirma?'))return;
-        cloudBusy=true;var epoch=cloudEditEpoch;
+        cloudBusy=true;var epoch=cloudEditEpoch, mutation=cloudMutationEpoch;
         try{
           var rows=await cloudRequest(cloudPath()+'&select=payload,updated_at');
-          if(cloudEditProtected()||epoch!==cloudEditEpoch)throw new Error('Formulário em edição. Nenhum dado foi substituído.');
+          if(cloudEditProtected()||epoch!==cloudEditEpoch||mutation!==cloudMutationEpoch)throw new Error('Alteração durante a sincronização. Nenhum dado foi substituído.');
           if(!Array.isArray(rows)||rows.length!==1)throw new Error('Banco indisponível.');
           cloudApplyRemote(rows[0]);cloudDirty=false;cloudConflict=false;cloudResolve.hidden=true;
         }catch(e){cloudStatus.textContent=e.message;}finally{cloudBusy=false;}
