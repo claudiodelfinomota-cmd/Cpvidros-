@@ -16,7 +16,10 @@ def call(path, method="GET", body=None, token=None, key=None, prefer=None):
             raw=response.read()
             return response.status,json.loads(raw) if raw else None
     except urllib.error.HTTPError as exc:
-        return exc.code,None
+        raw=exc.read()
+        try: detail=json.loads(raw)
+        except (ValueError, UnicodeError): detail=None
+        return exc.code,detail
 def sql(statement):
     subprocess.run(["psql",db,"-X","-v","ON_ERROR_STOP=1","-q","-c",statement],check=True,stdout=subprocess.DEVNULL)
 n=0
@@ -89,8 +92,8 @@ check("Previa nao grava",code==200 and unchanged==state)
 args["p_preview"]=False
 code,result=rest("rpc/cpvidros_recover_selective_v53","owner",method="POST",body=args)
 check("Restauracao via JWT real",code==200 and result["preview"] is False and result["payload"]["clients"][0]["id"]=="c1")
-code,_=rest("rpc/cpvidros_recover_selective_v53","owner",method="POST",body=args)
-check("Revisao anterior rejeitada",code==409 or code==400 or code==500)
+code,error=rest("rpc/cpvidros_recover_selective_v53","owner",method="POST",body=args)
+check("Revisao anterior rejeitada com SQLSTATE 40001",code>=400 and isinstance(error,dict) and error.get("code")=="40001")
 code,_=rest("cpvidros_critical_backups","owner",{"id":"eq."+backups[0]["id"]},"DELETE")
 check("Backup imutavel para owner",code in (401,403))
 sql(f"delete from public.cpvidros_members where organization_id='{org1}' and user_id='{users['admin'][0]}'")
