@@ -6,7 +6,7 @@
     <meta name="referrer" content="no-referrer" />
     <meta name="color-scheme" content="light dark" />
     <link rel="icon" href="/cpvidros-icon.svg" type="image/svg+xml" /><link rel="manifest" href="/manifest.webmanifest" /><meta name="theme-color" content="#09254d" /><meta name="apple-mobile-web-app-capable" content="yes" /><meta name="apple-mobile-web-app-title" content="CPVIDROS" />
-    <title>CPVIDROS V5.0 Online</title>
+    <title>CPVIDROS V5.0.1 Online</title>
     <style>
       :root {
         color-scheme: light dark;
@@ -137,7 +137,7 @@
       .cp-dashboard-grid strong{display:block;font-size:19px;}
       @media print{body>header,nav.tabs,#cut-form,#cut-print,.cp-no-print{display:none!important;}main{max-width:none;padding:0;}.cp-cut-bar{break-inside:avoid;}}
 
-      /* CPVIDROS V5.0 */
+      /* CPVIDROS V5.0.1 */
       :root{--cp-nav-width:252px;}
       body.cp-v4>header.cp-header{position:sticky;top:0;z-index:35;padding:10px 16px!important;box-shadow:0 2px 12px #0a254d0c;}
       body.cp-v4 .cp-heading{max-width:none;justify-content:flex-start;gap:7px 12px;}
@@ -185,7 +185,7 @@
     </style>
   </head>
   <body>
-    <section id="cloudGate" style="position:fixed;inset:0;z-index:99999;background:var(--bg);padding:24px;overflow:auto"><form id="cloudLogin" class="card stack" style="max-width:420px;margin:40px auto;padding:24px"><div class="cp-v4-login-brand"><img src="/cpvidros-icon.svg" alt=""><h2>CPVIDROS V5.0</h2><p class="dim">Gestão integrada de vidraçaria e serralheria</p></div><label class="field">E-mail<input class="input" id="cloudEmail" type="email" required></label><label class="field">Senha<input class="input" id="cloudPassword" type="password" required></label><button class="btn-accent" type="submit">Entrar</button><button type="button" id="cloudRegister" class="pill">Criar conta</button><button type="button" id="cloudForgot" class="pill">Esqueci minha senha</button><p id="cloudMessage" role="status"></p></form><form id="passwordForm" class="card stack" hidden style="max-width:420px;margin:40px auto;padding:24px"><h2>Nova senha CPVIDROS</h2><p id="passwordInfo">Digite e confirme sua nova senha.</p><label class="field">Nova senha<input class="input" id="newPassword" type="password" autocomplete="new-password" minlength="8" required></label><label class="field">Confirmar nova senha<input class="input" id="confirmPassword" type="password" autocomplete="new-password" minlength="8" required></label><button class="btn-accent" type="submit">Salvar nova senha</button> <button type="button" id="cancelPassword" class="pill">Cancelar</button><p id="passwordMessage" role="status"></p></form></section><header class="cp-header"><div class="cp-heading"><strong>CPVIDROS V5.0</strong><span id="cloudStatus" role="status" aria-live="polite">Desconectado</span><span id="cloudConnection" role="status">Desconectado</span><span id="cloudRoleLabel"></span></div><div class="cp-actions"><button id="cloudDashboard">Painel</button><button id="cloudCut">Plano de corte</button><button id="cloudStock">Estoque</button><button id="cloudProduction">Produção</button><button id="cloudProfiles">Perfis</button><button id="cloudTechnical">Calculadora técnica</button><button id="cloudCosts">Custos</button><button id="cloudAdmin">Gestão</button><button id="cloudScraps">Sobras</button><button id="cloudSuppliers">Fornecedores</button><button id="cloudTempera">Têmpera</button><button id="cloudSectors">Setores</button><button id="cloudTeam" hidden>Equipe</button><button id="cloudSync">Sincronizar</button><button id="cloudExport">Exportar cópia</button><button id="cloudResolve" hidden>Resolver conflito</button><button id="cloudRecoverLocal" hidden>Recuperar dados deste aparelho</button><button id="cloudChange">Alterar senha</button><button id="cloudExit">Sair</button></div></header><main id="app"></main>
+    <section id="cloudGate" style="position:fixed;inset:0;z-index:99999;background:var(--bg);padding:24px;overflow:auto"><form id="cloudLogin" class="card stack" style="max-width:420px;margin:40px auto;padding:24px"><div class="cp-v4-login-brand"><img src="/cpvidros-icon.svg" alt=""><h2>CPVIDROS V5.0.1</h2><p class="dim">Gestão integrada de vidraçaria e serralheria</p></div><label class="field">E-mail<input class="input" id="cloudEmail" type="email" required></label><label class="field">Senha<input class="input" id="cloudPassword" type="password" required></label><button class="btn-accent" type="submit">Entrar</button><button type="button" id="cloudRegister" class="pill">Criar conta</button><button type="button" id="cloudForgot" class="pill">Esqueci minha senha</button><p id="cloudMessage" role="status"></p></form><form id="passwordForm" class="card stack" hidden style="max-width:420px;margin:40px auto;padding:24px"><h2>Nova senha CPVIDROS</h2><p id="passwordInfo">Digite e confirme sua nova senha.</p><label class="field">Nova senha<input class="input" id="newPassword" type="password" autocomplete="new-password" minlength="8" required></label><label class="field">Confirmar nova senha<input class="input" id="confirmPassword" type="password" autocomplete="new-password" minlength="8" required></label><button class="btn-accent" type="submit">Salvar nova senha</button> <button type="button" id="cancelPassword" class="pill">Cancelar</button><p id="passwordMessage" role="status"></p></form></section><header class="cp-header"><div class="cp-heading"><strong>CPVIDROS V5.0.1</strong><span id="cloudStatus" role="status" aria-live="polite">Desconectado</span><span id="cloudConnection" role="status">Desconectado</span><span id="cloudRoleLabel"></span></div><div class="cp-actions"><button id="cloudDashboard">Painel</button><button id="cloudCut">Plano de corte</button><button id="cloudStock">Estoque</button><button id="cloudProduction">Produção</button><button id="cloudProfiles">Perfis</button><button id="cloudTechnical">Calculadora técnica</button><button id="cloudCosts">Custos</button><button id="cloudAdmin">Gestão</button><button id="cloudScraps">Sobras</button><button id="cloudSuppliers">Fornecedores</button><button id="cloudTempera">Têmpera</button><button id="cloudSectors">Setores</button><button id="cloudTeam" hidden>Equipe</button><button id="cloudSync">Sincronizar</button><button id="cloudExport">Exportar cópia</button><button id="cloudResolve" hidden>Resolver conflito</button><button id="cloudRecoverLocal" hidden>Recuperar dados deste aparelho</button><button id="cloudChange">Alterar senha</button><button id="cloudExit">Sair</button></div></header><main id="app"></main>
     <nav class="tabs" aria-label="Seções do aplicativo">
       <div class="inner">
         <button type="button" id="tab-quotes" class="on" aria-pressed="true">Orçamentos</button>
@@ -2495,7 +2495,7 @@
       function cpHoles(raw,w,h){if(!Number.isFinite(w)||!Number.isFinite(h)||w<=0||h<=0||w>10000||h>10000)throw Error('Dimensões inválidas.');const rows=String(raw).split(/\r?\n/).filter(s=>s.trim());if(rows.length>40)throw Error('Máximo de 40 furos por peça.');return rows.map((line,i)=>{const p=line.trim().split(/\s*;\s*/);if(p.length!==3||p.some(s=>!/^\d+(?:[.,]\d{1,2})?$/.test(s)))throw Error('Furo '+(i+1)+': use X;Y;diâmetro em mm.');const [x,y,d]=p.map(s=>Number(s.replace(',','.')));if(d<=0||x-d/2<0||y-d/2<0||x+d/2>w||y+d/2>h)throw Error('Furo '+(i+1)+' ultrapassa a peça.');return {x,y,d};});}
       function cpBizReady(){return !!cloudSession&&teamAdmin();}
       function cpBizWrite(){if(!cpBizReady())throw Error('Acesso não autorizado.');if(cloudConflict)throw Error('Resolva o conflito de sincronização antes de alterar.');if(!navigator.onLine)throw Error('Conecte-se à internet antes de registrar.');}
-      function cpBizFields(){['stockItems','stockMoves','suppliers','temperaOrders','profiles','productionOrders','cutScraps','scrapHistory','techModels','techCalculations','costEstimates','clients','works','agenda','finEntries','catalogRefs','glassProjects','presentations','workFlows','workshopLogs','workshopEquipment','salesGoals','workResults'].forEach(k=>{if(!Array.isArray(DB[k]))DB[k]=[];});}
+      function cpBizFields(){['stockItems','stockMoves','suppliers','temperaOrders','profiles','productionOrders','cutScraps','scrapHistory','techModels','techCalculations','costEstimates','clients','works','agenda','finEntries','catalogRefs','glassProjects','presentations','workFlows','workshopLogs','workshopEquipment','salesGoals','workResults','deploymentChecks'].forEach(k=>{if(!Array.isArray(DB[k]))DB[k]=[];});}
       function cpBizId(){return crypto.randomUUID();}
       function cpBizText(id){return document.getElementById(id).value.trim();}
       function cpBizNum(n){return Number(n).toLocaleString('pt-BR',{maximumFractionDigits:3});}
@@ -3023,7 +3023,7 @@
         var state=Object.assign({quotes:[],cash:[],products:[],projects:[],nextProject:1,pixKey:'',nextQuote:1,nextItem:1,nextCash:1,nextProduct:1},data||{});
         if(!Array.isArray(state.quotes)||!Array.isArray(state.cash))throw new Error('Formato de dados incompatível.');
         if(!Array.isArray(state.products)||!Array.isArray(state.projects))throw Error('Produtos ou projetos inválidos.');
-        ['stockItems','stockMoves','suppliers','temperaOrders','profiles','productionOrders','cutScraps','scrapHistory','techModels','techCalculations','costEstimates','clients','works','agenda','finEntries','catalogRefs','glassProjects','presentations','workFlows','workshopLogs','workshopEquipment','salesGoals','workResults'].forEach(k=>{if(state[k]===undefined)state[k]=[];else if(!Array.isArray(state[k]))throw Error('Módulo inválido: '+k);});
+        ['stockItems','stockMoves','suppliers','temperaOrders','profiles','productionOrders','cutScraps','scrapHistory','techModels','techCalculations','costEstimates','clients','works','agenda','finEntries','catalogRefs','glassProjects','presentations','workFlows','workshopLogs','workshopEquipment','salesGoals','workResults','deploymentChecks'].forEach(k=>{if(state[k]===undefined)state[k]=[];else if(!Array.isArray(state[k]))throw Error('Módulo inválido: '+k);});
         if(typeof state.pixKey!=='string')state.pixKey='';
         function nextId(list){return list.reduce(function(m,v){return Math.max(m,Number(v.id)||0);},0)+1;}
         ['Quote','Cash','Product','Project'].forEach(function(k){var field=k==='Cash'?'cash':k.toLowerCase()+'s';state['next'+k]=Math.max(Number(state['next'+k])||1,nextId(state[field]));});
@@ -3145,7 +3145,7 @@
 
 
       function cpStateCheck(data,strict){
- const keys=['quotes','cash','products','projects','stockItems','stockMoves','suppliers','temperaOrders','profiles','productionOrders','cutScraps','scrapHistory','techModels','techCalculations','costEstimates','clients','works','agenda','finEntries','catalogRefs','glassProjects','presentations','workFlows','workshopLogs','workshopEquipment','salesGoals','workResults'];
+ const keys=['quotes','cash','products','projects','stockItems','stockMoves','suppliers','temperaOrders','profiles','productionOrders','cutScraps','scrapHistory','techModels','techCalculations','costEstimates','clients','works','agenda','finEntries','catalogRefs','glassProjects','presentations','workFlows','workshopLogs','workshopEquipment','salesGoals','workResults','deploymentChecks'];
  if(!data||typeof data!=='object'||Array.isArray(data))throw Error('Cópia inválida.');
  keys.forEach(k=>{if(!(k in data)){if(k==='quotes'||k==='cash'||strict)throw Error('Módulo ausente: '+k);return;}if(!Array.isArray(data[k]))throw Error('Módulo inválido: '+k);const seen=new Set();data[k].forEach(r=>{if(!r||typeof r!=='object'||Array.isArray(r))throw Error('Registro inválido: '+k);if(k!=='scrapHistory'){const id=r.id==null?'':String(r.id);if(!id||seen.has(id))throw Error('Identificação ausente ou duplicada: '+k);seen.add(id);}});});
  const money=v=>Number.isSafeInteger(v)&&v>=0;
@@ -3445,6 +3445,29 @@
  const sorted=entries.filter(e=>!e.cancelled&&e.kind==='receber').slice().sort((a,b)=>String(a.due).localeCompare(String(b.due)));
  return ['','*Forma de pagamento — plano registrado:*',...sorted.map((e,i)=>'Parcela '+(i+1)+': '+fmt(e.amount)+' · vencimento '+e.due+' · '+(e.cashId?'recebida':'pendente'))];
 }
+      function cpV5SelfTest(){
+ const r=[];function run(name,fn){try{r.push({name,ok:!!fn()});}catch(e){r.push({name,ok:false,error:e.message});}}function rejects(fn){try{fn();return false;}catch(e){return true;}}
+ run('Corte de barra 6000 mm',()=>cpCutPlan([2000,2000,1900],6000,3.2,300)[0].remaining===90.4);
+ run('Aproveitamento de sobra',()=>cpProdPlan([1000],6000,3.2,300,[{id:'demo',length:1500}],0).scraps===1);
+ run('Bloqueio de corte repetido',()=>rejects(()=>cpCheckCutAllowance([{kind:'perfil',name:'Demo',profile:'p',length:1000,qty:1}],[{profile:'p',plan:{bins:[{pieces:[1000]}]}}],'p',[1000])));
+ run('Fórmula aritmética',()=>cpTechFormula('(L-30)/2',1200,2100)===585);
+ run('Fórmula inválida',()=>rejects(()=>cpTechFormula('L/0',1200,2100)));
+ run('Limites dimensionais',()=>rejects(()=>cpReviewRange(1300,2100,900,1200,2000,2200)));
+ const l={edge:30,gap:30,diam:10,corner:60,notchGap:30};
+ run('Geometria de vidro sintética',()=>cpGlassGeometry(1000,2000,[{x:100,y:100,d:12}],[],l).area===2);
+ run('Furo próximo à borda',()=>rejects(()=>cpGlassGeometry(1000,2000,[{x:10,y:100,d:12}],[],l)));
+ run('Recorte',()=>cpGlassNotches('0;500;50;100;5')[0].radius===5);
+ run('Custos e margem',()=>{const v=cpCostCalculate([{kind:'perfil',name:'Demo',length:1000,qty:2}],[1000],1000,0,0,20,5,0);return v.cost===3000&&v.price===4000&&v.profit===800;});
+ run('Parcelas e fim de mês',()=>{const v=cpFinSplit(100,3,'2026-01-31');return v.reduce((s,x)=>s+x.amount,0)===100&&v[1].due==='2026-02-28';});
+ run('Vínculos incompatíveis',()=>rejects(()=>cpFlowVerifyQuote([{quoteId:2}],1)));
+ run('Aprovação comercial',()=>rejects(()=>cpFlowGate(5,{quoteStatus:'rascunho',productionException:true,temperaException:true})));
+ run('QR Code: estrutura',()=>cpQrMatrix('OP:12345678').length===21);
+ run('Proporção de fachada',()=>Math.abs(cpPresentationLayout(7200,2660,6).w-460)<1e-8);
+ run('Vendas datadas',()=>cpManagerMonthly([{status:'aprovado',approvedAt:'2026-12-02',totalCents:100},{status:'aprovado',totalCents:200}],[],'2026-12').sold===100);
+ run('Cópia sintética em memória',()=>cpStateCheck(cloudNormalize({quotes:[],cash:[]}),true).every(m=>m.count===0));
+ run('Cópia corrompida',()=>rejects(()=>cpStateCheck({quotes:[],cash:[],stockItems:null},false)));
+ return r;
+}
       function cpV5Manual(){
         if(!cpBizReady())return;cpBizFields();var sections=[
           ['1 · Acesso e segurança','Entre com seu e-mail e senha. Proprietário e administrador acessam a gestão; funcionários autorizados acessam os setores atribuídos. Nunca compartilhe senhas ou códigos de convite.','team'],
@@ -3465,10 +3488,17 @@
           'Testar etiquetas impressas e leitura do QR Code pelo celular.',
           'Simular parcelas, recebimento e estorno em ambiente isolado; conferir ausência de duplicação.',
           'Exportar backup e validar recuperação em ambiente isolado, preservando o banco real.',
-          'Conferir agenda, fluxo da obra, checklists, relatórios e acesso dos funcionários.'
+          'Conferir agenda, fluxo da obra, checklists, relatórios e acesso dos funcionários.',
+          'Conferir proteção contra senhas vazadas e configuração da autenticação.'
         ];
-        app.innerHTML='<section class="cp-hero"><h2>CPVIDROS V5.0 · Manual e implantação</h2><p>Guia de utilização e validação operacional.</p></section><p class="dim">Versão consolidada para implantação assistida. A homologação depende de testes reais e validação técnica dos modelos. Este roteiro não altera dados comerciais.</p>'+sections.map((s,i)=>'<div class="card" style="padding:14px;margin:8px 0"><h3>'+esc(s[0])+'</h3><p>'+esc(s[1])+'</p><button class="pill cp-no-print" data-v5-guide="'+i+'">Abrir módulo</button></div>').join('')+'<h3>Roteiro de homologação</h3><p class="dim">Marque os itens conferidos nesta sessão. As marcações não são salvas e não certificam o sistema.</p>'+checks.map((s,i)=>'<label class="field" style="display:flex;gap:10px;align-items:flex-start;margin:10px 0"><input type="checkbox" data-v5-check="'+i+'"> '+esc(s)+'</label>').join('')+'<p id="v5-progress" aria-live="polite">0 de '+checks.length+' itens conferidos nesta sessão.</p><button id="v5-print" class="pill cp-no-print">Imprimir guia / salvar PDF</button>';
-        app.querySelectorAll('[data-v5-check]').forEach(b=>b.onchange=()=>{document.getElementById('v5-progress').textContent=app.querySelectorAll('[data-v5-check]:checked').length+' de '+checks.length+' itens conferidos nesta sessão.';});
+        app.innerHTML='<section class="cp-hero"><h2>CPVIDROS V5.0.1 · Manual e implantação</h2><p>Guia de utilização e validação operacional.</p></section><p class="dim">Versão consolidada para implantação assistida. A homologação depende de testes reais e validação técnica dos modelos. Este roteiro não altera dados comerciais.</p>'+sections.map((s,i)=>'<div class="card" style="padding:14px;margin:8px 0"><h3>'+esc(s[0])+'</h3><p>'+esc(s[1])+'</p><button class="pill cp-no-print" data-v5-guide="'+i+'">Abrir módulo</button></div>').join('')+'<h3>Roteiro de homologação</h3><p class="dim">Registre apenas testes reais executados. As confirmações ficam salvas na empresa, por revisão. Não certificam o sistema.</p>'+checks.map((s,i)=>'<label class="field" style="display:flex;gap:10px;align-items:flex-start;margin:10px 0"><input type="checkbox" data-v5-check="'+i+'"> '+esc(s)+'</label>').join('')+'<p id="v5-progress" aria-live="polite">0 de '+checks.length+' itens conferidos nesta sessão.</p><button id="v5-print" class="pill cp-no-print">Imprimir guia / salvar PDF</button>';
+
+        var stored=DB.deploymentChecks.filter(r=>r.version==='5.0.1'&&Number.isInteger(r.index)&&r.index>=0&&r.index<checks.length);
+        document.getElementById('v5-progress').textContent=stored.length+' de '+checks.length+' itens registrados.';
+        app.querySelectorAll('[data-v5-check]').forEach(b=>{var i=Number(b.dataset.v5Check),r=stored.find(r=>r.index===i);b.checked=!!r;if(r){var info=document.createElement('small');info.textContent=teamDate(r.date)+' · '+r.note;b.parentElement.appendChild(info);}b.onchange=()=>{try{cpProdGuard();if(b.checked){var note=prompt('Evidência resumida do teste real, sem senhas ou dados pessoais:');if(!note||!note.trim()){b.checked=false;return;}DB.deploymentChecks=DB.deploymentChecks.filter(r=>!(r.version==='5.0.1'&&r.index===i));DB.deploymentChecks.push({id:cpBizId(),version:'5.0.1',index:i,note:note.trim().slice(0,300),date:new Date().toISOString(),actor:cloudSession.user.id});}else{if(!confirm('Reabrir item como pendente?')){b.checked=true;return;}DB.deploymentChecks=DB.deploymentChecks.filter(r=>!(r.version==='5.0.1'&&r.index===i));}save();cpV5Manual();}catch(e){alert(e.message);cpV5Manual();}};});
+        var testBox=document.createElement('section');testBox.className='card';testBox.style.padding='12px';testBox.innerHTML='<h3>Testes internos sem gravação</h3><p>Exemplos sintéticos em memória. Não alteram estoque, caixa, orçamentos ou backups reais.</p><button class="pill cp-no-print" id="v5-run">Executar testes internos</button><div id="v5-out" aria-live="polite"></div>';
+        app.insertBefore(testBox,app.firstChild);
+        document.getElementById('v5-run').onclick=()=>{var r=cpV5SelfTest();document.getElementById('v5-out').innerHTML='<h4>'+r.filter(x=>x.ok).length+' / '+r.length+' aprovados</h4>'+r.map(x=>'<p>'+esc((x.ok?'✓ ':'Falhou: ')+x.name+(x.error?' · '+x.error:''))+'</p>').join('')+'<p class="dim">Não substitui testes reais de login, impressão, restauração e fabricação.</p>';};
         app.querySelectorAll('[data-v5-guide]').forEach(b=>b.onclick=()=>{var tab=sections[Number(b.dataset.v5Guide)][2];if(tab==='workflow')cpFlowOpen=null;if(tab==='technical'){cpTechOpen=null;cpTechMode='calc';}if(tab==='production')cpProdOpen=null;if(tab==='glassProjects')cpGlassOpen=null;if(tab==='workshop')cpWorkshopMode='painel';if(tab==='management')cpManagerMode='overview';setTab(tab);});
         document.getElementById('v5-print').onclick=()=>window.print();
       }
@@ -3488,7 +3518,7 @@
           {name:'Sistema',admin:false,items:[['cloudSync',null],['cloudExport',null],['cloudResolve',null],['cloudRecoverLocal',null],['cloudChange',null],['cloudExit',null]]}
         ];
         if(groups.some(g=>g.items.some(x=>!document.getElementById(x[0]))))return;
-        var brand=document.createElement('div');brand.className='cp-brand';brand.innerHTML='<img src="/cpvidros-icon.svg" alt=""><div><strong>CPVIDROS V5.0</strong><small>Gestão integrada</small></div>';
+        var brand=document.createElement('div');brand.className='cp-brand';brand.innerHTML='<img src="/cpvidros-icon.svg" alt=""><div><strong>CPVIDROS V5.0.1</strong><small>Gestão integrada</small></div>';
         var old=heading.querySelector('strong');if(old)old.remove();heading.prepend(brand);
         var status=document.createElement('div');status.className='cp-top-status';['cloudStatus','cloudConnection','cloudRoleLabel'].forEach(id=>status.appendChild(document.getElementById(id)));heading.appendChild(status);
         var toggle=document.createElement('button');toggle.type='button';toggle.id='cpMenuToggle';toggle.textContent='☰ Menu';toggle.setAttribute('aria-controls','cpSidebar');toggle.setAttribute('aria-expanded','false');heading.insertBefore(toggle,status);
