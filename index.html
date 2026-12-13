@@ -5,8 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="referrer" content="no-referrer" />
     <meta name="color-scheme" content="light dark" />
-    <link rel="icon" href="data:," />
-    <title>CPVIDROS V3.9 Online</title>
+    <link rel="icon" href="/cpvidros-icon.svg" type="image/svg+xml" /><link rel="manifest" href="/manifest.webmanifest" /><meta name="theme-color" content="#09254d" /><meta name="apple-mobile-web-app-capable" content="yes" /><meta name="apple-mobile-web-app-title" content="CPVIDROS" />
+    <title>CPVIDROS V4.0 Online</title>
     <style>
       :root {
         color-scheme: light dark;
@@ -136,10 +136,56 @@
       .cp-dashboard-grid .card{padding:12px;min-width:0;overflow-wrap:anywhere;}
       .cp-dashboard-grid strong{display:block;font-size:19px;}
       @media print{body>header,nav.tabs,#cut-form,#cut-print,.cp-no-print{display:none!important;}main{max-width:none;padding:0;}.cp-cut-bar{break-inside:avoid;}}
+
+      /* CPVIDROS V4.0 */
+      :root{--cp-nav-width:252px;}
+      body.cp-v4>header.cp-header{position:sticky;top:0;z-index:35;padding:10px 16px!important;box-shadow:0 2px 12px #0a254d0c;}
+      body.cp-v4 .cp-heading{max-width:none;justify-content:flex-start;gap:7px 12px;}
+      .cp-brand{display:flex;align-items:center;gap:10px;flex:1;min-width:150px;}
+      .cp-brand img{width:42px;height:42px;border-radius:11px;}
+      .cp-brand strong,.cp-brand small{display:block;line-height:1.3;}
+      .cp-brand small,.cp-top-status{font-size:12px;color:var(--dim);}
+      .cp-top-status{display:flex;flex-wrap:wrap;gap:4px 9px;overflow-wrap:anywhere;}
+      #cpMenuToggle,#cpMenuClose{padding:8px 12px;border:1px solid var(--border);border-radius:9px;min-height:44px;}
+      #cpSidebar{position:fixed;inset:0 auto 0 0;width:min(86vw,300px);padding:16px 12px calc(22px + env(safe-area-inset-bottom));background:var(--surface);border-right:1px solid var(--border);overflow:auto;z-index:62;overscroll-behavior:contain;visibility:hidden;transform:translateX(-105%);transition:transform .18s ease,visibility .18s;}
+      body.cp-menu-open #cpSidebar{visibility:visible;transform:translateX(0);}
+      #cpBackdrop{position:fixed;inset:0;background:#07152988;z-index:61;display:none;}
+      body.cp-menu-open #cpBackdrop{display:block;}
+      .cp-sidebar-title{display:flex;align-items:center;justify-content:space-between;padding:5px 8px 12px;font-weight:800;}
+      .cp-nav-group{margin:10px 0 18px;}
+      .cp-nav-group h3{font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--dim);margin:0 8px 5px;}
+      .cp-nav-group button{display:block;width:100%;text-align:left;min-height:43px;padding:9px 12px;border-radius:8px;font-size:14px;overflow-wrap:anywhere;}
+      .cp-nav-group button:hover,.cp-nav-group button:focus-visible{background:var(--bg);}
+      .cp-nav-group button[aria-current="page"]{background:color-mix(in srgb,var(--accent-2) 16%,var(--surface));color:var(--accent);font-weight:800;box-shadow:inset 3px 0 var(--accent-2);}
+      body.employee-mode .cp-admin-group{display:none!important;}
+      body.cp-v4 nav.tabs,body.cp-v4>header .cp-original-actions{display:none!important;}
+      body.cp-v4 main{max-width:60rem;padding:22px 16px calc(24px + env(safe-area-inset-bottom));}
+      body.cp-v4 .stickybar{bottom:calc(8px + env(safe-area-inset-bottom));}
+      .cp-hero{padding:22px;border-radius:16px;background:linear-gradient(130deg,#09254d,#154c7a);color:#fff;margin-bottom:18px;}
+      .cp-hero h2{font-size:clamp(24px,4vw,32px);margin:0 0 6px;}
+      .cp-hero p{margin:0;color:#d9eaf5;}
+      .cp-v4 .cp-dashboard-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,168px),1fr));gap:12px;}
+      .cp-v4 .cp-dashboard-grid .card{padding:16px;box-shadow:0 2px 8px #0a254d08;}
+      .cp-v4 .cp-dashboard-grid strong{font-size:clamp(18px,2.3vw,24px);margin-top:6px;}
+      .cp-quick-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:12px 0 24px;}
+      .cp-quick-grid button{padding:15px 12px;text-align:left;font-weight:700;min-height:64px;}
+      .cp-v4-login-brand{text-align:center;margin-bottom:10px;}
+      .cp-v4-login-brand img{width:72px;height:72px;border-radius:16px;}
+      #cpInstallHelp{font-size:13px;margin:8px;padding:10px;background:var(--bg);border-radius:8px;}
+      :focus-visible{outline:3px solid var(--accent-2);outline-offset:2px;}
+      @media(min-width:900px){
+        body.cp-v4.cloud-ready>header.cp-header{margin-left:var(--cp-nav-width);}
+        body.cp-v4.cloud-ready main{width:calc(100% - var(--cp-nav-width));max-width:1000px;margin-left:calc(var(--cp-nav-width) + max(0px,(100% - var(--cp-nav-width) - 1000px)/2));padding:26px 24px 40px;}
+        body.cp-v4 #cpSidebar{width:var(--cp-nav-width);transform:none;visibility:visible;}
+        #cpMenuToggle,#cpMenuClose,#cpBackdrop{display:none!important;}
+      }
+      @media(max-width:560px){.cp-top-status{width:100%;}body.cp-v4 main{padding:14px 12px 24px;}.cp-hero{padding:17px;}}
+      @media(prefers-reduced-motion:reduce){#cpSidebar{transition:none;}}
+      @media print{body.cp-v4 main{margin:0!important;width:100%!important;max-width:none!important;padding:0!important;}#cpSidebar,#cpBackdrop,.cp-no-print{display:none!important;}.cp-hero{background:white;color:#000;border:1px solid #ddd;}.cp-hero p{color:#333;}}
     </style>
   </head>
   <body>
-    <section id="cloudGate" style="position:fixed;inset:0;z-index:99999;background:var(--bg);padding:24px;overflow:auto"><form id="cloudLogin" class="card stack" style="max-width:420px;margin:40px auto;padding:24px"><h2>CPVIDROS V3.9 Online</h2><label class="field">E-mail<input class="input" id="cloudEmail" type="email" required></label><label class="field">Senha<input class="input" id="cloudPassword" type="password" required></label><button class="btn-accent" type="submit">Entrar</button><button type="button" id="cloudRegister" class="pill">Criar conta</button><button type="button" id="cloudForgot" class="pill">Esqueci minha senha</button><p id="cloudMessage" role="status"></p></form><form id="passwordForm" class="card stack" hidden style="max-width:420px;margin:40px auto;padding:24px"><h2>Nova senha CPVIDROS</h2><p id="passwordInfo">Digite e confirme sua nova senha.</p><label class="field">Nova senha<input class="input" id="newPassword" type="password" autocomplete="new-password" minlength="8" required></label><label class="field">Confirmar nova senha<input class="input" id="confirmPassword" type="password" autocomplete="new-password" minlength="8" required></label><button class="btn-accent" type="submit">Salvar nova senha</button> <button type="button" id="cancelPassword" class="pill">Cancelar</button><p id="passwordMessage" role="status"></p></form></section><header class="cp-header"><div class="cp-heading"><strong>CPVIDROS V3.9</strong><span id="cloudStatus" role="status" aria-live="polite">Desconectado</span><span id="cloudConnection" role="status">Desconectado</span><span id="cloudRoleLabel"></span></div><div class="cp-actions"><button id="cloudDashboard">Painel</button><button id="cloudCut">Plano de corte</button><button id="cloudStock">Estoque</button><button id="cloudProduction">Produção</button><button id="cloudProfiles">Perfis</button><button id="cloudTechnical">Calculadora técnica</button><button id="cloudCosts">Custos</button><button id="cloudAdmin">Gestão</button><button id="cloudScraps">Sobras</button><button id="cloudSuppliers">Fornecedores</button><button id="cloudTempera">Têmpera</button><button id="cloudSectors">Setores</button><button id="cloudTeam" hidden>Equipe</button><button id="cloudSync">Sincronizar</button><button id="cloudExport">Exportar cópia</button><button id="cloudResolve" hidden>Resolver conflito</button><button id="cloudRecoverLocal" hidden>Recuperar dados deste aparelho</button><button id="cloudChange">Alterar senha</button><button id="cloudExit">Sair</button></div></header><main id="app"></main>
+    <section id="cloudGate" style="position:fixed;inset:0;z-index:99999;background:var(--bg);padding:24px;overflow:auto"><form id="cloudLogin" class="card stack" style="max-width:420px;margin:40px auto;padding:24px"><div class="cp-v4-login-brand"><img src="/cpvidros-icon.svg" alt=""><h2>CPVIDROS V4.0</h2><p class="dim">Gestão integrada de vidraçaria e serralheria</p></div><label class="field">E-mail<input class="input" id="cloudEmail" type="email" required></label><label class="field">Senha<input class="input" id="cloudPassword" type="password" required></label><button class="btn-accent" type="submit">Entrar</button><button type="button" id="cloudRegister" class="pill">Criar conta</button><button type="button" id="cloudForgot" class="pill">Esqueci minha senha</button><p id="cloudMessage" role="status"></p></form><form id="passwordForm" class="card stack" hidden style="max-width:420px;margin:40px auto;padding:24px"><h2>Nova senha CPVIDROS</h2><p id="passwordInfo">Digite e confirme sua nova senha.</p><label class="field">Nova senha<input class="input" id="newPassword" type="password" autocomplete="new-password" minlength="8" required></label><label class="field">Confirmar nova senha<input class="input" id="confirmPassword" type="password" autocomplete="new-password" minlength="8" required></label><button class="btn-accent" type="submit">Salvar nova senha</button> <button type="button" id="cancelPassword" class="pill">Cancelar</button><p id="passwordMessage" role="status"></p></form></section><header class="cp-header"><div class="cp-heading"><strong>CPVIDROS V4.0</strong><span id="cloudStatus" role="status" aria-live="polite">Desconectado</span><span id="cloudConnection" role="status">Desconectado</span><span id="cloudRoleLabel"></span></div><div class="cp-actions"><button id="cloudDashboard">Painel</button><button id="cloudCut">Plano de corte</button><button id="cloudStock">Estoque</button><button id="cloudProduction">Produção</button><button id="cloudProfiles">Perfis</button><button id="cloudTechnical">Calculadora técnica</button><button id="cloudCosts">Custos</button><button id="cloudAdmin">Gestão</button><button id="cloudScraps">Sobras</button><button id="cloudSuppliers">Fornecedores</button><button id="cloudTempera">Têmpera</button><button id="cloudSectors">Setores</button><button id="cloudTeam" hidden>Equipe</button><button id="cloudSync">Sincronizar</button><button id="cloudExport">Exportar cópia</button><button id="cloudResolve" hidden>Resolver conflito</button><button id="cloudRecoverLocal" hidden>Recuperar dados deste aparelho</button><button id="cloudChange">Alterar senha</button><button id="cloudExit">Sair</button></div></header><main id="app"></main>
     <nav class="tabs" aria-label="Seções do aplicativo">
       <div class="inner">
         <button type="button" id="tab-quotes" class="on" aria-pressed="true">Orçamentos</button>
@@ -398,6 +444,7 @@
         if(cloudRole==="member"&&tab!=="sectors")tab="sectors";
         if(["team","dashboard","cut","stock","suppliers","tempera","production","profiles","scraps","technical","costs","admin"].includes(tab)&&!teamAdmin())tab="sectors";
         ui.tab = tab;
+        cpV4Nav(tab);
         ["quotes", "receivable", "products", "cash", "projects", "mapping"].forEach(function (t) {
           var b = document.getElementById("tab-" + t);
           var on = t === tab;
@@ -2400,16 +2447,15 @@
   sorted.forEach(v=>{let best=-1,rest=Infinity;bins.forEach((b,i)=>{const r=b.remaining-v-K;if(r>=0&&r<rest){rest=r;best=i;}});if(best<0){bins.push({remaining:B,pieces:[]});best=bins.length-1;}bins[best].pieces.push(v);bins[best].remaining-=v+K;});
   return bins.map(b=>({pieces:b.pieces.map(n=>n/scale),remaining:b.remaining/scale,reusable:b.remaining>=M&&b.remaining>0,kerf:b.pieces.length*K/scale}));
 }
+
       function cpDashboard(){
-        if(!teamAdmin())return;
-        var quotes=DB.quotes, approved=quotes.filter(q=>q.status==='aprovado'), month=currentMonth();
-        var sum=arr=>arr.reduce((s,q)=>s+(Number(q.totalCents)||0),0);
-        var cash=DB.cash.filter(e=>String(e.date).startsWith(month));
-        var income=cash.filter(e=>e.kind==='entrada').reduce((s,e)=>s+(Number(e.amountCents)||0),0);
-        var expense=cash.filter(e=>e.kind==='saida').reduce((s,e)=>s+(Number(e.amountCents)||0),0);
-        var metrics=[['Orçamentos · total',quotes.length],['Valor dos orçamentos',fmtBRL(sum(quotes))],['Aprovados',fmtBRL(sum(approved))],['Serviços aprovados pendentes',approved.filter(q=>!q.serviceDone).length],['Entradas neste mês',fmtBRL(income)],['Saídas neste mês',fmtBRL(expense)],['Saldo de caixa do mês',fmtBRL(income-expense)],['Projetos técnicos',DB.projects.length]];
-        app.innerHTML='<h2>Painel administrativo</h2><p class="dim">Resumo dos dados carregados. Orçamento não equivale a receita recebida.</p><div class="cp-dashboard-grid">'+metrics.map(m=>'<div class="card"><span class="dim">'+esc(m[0])+'</span><strong>'+esc(m[1])+'</strong></div>').join('')+'</div><h3>Atalhos</h3><div class="cp-actions">'+[['quotes','Orçamentos'],['cash','Caixa'],['receivable','A receber'],['projects','Projetos'],['sectors','Produção e setores'],['team','Equipe'],['cut','Plano de corte'],['stock','Estoque'],['suppliers','Fornecedores'],['tempera','Têmpera'],['production','Produção'],['profiles','Perfis'],['scraps','Sobras'],['technical','Calculadora técnica'],['costs','Custos e preços'],['admin','Gestão administrativa']].map(t=>'<button class="pill" data-cp-tab="'+t[0]+'">'+t[1]+'</button>').join('')+'</div>';
-        app.querySelectorAll('[data-cp-tab]').forEach(b=>b.onclick=()=>setTab(b.dataset.cpTab));
+        if(!teamAdmin())return;cpBizFields();
+        var quotes=DB.quotes,approved=quotes.filter(q=>q.status==='aprovado'),month=currentMonth(),sum=arr=>arr.reduce((s,q)=>s+(Number(q.totalCents)||0),0),cash=DB.cash.filter(e=>String(e.date).startsWith(month)),income=cash.filter(e=>e.kind==='entrada').reduce((s,e)=>s+(Number(e.amountCents)||0),0),expense=cash.filter(e=>e.kind==='saida').reduce((s,e)=>s+(Number(e.amountCents)||0),0),fin=cpFinSummary(DB.finEntries,todayISO()),today=todayISO();
+        var metrics=[['Orçamentos',quotes.length],['Valor aprovado',fmtBRL(sum(approved))],['Obras ativas',DB.works.filter(w=>!['concluida','cancelada'].includes(w.status)).length],['Ordens em andamento',DB.productionOrders.filter(o=>['planejada','producao'].includes(o.status)).length],['Entradas no mês',fmtBRL(income)],['Saídas no mês',fmtBRL(expense)],['Saldo de caixa no mês',fmtBRL(income-expense)],['Parcelas a receber registradas',fmtBRL(fin.receivable)],['Contas a pagar registradas',fmtBRL(fin.payable)],['Materiais no mínimo',DB.stockItems.filter(i=>i.balance<=i.min).length],['Sobras disponíveis',DB.cutScraps.length],['Pedidos de têmpera ativos',DB.temperaOrders.filter(o=>!['recebido','cancelado'].includes(o.status)).length]];
+        var upcoming=DB.agenda.filter(a=>a.status==='agendado'&&a.date>=today).sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time)).slice(0,5);
+        var actions=[['quotes','Orçamentos'],['admin','Clientes e obras'],['production','Produção'],['technical','Calculadora técnica'],['stock','Estoque'],['tempera','Têmpera'],['costs','Custos e preços'],['cash','Caixa']];
+        app.innerHTML='<section class="cp-hero"><h2>Visão geral da CPVIDROS</h2><p>Gestão comercial, fabricação, estoque e financeiro.</p></section><h3>Indicadores da empresa</h3><p class="dim">Orçamentos não são receitas recebidas. Parcelas registradas não incluem o fluxo antigo de cobrança.</p><div class="cp-dashboard-grid">'+metrics.map(m=>'<div class="card"><span class="dim">'+esc(m[0])+'</span><strong>'+esc(m[1])+'</strong></div>').join('')+'</div><h3 style="margin-top:22px">Acesso rápido</h3><div class="cp-quick-grid">'+actions.map(t=>'<button class="card" data-cp-tab="'+t[0]+'">'+esc(t[1])+'</button>').join('')+'</div><h3>Próximos compromissos</h3>'+(upcoming.length?upcoming.map(a=>'<div class="card" style="padding:12px;margin:8px 0"><b>'+esc(a.title)+'</b><p>'+esc(a.date)+' · '+esc(a.time)+' · '+esc(a.person||'Sem responsável')+'</p></div>').join(''):'<p class="dim">Nenhum compromisso futuro registrado.</p>')+'<button class="pill cp-no-print" id="dashboard-agenda">Abrir agenda</button>';
+        app.querySelectorAll('[data-cp-tab]').forEach(b=>b.onclick=()=>{if(b.dataset.cpTab==='admin')cpAdminMode='clients';setTab(b.dataset.cpTab);});document.getElementById('dashboard-agenda').onclick=()=>{cpAdminMode='agenda';setTab('admin');};
       }
       var cpCutDraft={profile:'',bar:'6000',kerf:'3.2',min:'300',pieces:''};
       function cpRenderCut(){
@@ -3002,7 +3048,7 @@
       document.getElementById('cloudLogin').addEventListener('submit',async function(e){e.preventDefault();var b=this.querySelector('button');b.disabled=true;cloudMessage.textContent='Conectando…';try{
         cloudSession=await cloudRequest('/auth/v1/token?grant_type=password','POST',{email:document.getElementById('cloudEmail').value.trim(),password:document.getElementById('cloudPassword').value});
         var memberPath='/rest/v1/cpvidros_members?select=organization_id,role&user_id=eq.'+encodeURIComponent(cloudSession.user.id);var members=await cloudRequest(memberPath);if(Array.isArray(members)&&members.length===0){var inviteCode=prompt('Informe o código de convite individual enviado pelo proprietário.');if(!inviteCode)throw new Error('Código de convite necessário.');var activated=await teamRpc('cpvidros_claim_invite_code',{p_code:inviteCode.trim()});if(!activated)throw new Error('Código inválido, vencido ou e-mail não confirmado.');members=await cloudRequest(memberPath);}
-        if(!Array.isArray(members)||members.length!==1||!roleNames[members[0].role])throw new Error('Acesso à empresa não autorizado. Solicite autorização ao proprietário e confirme seu e-mail.');cloudOrg=members[0].organization_id;cloudRole=members[0].role;if(teamAdmin())await cloudRead(true);teamSetIdentity();document.getElementById('cloudPassword').value='';document.getElementById('cloudGate').hidden=true;document.body.classList.add('cloud-ready');if(teamAdmin())cloudStartSync();else cloudConnectionLabel();teamStart();
+        if(!Array.isArray(members)||members.length!==1||!roleNames[members[0].role])throw new Error('Acesso à empresa não autorizado. Solicite autorização ao proprietário e confirme seu e-mail.');cloudOrg=members[0].organization_id;cloudRole=members[0].role;if(teamAdmin())await cloudRead(true);teamSetIdentity();document.getElementById('cloudPassword').value='';document.getElementById('cloudGate').hidden=true;document.body.classList.add('cloud-ready');if(teamAdmin()){setTab('dashboard');cloudStartSync();}else cloudConnectionLabel();teamStart();
       }catch(e){cloudSession=null;cloudRole=null;cloudMessage.textContent=e.message;}finally{b.disabled=false;}});
       cloudRecoverLocal.onclick=async function(){
         if(!cloudSession||cloudBusy||cloudDirty||!cloudEmpty)return;
@@ -3082,6 +3128,43 @@
       })();
 
       window.addEventListener('beforeunload',function(e){if(cloudDirty||cloudBusy){e.preventDefault();e.returnValue='';}});
+
+      var cpV4InstallEvent=null,cpV4LastFocus=null;
+      function cpV4Nav(tab){var menu=document.getElementById('cpSidebar');if(!menu)return;menu.querySelectorAll('[data-cp-route]').forEach(b=>{if(b.dataset.cpRoute===tab)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');});}
+      function cpV4Menu(open){var sidebar=document.getElementById('cpSidebar'),toggle=document.getElementById('cpMenuToggle');if(!sidebar||!toggle)return;document.body.classList.toggle('cp-menu-open',open);toggle.setAttribute('aria-expanded',String(open));if(open){cpV4LastFocus=document.activeElement;document.getElementById('cpMenuClose').focus();}else if(cpV4LastFocus&&document.contains(cpV4LastFocus)&&window.innerWidth<900){cpV4LastFocus.focus();cpV4LastFocus=null;}}
+      function cpV4Setup(){
+        var header=document.querySelector('header.cp-header'),heading=header.querySelector('.cp-heading'),original=header.querySelector('.cp-actions'),nav=document.querySelector('nav.tabs');
+        var groups=[
+          {name:'Início',admin:true,items:[['cloudDashboard','dashboard']]},
+          {name:'Comercial',admin:true,items:[['tab-quotes','quotes'],['tab-receivable','receivable'],['tab-products','products'],['cloudAdmin','admin']]},
+          {name:'Projetos e fabricação',admin:true,items:[['tab-projects','projects'],['cloudTechnical','technical'],['cloudProduction','production'],['cloudCut','cut'],['cloudProfiles','profiles'],['cloudTempera','tempera']]},
+          {name:'Materiais',admin:true,items:[['cloudStock','stock'],['cloudScraps','scraps'],['cloudSuppliers','suppliers']]},
+          {name:'Financeiro',admin:true,items:[['cloudCosts','costs'],['tab-cash','cash'],['tab-mapping','mapping']]},
+          {name:'Equipe e setores',admin:false,items:[['cloudSectors','sectors'],['cloudTeam','team']]},
+          {name:'Sistema',admin:false,items:[['cloudSync',null],['cloudExport',null],['cloudResolve',null],['cloudRecoverLocal',null],['cloudChange',null],['cloudExit',null]]}
+        ];
+        if(groups.some(g=>g.items.some(x=>!document.getElementById(x[0]))))return;
+        var brand=document.createElement('div');brand.className='cp-brand';brand.innerHTML='<img src="/cpvidros-icon.svg" alt=""><div><strong>CPVIDROS V4.0</strong><small>Gestão integrada</small></div>';
+        var old=heading.querySelector('strong');if(old)old.remove();heading.prepend(brand);
+        var status=document.createElement('div');status.className='cp-top-status';['cloudStatus','cloudConnection','cloudRoleLabel'].forEach(id=>status.appendChild(document.getElementById(id)));heading.appendChild(status);
+        var toggle=document.createElement('button');toggle.type='button';toggle.id='cpMenuToggle';toggle.textContent='☰ Menu';toggle.setAttribute('aria-controls','cpSidebar');toggle.setAttribute('aria-expanded','false');heading.insertBefore(toggle,status);
+        var backdrop=document.createElement('button');backdrop.id='cpBackdrop';backdrop.setAttribute('aria-label','Fechar menu');backdrop.type='button';header.appendChild(backdrop);
+        var side=document.createElement('aside');side.id='cpSidebar';side.setAttribute('aria-label','Menu principal');side.innerHTML='<div class="cp-sidebar-title"><strong>CPVIDROS</strong><button type="button" id="cpMenuClose" aria-label="Fechar menu">✕</button></div>';
+        groups.forEach(g=>{var group=document.createElement('div');group.className='cp-nav-group'+(g.admin?' cp-admin-group':'');var title=document.createElement('h3');title.textContent=g.name;group.appendChild(title);g.items.forEach(x=>{var b=document.getElementById(x[0]);if(x[1])b.dataset.cpRoute=x[1];b.addEventListener('click',()=>cpV4Menu(false));group.appendChild(b);});side.appendChild(group);});
+        var installGroup=document.createElement('div');installGroup.className='cp-nav-group';installGroup.innerHTML='<h3>Aplicativo</h3><button type="button" id="cpInstall">Instalar CPVIDROS</button><p id="cpInstallHelp" hidden>Android / Chrome: menu ⋮ → Instalar aplicativo ou Adicionar à tela inicial. iPhone / Safari: Compartilhar → Adicionar à Tela de Início. Computador: procure o ícone de instalação na barra de endereços. O acesso aos dados exige internet.</p>';side.appendChild(installGroup);header.appendChild(side);original.classList.add('cp-original-actions');nav.hidden=true;
+        toggle.onclick=()=>cpV4Menu(!document.body.classList.contains('cp-menu-open'));backdrop.onclick=()=>cpV4Menu(false);document.getElementById('cpMenuClose').onclick=()=>cpV4Menu(false);
+        document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('cp-menu-open'))cpV4Menu(false);});
+        window.addEventListener('resize',()=>{if(window.innerWidth>=900)cpV4Menu(false);});
+        var install=document.getElementById('cpInstall'),help=document.getElementById('cpInstallHelp');
+        window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();cpV4InstallEvent=e;});
+        window.addEventListener('appinstalled',()=>{cpV4InstallEvent=null;install.textContent='Aplicativo instalado';help.hidden=true;});
+        install.onclick=async()=>{if(!cpV4InstallEvent){help.hidden=!help.hidden;return;}var event=cpV4InstallEvent;cpV4InstallEvent=null;try{await event.prompt();await event.userChoice;}catch(e){help.hidden=false;}};
+        if(window.matchMedia('(display-mode: standalone)').matches||navigator.standalone===true)install.textContent='Aplicativo instalado';
+        document.body.classList.add('cp-v4');cpV4Nav(ui.tab);
+        if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('/cpvidros-sw.js',{scope:'/'}).catch(()=>{help.textContent='Não foi possível preparar a instalação neste navegador. Continue usando o endereço online.';});
+      }
+      cpV4Setup();
+
     </script>
   </body>
 </html>
