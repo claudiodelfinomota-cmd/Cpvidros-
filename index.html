@@ -6,7 +6,7 @@
     <meta name="referrer" content="no-referrer" />
     <meta name="color-scheme" content="light dark" />
     <link rel="icon" href="data:," />
-    <title>CPVIDROS V3.5 Online</title>
+    <title>CPVIDROS V3.6 Online</title>
     <style>
       :root {
         color-scheme: light dark;
@@ -129,7 +129,7 @@
       .cp-heading strong {font-size:18px;color:var(--accent);}
       .cp-actions {margin-top:8px;}
       .cp-actions button {border:1px solid var(--border);border-radius:9px;padding:5px 10px;min-height:44px;font-size:13px;}
-      body.employee-mode #cloudDashboard,body.employee-mode #cloudCut,body.employee-mode #cloudStock,body.employee-mode #cloudSuppliers,body.employee-mode #cloudTempera {display:none!important;}
+      body.employee-mode #cloudDashboard,body.employee-mode #cloudCut,body.employee-mode #cloudStock,body.employee-mode #cloudSuppliers,body.employee-mode #cloudTempera,body.employee-mode #cloudProduction,body.employee-mode #cloudProfiles,body.employee-mode #cloudScraps {display:none!important;}
       nav.tabs button {overflow-wrap:anywhere;min-height:44px;}
       @media(max-width:480px){nav.tabs .inner{grid-template-columns:repeat(3,minmax(0,1fr));}nav.tabs button{padding:8px 3px;font-size:12px;}main{padding-bottom:calc(130px + env(safe-area-inset-bottom));}.stickybar{bottom:calc(104px + env(safe-area-inset-bottom));}}
       .cp-dashboard-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(138px,1fr));gap:10px;}
@@ -139,7 +139,7 @@
     </style>
   </head>
   <body>
-    <section id="cloudGate" style="position:fixed;inset:0;z-index:99999;background:var(--bg);padding:24px;overflow:auto"><form id="cloudLogin" class="card stack" style="max-width:420px;margin:40px auto;padding:24px"><h2>CPVIDROS V3.5 Online</h2><label class="field">E-mail<input class="input" id="cloudEmail" type="email" required></label><label class="field">Senha<input class="input" id="cloudPassword" type="password" required></label><button class="btn-accent" type="submit">Entrar</button><button type="button" id="cloudRegister" class="pill">Criar conta</button><button type="button" id="cloudForgot" class="pill">Esqueci minha senha</button><p id="cloudMessage" role="status"></p></form><form id="passwordForm" class="card stack" hidden style="max-width:420px;margin:40px auto;padding:24px"><h2>Nova senha CPVIDROS</h2><p id="passwordInfo">Digite e confirme sua nova senha.</p><label class="field">Nova senha<input class="input" id="newPassword" type="password" autocomplete="new-password" minlength="8" required></label><label class="field">Confirmar nova senha<input class="input" id="confirmPassword" type="password" autocomplete="new-password" minlength="8" required></label><button class="btn-accent" type="submit">Salvar nova senha</button> <button type="button" id="cancelPassword" class="pill">Cancelar</button><p id="passwordMessage" role="status"></p></form></section><header class="cp-header"><div class="cp-heading"><strong>CPVIDROS V3.5</strong><span id="cloudStatus" role="status" aria-live="polite">Desconectado</span><span id="cloudConnection" role="status">Desconectado</span><span id="cloudRoleLabel"></span></div><div class="cp-actions"><button id="cloudDashboard">Painel</button><button id="cloudCut">Plano de corte</button><button id="cloudStock">Estoque</button><button id="cloudSuppliers">Fornecedores</button><button id="cloudTempera">Têmpera</button><button id="cloudSectors">Setores</button><button id="cloudTeam" hidden>Equipe</button><button id="cloudSync">Sincronizar</button><button id="cloudExport">Exportar cópia</button><button id="cloudResolve" hidden>Resolver conflito</button><button id="cloudRecoverLocal" hidden>Recuperar dados deste aparelho</button><button id="cloudChange">Alterar senha</button><button id="cloudExit">Sair</button></div></header><main id="app"></main>
+    <section id="cloudGate" style="position:fixed;inset:0;z-index:99999;background:var(--bg);padding:24px;overflow:auto"><form id="cloudLogin" class="card stack" style="max-width:420px;margin:40px auto;padding:24px"><h2>CPVIDROS V3.6 Online</h2><label class="field">E-mail<input class="input" id="cloudEmail" type="email" required></label><label class="field">Senha<input class="input" id="cloudPassword" type="password" required></label><button class="btn-accent" type="submit">Entrar</button><button type="button" id="cloudRegister" class="pill">Criar conta</button><button type="button" id="cloudForgot" class="pill">Esqueci minha senha</button><p id="cloudMessage" role="status"></p></form><form id="passwordForm" class="card stack" hidden style="max-width:420px;margin:40px auto;padding:24px"><h2>Nova senha CPVIDROS</h2><p id="passwordInfo">Digite e confirme sua nova senha.</p><label class="field">Nova senha<input class="input" id="newPassword" type="password" autocomplete="new-password" minlength="8" required></label><label class="field">Confirmar nova senha<input class="input" id="confirmPassword" type="password" autocomplete="new-password" minlength="8" required></label><button class="btn-accent" type="submit">Salvar nova senha</button> <button type="button" id="cancelPassword" class="pill">Cancelar</button><p id="passwordMessage" role="status"></p></form></section><header class="cp-header"><div class="cp-heading"><strong>CPVIDROS V3.6</strong><span id="cloudStatus" role="status" aria-live="polite">Desconectado</span><span id="cloudConnection" role="status">Desconectado</span><span id="cloudRoleLabel"></span></div><div class="cp-actions"><button id="cloudDashboard">Painel</button><button id="cloudCut">Plano de corte</button><button id="cloudStock">Estoque</button><button id="cloudProduction">Produção</button><button id="cloudProfiles">Perfis</button><button id="cloudScraps">Sobras</button><button id="cloudSuppliers">Fornecedores</button><button id="cloudTempera">Têmpera</button><button id="cloudSectors">Setores</button><button id="cloudTeam" hidden>Equipe</button><button id="cloudSync">Sincronizar</button><button id="cloudExport">Exportar cópia</button><button id="cloudResolve" hidden>Resolver conflito</button><button id="cloudRecoverLocal" hidden>Recuperar dados deste aparelho</button><button id="cloudChange">Alterar senha</button><button id="cloudExit">Sair</button></div></header><main id="app"></main>
     <nav class="tabs" aria-label="Seções do aplicativo">
       <div class="inner">
         <button type="button" id="tab-quotes" class="on" aria-pressed="true">Orçamentos</button>
@@ -396,7 +396,7 @@
 
       function setTab(tab) {
         if(cloudRole==="member"&&tab!=="sectors")tab="sectors";
-        if(["team","dashboard","cut","stock","suppliers","tempera"].includes(tab)&&!teamAdmin())tab="sectors";
+        if(["team","dashboard","cut","stock","suppliers","tempera","production","profiles","scraps"].includes(tab)&&!teamAdmin())tab="sectors";
         ui.tab = tab;
         ["quotes", "receivable", "products", "cash", "projects", "mapping"].forEach(function (t) {
           var b = document.getElementById("tab-" + t);
@@ -422,6 +422,9 @@
         if(ui.tab==="stock"&&teamAdmin())return cpStock();
         if(ui.tab==="suppliers"&&teamAdmin())return cpSuppliers();
         if(ui.tab==="tempera"&&teamAdmin())return cpTempera();
+        if(ui.tab==="production"&&teamAdmin())return cpProduction();
+        if(ui.tab==="profiles"&&teamAdmin())return cpProfiles();
+        if(ui.tab==="scraps"&&teamAdmin())return cpScraps();
         if(ui.tab==="team")return teamPanel();
         if(ui.tab==="sectors")return sectorPanel();
         if (ui.tab === "quotes") renderQuotes();
@@ -2399,7 +2402,7 @@
         var income=cash.filter(e=>e.kind==='entrada').reduce((s,e)=>s+(Number(e.amountCents)||0),0);
         var expense=cash.filter(e=>e.kind==='saida').reduce((s,e)=>s+(Number(e.amountCents)||0),0);
         var metrics=[['Orçamentos · total',quotes.length],['Valor dos orçamentos',fmtBRL(sum(quotes))],['Aprovados',fmtBRL(sum(approved))],['Serviços aprovados pendentes',approved.filter(q=>!q.serviceDone).length],['Entradas neste mês',fmtBRL(income)],['Saídas neste mês',fmtBRL(expense)],['Saldo de caixa do mês',fmtBRL(income-expense)],['Projetos técnicos',DB.projects.length]];
-        app.innerHTML='<h2>Painel administrativo</h2><p class="dim">Resumo dos dados carregados. Orçamento não equivale a receita recebida.</p><div class="cp-dashboard-grid">'+metrics.map(m=>'<div class="card"><span class="dim">'+esc(m[0])+'</span><strong>'+esc(m[1])+'</strong></div>').join('')+'</div><h3>Atalhos</h3><div class="cp-actions">'+[['quotes','Orçamentos'],['cash','Caixa'],['receivable','A receber'],['projects','Projetos'],['sectors','Produção e setores'],['team','Equipe'],['cut','Plano de corte'],['stock','Estoque'],['suppliers','Fornecedores'],['tempera','Têmpera']].map(t=>'<button class="pill" data-cp-tab="'+t[0]+'">'+t[1]+'</button>').join('')+'</div>';
+        app.innerHTML='<h2>Painel administrativo</h2><p class="dim">Resumo dos dados carregados. Orçamento não equivale a receita recebida.</p><div class="cp-dashboard-grid">'+metrics.map(m=>'<div class="card"><span class="dim">'+esc(m[0])+'</span><strong>'+esc(m[1])+'</strong></div>').join('')+'</div><h3>Atalhos</h3><div class="cp-actions">'+[['quotes','Orçamentos'],['cash','Caixa'],['receivable','A receber'],['projects','Projetos'],['sectors','Produção e setores'],['team','Equipe'],['cut','Plano de corte'],['stock','Estoque'],['suppliers','Fornecedores'],['tempera','Têmpera'],['production','Produção'],['profiles','Perfis'],['scraps','Sobras']].map(t=>'<button class="pill" data-cp-tab="'+t[0]+'">'+t[1]+'</button>').join('')+'</div>';
         app.querySelectorAll('[data-cp-tab]').forEach(b=>b.onclick=()=>setTab(b.dataset.cpTab));
       }
       var cpCutDraft={profile:'',bar:'6000',kerf:'3.2',min:'300',pieces:''};
@@ -2427,7 +2430,7 @@
       function cpHoles(raw,w,h){if(!Number.isFinite(w)||!Number.isFinite(h)||w<=0||h<=0||w>10000||h>10000)throw Error('Dimensões inválidas.');const rows=String(raw).split(/\r?\n/).filter(s=>s.trim());if(rows.length>40)throw Error('Máximo de 40 furos por peça.');return rows.map((line,i)=>{const p=line.trim().split(/\s*;\s*/);if(p.length!==3||p.some(s=>!/^\d+(?:[.,]\d{1,2})?$/.test(s)))throw Error('Furo '+(i+1)+': use X;Y;diâmetro em mm.');const [x,y,d]=p.map(s=>Number(s.replace(',','.')));if(d<=0||x-d/2<0||y-d/2<0||x+d/2>w||y+d/2>h)throw Error('Furo '+(i+1)+' ultrapassa a peça.');return {x,y,d};});}
       function cpBizReady(){return !!cloudSession&&teamAdmin();}
       function cpBizWrite(){if(!cpBizReady())throw Error('Acesso não autorizado.');if(cloudConflict)throw Error('Resolva o conflito de sincronização antes de alterar.');if(!navigator.onLine)throw Error('Conecte-se à internet antes de registrar.');}
-      function cpBizFields(){['stockItems','stockMoves','suppliers','temperaOrders'].forEach(k=>{if(!Array.isArray(DB[k]))DB[k]=[];});}
+      function cpBizFields(){['stockItems','stockMoves','suppliers','temperaOrders','profiles','productionOrders','cutScraps','scrapHistory'].forEach(k=>{if(!Array.isArray(DB[k]))DB[k]=[];});}
       function cpBizId(){return crypto.randomUUID();}
       function cpBizText(id){return document.getElementById(id).value.trim();}
       function cpBizNum(n){return Number(n).toLocaleString('pt-BR',{maximumFractionDigits:3});}
@@ -2438,7 +2441,7 @@
       function cpStock(){
         if(!cpBizReady())return;cpBizFields();
         var items=DB.stockItems;
-        var html='<h2>Estoque de materiais</h2><p class="dim">Cadastro e movimentações por perfil, cor ou vidro. O saldo é manual; planos de corte e pedidos não dão baixa automaticamente.</p>';
+        var html='<h2>Estoque de materiais</h2><p class="dim">Cadastro e movimentações por perfil, cor ou vidro. Movimentação manual ou baixa de barras ao confirmar um lote em Produção. Pedidos de têmpera não dão baixa automaticamente.</p>';
         html+=cpBizForm('stock-new','<h3>Novo material</h3>'+cpBizField('st-name','Descrição / código','required maxlength="120"')+cpBizSelect('st-type','Tipo',[['aluminio','Alumínio'],['vidro','Vidro'],['outro','Ferragem / outro']])+cpBizField('st-detail','Cor / linha / espessura','maxlength="120"')+cpBizSelect('st-unit','Unidade',[['barra','Barra'],['un','Unidade'],['m','Metro linear'],['m²','Metro quadrado']])+cpBizField('st-min','Estoque mínimo','required inputmode="decimal" value="0"'),'Cadastrar material');
         if(items.length)html+=cpBizForm('stock-move','<h3>Entrada ou saída</h3>'+cpBizSelect('mv-item','Material',items.map(i=>[i.id,i.name+' · '+i.detail+' ('+i.unit+')']))+cpBizSelect('mv-kind','Movimento',[['entrada','Entrada'],['saida','Saída']])+cpBizField('mv-qty','Quantidade','required inputmode="decimal"')+cpBizField('mv-note','Motivo / referência','required maxlength="200"'),'Registrar movimento');
         html+='<h3>Saldos</h3>'+(items.length?items.map(i=>'<div class="card" style="padding:12px;margin:8px 0"><b>'+esc(i.name)+'</b><p>'+esc(i.detail)+' · '+esc(i.type)+'</p><strong>'+cpBizNum(i.balance/1000)+' '+esc(i.unit)+'</strong><p class="'+(i.balance<=i.min?'bad':'dim')+'">Mínimo: '+cpBizNum(i.min/1000)+(i.balance<=i.min?' · Repor estoque':'')+'</p></div>').join(''):'<p>Nenhum material cadastrado.</p>');
@@ -2483,7 +2486,77 @@
       }
       ['Stock','Suppliers','Tempera'].forEach((name,i)=>{document.getElementById('cloud'+name).onclick=()=>{if(cpBizReady()){if(name==='Tempera')cpOrderOpen=null;setTab(['stock','suppliers','tempera'][i]);}};});
 
-      // CPVIDROS V3.5: equipe e setores
+
+      function cpProdParse(raw){let pieces=[];String(raw).split(/\r?\n/).filter(s=>s.trim()).forEach(line=>{let m=line.trim().match(/^(\d+(?:[.,]\d)?)\s*[x×*]\s*(\d+)$/i);if(!m)throw Error('Use comprimento x quantidade: '+line);let n=Number(m[1].replace(',','.')),q=Number(m[2]);if(n<=0||n>30000||q<1||q>2000||pieces.length+q>2000)throw Error('Medida ou quantidade inválida (máximo 2.000 peças).');for(let i=0;i<q;i++)pieces.push(n);});if(!pieces.length)throw Error('Informe as medidas finais.');return pieces;}
+      function cpProdPlan(pieces,bar,kerf,min,scraps,available){
+ const mm=n=>{if(!Number.isFinite(n)||n<0||Math.abs(n*10-Math.round(n*10))>1e-6)throw Error('Use medidas não negativas com até uma casa decimal.');return Math.round(n*10);};
+ const B=mm(bar),K=mm(kerf),M=mm(min);if(!B||B>300000||M>B||K>=B||!Number.isSafeInteger(available)||available<0||!pieces.length||pieces.length>2000)throw Error('Parâmetros inválidos.');
+ const sorted=pieces.map(n=>{let v=mm(n);if(!v||v+K>B)throw Error('Peça maior que a barra incluindo disco.');return v;}).sort((a,b)=>b-a);
+ const pool=scraps.map(s=>({id:s.id,original:mm(s.length),remaining:mm(s.length),pieces:[],kind:'sobra'})).filter(s=>s.original>0&&s.original<=B);
+ if(new Set(pool.map(s=>s.id)).size!==pool.length)throw Error('Sobras duplicadas no estoque.');
+ const full=[];function choose(arr,v){return arr.reduce((best,b)=>b.remaining>=v+K&&(!best||b.remaining<best.remaining)?b:best,null);}
+ sorted.forEach(v=>{let b=choose(pool,v)||choose(full,v);if(!b){b={id:null,original:B,remaining:B,pieces:[],kind:'barra'};full.push(b);}b.pieces.push(v);b.remaining-=v+K;});
+ const bins=pool.filter(b=>b.pieces.length).concat(full).map(b=>({id:b.id,kind:b.kind,original:b.original/10,pieces:b.pieces.map(v=>v/10),remaining:b.remaining/10,kerf:b.pieces.length*K/10,reusable:b.remaining>0&&b.remaining>=M}));
+ return {bins,bars:full.length,shortage:Math.max(0,full.length-available),scraps:bins.filter(b=>b.kind==='sobra').length};
+}
+      function cpProdInventory(plan,item,scraps,profileId,orderId,makeId,date,actor){
+ if(!item||item.type!=='aluminio'||item.unit!=='barra'||!Number.isSafeInteger(item.balance)||item.balance<0||item.balance%1000!==0)throw Error('Material deve ser alumínio com saldo inteiro em barras.');
+ if(plan.shortage||plan.bars*1000>item.balance)throw Error('Barras insuficientes.');
+ const used=plan.bins.filter(b=>b.kind==='sobra');const ids=new Set(used.map(b=>b.id));if(ids.size!==used.length)throw Error('Sobra duplicada.');
+ used.forEach(b=>{const s=scraps.find(s=>s.id===b.id&&s.profile===profileId);if(!s||s.length!==b.original)throw Error('Sobra indisponível. Recalcule.');});
+ const created=plan.bins.filter(b=>b.reusable).map(b=>({id:makeId(),profile:profileId,length:b.remaining,order:orderId,date}));
+ return {balance:item.balance-plan.bars*1000,scraps:scraps.filter(s=>!ids.has(s.id)).concat(created),created,used:used.map(b=>b.id),movement:plan.bars?{id:makeId(),item:item.id,kind:'saida',qty:plan.bars*1000,note:'Corte confirmado · OP '+orderId.slice(0,8),date,actor}:null};
+}
+      var cpProdOpen=null;
+      var cpProdStates={planejada:'Planejada',producao:'Em produção',concluida:'Concluída',cancelada:'Cancelada'};
+      function cpProdGuard(){cpBizWrite();if(cloudBusy||cloudDirty)throw Error('Aguarde a confirmação de sincronização e tente novamente.');}
+      function cpProfiles(){
+        if(!cpBizReady())return;cpBizFields();
+        var items=DB.stockItems.filter(i=>i.type==='aluminio'&&i.unit==='barra'),profiles=DB.profiles;
+        var available=items.filter(i=>!profiles.some(p=>p.item===i.id));
+        app.innerHTML='<h2>Catálogo técnico de perfis</h2><p class="dim">Vincule cada código e acabamento a um material em barras. Cadastre apenas medidas verificadas no catálogo do fabricante. Não há descontos de fabricação pré-configurados.</p>'+(available.length?cpBizForm('pf-form',cpBizSelect('pf-item','Material em estoque',available.map(i=>[i.id,i.name+' · '+i.detail]))+cpBizSelect('pf-line','Linha',[['Suprema','Suprema'],['Gold','Gold'],['Módulo Prático','Módulo Prático'],['Linha 25','Linha 25'],['Outra','Outra']])+cpBizField('pf-code','Código exato do fabricante','required maxlength="100"')+cpBizField('pf-maker','Fabricante','required maxlength="100"')+cpBizField('pf-source','Catálogo, edição e página','required maxlength="200"')+cpBizField('pf-length','Comprimento real das barras em mm','type="number" min="1" max="30000" step=".1" value="6000" required')+'<label class="field">Notas técnicas e usinagem<textarea class="input" id="pf-notes" maxlength="2000"></textarea></label><label><input id="pf-confirm" type="checkbox" required> Confirmei o código, acabamento e comprimento de todas as barras deste material.</label>','Cadastrar perfil'):'<p>Cadastre um material de alumínio em barras no estoque para vincular um novo perfil.</p>')+'<button id="pf-stock" class="pill">Abrir estoque</button><h3>Perfis cadastrados</h3>'+profiles.map(p=>{var i=items.find(i=>i.id===p.item);return '<div class="card" style="padding:12px;margin:8px 0"><b>'+esc(p.line)+' · '+esc(p.code)+'</b><p>'+esc(p.maker)+' · '+esc(p.source)+'</p><p>'+esc(i?i.name+' · '+i.detail:'Material indisponível')+' · '+esc(p.length)+' mm</p><p style="white-space:pre-wrap">'+esc(p.notes)+'</p></div>';}).join('');
+        document.getElementById('pf-stock').onclick=()=>setTab('stock');
+        if(available.length)cpBizSubmit('pf-form',()=>{cpProdGuard();var item=available.find(i=>i.id===cpBizText('pf-item')),line=cpBizText('pf-line'),code=cpBizText('pf-code'),maker=cpBizText('pf-maker'),source=cpBizText('pf-source'),length=Number(cpBizText('pf-length')),notes=cpBizText('pf-notes');if(!item||!code||!maker||!source||!Number.isFinite(length)||length<=0||length>30000||Math.abs(length*10-Math.round(length*10))>1e-6||!document.getElementById('pf-confirm').checked)throw Error('Confira os dados técnicos.');if(profiles.some(p=>p.item===item.id))throw Error('Material já vinculado.');profiles.push({id:cpBizId(),item:item.id,line,code,maker,source,length,notes});save();cpProfiles();});
+      }
+      function cpProduction(){
+        if(!cpBizReady())return;cpBizFields();var orders=DB.productionOrders,order=orders.find(o=>o.id===cpProdOpen);
+        if(order){cpProductionDetail(order);return;}
+        var quotes=DB.quotes.filter(q=>q.status==='aprovado');
+        app.innerHTML='<h2>Ordens de produção</h2><p class="dim">Organize a fabricação por obra e vincule um orçamento aprovado. A ordem não altera o orçamento nem gera cobrança.</p>'+cpBizForm('op-new',cpBizSelect('op-quote','Orçamento',[['','Ordem avulsa']].concat(quotes.map(q=>[String(q.id),q.clientName+' · '+(q.title||'Orçamento '+q.id)])))+cpBizField('op-title','Obra / título','required maxlength="150"')+cpBizField('op-due','Prazo','type="date"')+'<label class="field">Instruções / materiais / usinagem<textarea id="op-notes" class="input" maxlength="3000"></textarea></label>','Criar ordem')+'<h3>Ordens registradas</h3>'+(orders.length?orders.slice().reverse().map(o=>'<div class="card" style="padding:12px;margin:8px 0"><b>OP '+esc(o.id.slice(0,8))+' · '+esc(o.title)+'</b><p>'+esc(cpProdStates[o.status])+' · '+o.batches.length+' lote(s) · '+esc(o.due||'Sem prazo')+'</p><button class="pill" data-op-open="'+esc(o.id)+'">Abrir ordem</button></div>').join(''):'<p>Nenhuma ordem cadastrada.</p>');
+        document.getElementById('op-quote').onchange=function(){var q=quotes.find(q=>String(q.id)===this.value);if(q&&!document.getElementById('op-title').value)document.getElementById('op-title').value=q.clientName+' · '+(q.title||'Orçamento');};
+        cpBizSubmit('op-new',()=>{cpProdGuard();var ref=cpBizText('op-quote'),q=quotes.find(q=>String(q.id)===ref),title=cpBizText('op-title');if(!title||(ref&&!q))throw Error('Confira a obra e o orçamento.');var o={id:cpBizId(),title,quoteId:q?q.id:null,quoteLabel:q?q.clientName+' · '+(q.title||''):null,due:cpBizText('op-due'),notes:cpBizText('op-notes'),status:'planejada',batches:[],history:[{status:'planejada',date:new Date().toISOString()}]};orders.push(o);save();cpProdOpen=o.id;cpProduction();});
+        app.querySelectorAll('[data-op-open]').forEach(b=>b.onclick=()=>{cpProdOpen=b.dataset.opOpen;cpProduction();});
+      }
+      function cpProductionDetail(o){
+        var profiles=DB.profiles.filter(p=>DB.stockItems.some(i=>i.id===p.item&&i.type==='aluminio'&&i.unit==='barra')),active=['planejada','producao'].includes(o.status);
+        var html='<button class="pill cp-no-print" id="op-back">Voltar às ordens</button><h2>Ordem de produção '+esc(o.id.slice(0,8))+'</h2><h3>'+esc(o.title)+'</h3><p>'+esc(cpProdStates[o.status])+' · Prazo: '+esc(o.due||'Sem prazo')+'</p><p>Orçamento: '+esc(o.quoteLabel||'Avulsa')+'</p><p style="white-space:pre-wrap">'+esc(o.notes)+'</p><div class="cp-no-print">';
+        if(active){html+=cpBizForm('op-state',cpBizSelect('op-status','Situação',[['planejada','Planejada'],['producao','Em produção'],['concluida','Concluída'],['cancelada','Cancelada']]),'Atualizar situação');if(profiles.length)html+=cpBizForm('op-cut','<h3>Planejar lote de corte</h3>'+cpBizSelect('op-profile','Perfil e acabamento',profiles.map(p=>{var i=DB.stockItems.find(i=>i.id===p.item);return [p.id,p.line+' · '+p.code+' · '+i.name+' '+i.detail];}))+cpBizField('op-kerf','Disco (mm)','type="number" min="0" step=".1" value="3.2" required')+cpBizField('op-min','Sobra mínima (mm)','type="number" min="0" step=".1" value="300" required')+'<label class="field">Medidas finais x quantidade, por linha<textarea id="op-pieces" class="input" required rows="4" placeholder="2000 x 2"></textarea></label><label class="field">Orientação dos cortes e refilo<textarea id="op-machining" class="input" maxlength="1000" required placeholder="Ex.: 90°, refilo incluído"></textarea></label>','Calcular lote')+'<div id="op-preview"></div>';else html+='<p>Cadastre um perfil vinculado ao estoque antes de planejar.</p><button id="op-profiles" class="pill">Catálogo técnico</button>';}
+        html+='</div><h3>Lotes confirmados</h3>'+(o.batches.length?o.batches.map((b,i)=>'<div class="card cp-cut-bar" style="padding:12px;margin:8px 0"><b>Lote '+(i+1)+' · '+esc(b.label)+'</b><p>'+esc(b.machining)+'</p><p>'+b.plan.bars+' barra(s) novas · '+b.plan.scraps+' sobra(s) usada(s)</p>'+cpProdBins(b.plan)+'<p>Confirmado: '+esc(teamDate(b.date))+'</p></div>').join(''):'<p>Nenhum corte confirmado.</p>')+'<button id="op-print" class="pill cp-no-print">Imprimir / salvar PDF</button><h3>Histórico</h3>'+o.history.map(h=>'<p>'+esc(cpProdStates[h.status])+' · '+esc(teamDate(h.date))+'</p>').join('');
+        app.innerHTML=html;document.getElementById('op-back').onclick=()=>{cpProdOpen=null;cpProduction();};document.getElementById('op-print').onclick=()=>window.print();
+        if(!active)return;
+        document.getElementById('op-status').value=o.status;
+        cpBizSubmit('op-state',()=>{cpProdGuard();var next=cpBizText('op-status');if(!Object.hasOwn(cpProdStates,next))throw Error('Situação inválida.');if(next===o.status)return;if(['concluida','cancelada'].includes(next)&&!confirm('Encerrar esta ordem? Os cortes já registrados não serão estornados.'))return;o.status=next;o.history.push({status:next,date:new Date().toISOString()});save();cpProduction();});
+        if(!profiles.length){document.getElementById('op-profiles').onclick=()=>setTab('profiles');return;}
+        var preview=document.getElementById('op-preview'),form=document.getElementById('op-cut');
+        function calculate(){var profile=profiles.find(p=>p.id===cpBizText('op-profile')),item=profile&&DB.stockItems.find(i=>i.id===profile.item),machining=cpBizText('op-machining'),pieces=cpProdParse(cpBizText('op-pieces')),kerf=Number(cpBizText('op-kerf')),min=Number(cpBizText('op-min'));if(!profile||!item||!machining)throw Error('Confira o perfil e a orientação.');var plan=cpProdPlan(pieces,profile.length,kerf,min,DB.cutScraps.filter(s=>s.profile===profile.id),item.balance/1000);return {profile,item,machining,pieces,kerf,min,plan};}
+        form.addEventListener('input',()=>{preview.innerHTML='';});
+        cpBizSubmit('op-cut',()=>{var d=calculate(),fingerprint=JSON.stringify(d.plan);preview.innerHTML='<div class="card stack" style="padding:12px"><h3>Plano proposto</h3><p>'+d.plan.bars+' barra(s) novas · '+d.plan.scraps+' sobra(s) reaproveitada(s)</p>'+cpProdBins(d.plan)+(d.plan.shortage?'<p class="err">Faltam '+d.plan.shortage+' barra(s). Registre a entrada no estoque antes de confirmar.</p>':'<p class="dim">Confira medidas finais, corte, refilo e sobras reais. Não há reserva; confirme somente depois de executar exatamente este plano.</p><button class="btn-accent" id="op-confirm-cut">Confirmar corte executado e dar baixa</button>')+'<p id="op-preview-error" class="err"></p></div>';
+          var btn=document.getElementById('op-confirm-cut');if(btn)btn.onclick=()=>{try{cpProdGuard();var now=calculate();if(JSON.stringify(now.plan)!==fingerprint)throw Error('O plano mudou. Recalcule antes de confirmar.');if(!confirm('Confirma que o lote foi cortado exatamente como indicado e que as sobras físicas conferem? A baixa de barras e o registro das sobras serão feitos juntos.'))return;
+            var date=new Date().toISOString(),change=cpProdInventory(now.plan,now.item,DB.cutScraps,now.profile.id,o.id,cpBizId,date,cloudSession.user.id),batch={id:cpBizId(),profile:now.profile.id,label:now.profile.code+' · '+now.item.name+' '+now.item.detail,machining:now.machining,kerf:now.kerf,min:now.min,plan:now.plan,date,actor:cloudSession.user.id,usedScraps:change.used,createdScraps:change.created.map(s=>s.id)};
+            now.item.balance=change.balance;DB.cutScraps=change.scraps;if(change.movement)DB.stockMoves.push(change.movement);o.batches.push(batch);if(o.status==='planejada'){o.status='producao';o.history.push({status:'producao',date});}save();cpProduction();
+          }catch(e){document.getElementById('op-preview-error').textContent=e.message;}};
+        });
+      }
+      function cpProdBins(plan){return plan.bins.map((b,i)=>'<div class="card" style="padding:8px;margin:5px 0"><b>'+esc(b.kind==='sobra'?'Sobra '+String(b.id).slice(0,8):'Barra '+(i+1))+' · '+esc(b.original)+' mm</b><p>'+b.pieces.map(p=>esc(p)+' mm').join(' + ')+'</p><p>Disco: '+esc(b.kerf)+' mm · Restante: '+esc(b.remaining)+' mm'+(b.reusable?' (reaproveitável)':' (descarte)')+'</p></div>').join('');}
+      function cpScraps(){
+        if(!cpBizReady())return;cpBizFields();var profiles=DB.profiles;
+        app.innerHTML='<h2>Sobras de alumínio</h2><p class="dim">Sobras separadas por perfil e acabamento. Identifique fisicamente cada sobra com seu código. As sobras reaproveitáveis de cortes confirmados entram aqui automaticamente.</p>'+(profiles.length?cpBizForm('sc-form',cpBizSelect('sc-profile','Perfil',profiles.map(p=>{var i=DB.stockItems.find(i=>i.id===p.item);return [p.id,p.line+' · '+p.code+' · '+(i?i.name+' '+i.detail:'')];}))+cpBizField('sc-length','Comprimento medido (mm)','type="number" min="300" max="30000" step=".1" required')+'<label><input type="checkbox" id="sc-confirm" required> Esta é uma sobra física existente que ainda não foi cadastrada e não está contabilizada como barra inteira.</label>','Registrar sobra existente'):'<p>Cadastre primeiro o perfil.</p>')+'<h3>Disponíveis</h3>'+DB.cutScraps.map((s,i)=>{var p=profiles.find(p=>p.id===s.profile),item=p&&DB.stockItems.find(i=>i.id===p.item);return '<div class="card" style="padding:12px;margin:8px 0"><b>'+esc(s.id.slice(0,8))+' · '+esc(s.length)+' mm</b><p>'+esc(p?p.line+' · '+p.code:'Perfil')+' · '+esc(item?item.name+' '+item.detail:'')+'</p><button class="pill" data-sc-remove="'+i+'">Retirar / descartar</button></div>';}).join('');
+        if(profiles.length)cpBizSubmit('sc-form',()=>{cpProdGuard();var p=profiles.find(p=>p.id===cpBizText('sc-profile')),length=Number(cpBizText('sc-length'));if(!p||!Number.isFinite(length)||length<300||length>=p.length||Math.abs(length*10-Math.round(length*10))>1e-6||!document.getElementById('sc-confirm').checked)throw Error('Confira o comprimento real da sobra.');DB.cutScraps.push({id:cpBizId(),profile:p.id,length,date:new Date().toISOString(),order:null});save();cpScraps();});
+        app.querySelectorAll('[data-sc-remove]').forEach(b=>b.onclick=()=>{try{cpProdGuard();var s=DB.cutScraps[Number(b.dataset.scRemove)];if(!s||!confirm('Retirar a sobra '+s.id.slice(0,8)+' do estoque?'))return;DB.scrapHistory.push({id:s.id,profile:s.profile,length:s.length,action:'retirada',date:new Date().toISOString(),actor:cloudSession.user.id});DB.cutScraps=DB.cutScraps.filter(x=>x.id!==s.id);save();cpScraps();}catch(e){alert(e.message);}});
+      }
+      ['Production','Profiles','Scraps'].forEach((name,i)=>{document.getElementById('cloud'+name).onclick=()=>{if(cpBizReady()){if(name==='Production')cpProdOpen=null;setTab(['production','profiles','scraps'][i]);}};});
+
+      // CPVIDROS V3.6: equipe e setores
       var cloudRole=null, teamTimer=null, teamChecking=false, teamSerial=0, teamBusy=false;
       var sectorNames={comercial:'Comercial',producao:'Produção',instalacao:'Instalação'};
       var roleNames={owner:'Proprietário',admin:'Administrador',member:'Funcionário'};
@@ -2725,7 +2798,7 @@
         if(!Array.isArray(state.quotes)||!Array.isArray(state.cash))throw new Error('Formato de dados incompatível.');
         if(!Array.isArray(state.products))state.products=[];
         if(!Array.isArray(state.projects))state.projects=[];
-        ['stockItems','stockMoves','suppliers','temperaOrders'].forEach(k=>{if(!Array.isArray(state[k]))state[k]=[];});
+        ['stockItems','stockMoves','suppliers','temperaOrders','profiles','productionOrders','cutScraps','scrapHistory'].forEach(k=>{if(!Array.isArray(state[k]))state[k]=[];});
         if(typeof state.pixKey!=='string')state.pixKey='';
         function nextId(list){return list.reduce(function(m,v){return Math.max(m,Number(v.id)||0);},0)+1;}
         ['Quote','Cash','Product','Project'].forEach(function(k){var field=k==='Cash'?'cash':k.toLowerCase()+'s';state['next'+k]=Math.max(Number(state['next'+k])||1,nextId(state[field]));});
