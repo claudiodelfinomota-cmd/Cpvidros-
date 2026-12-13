@@ -1,0 +1,16 @@
+name: CPVIDROS - laboratorio PostgreSQL sem producao
+on:
+  push:
+    branches: [lab-v531-postgresql-gratuito]
+permissions:
+  contents: read
+jobs:
+  postgres-lab:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: SQL integrado, isolamento e concorrencia
+        run: bash database/lab/run_v531_local.sh

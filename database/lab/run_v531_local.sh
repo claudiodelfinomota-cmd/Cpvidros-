@@ -22,6 +22,7 @@ psql_lab < database/lab/v531_fixture.sql
 # permitir o teste. O arquivo original do repositório não é modificado.
 sed 's/^rollback;$/commit;/' database/drafts/v531_write_dispatch_proposal.sql | psql_lab
 psql_lab < database/lab/v531_smoke.sql
+psql_lab < database/lab/v531_isolation.sql
 rev=$(psql_lab -Atc "select updated_at::text from public.cpvidros_app_state")
 # Duas sessões, mesma revisão e mesmo saldo inicial. Uma gravação deve vencer.
 call(){
