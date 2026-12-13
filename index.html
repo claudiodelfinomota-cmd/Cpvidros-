@@ -6,7 +6,7 @@
     <meta name="referrer" content="no-referrer" />
     <meta name="color-scheme" content="light dark" />
     <link rel="icon" href="/cpvidros-icon.svg" type="image/svg+xml" /><link rel="manifest" href="/manifest.webmanifest" /><meta name="theme-color" content="#09254d" /><meta name="apple-mobile-web-app-capable" content="yes" /><meta name="apple-mobile-web-app-title" content="CPVIDROS" />
-    <title>CPVIDROS V5.1.1 Online</title>
+    <title>CPVIDROS V5.2.0 Online</title>
     <style>
       :root {
         color-scheme: light dark;
@@ -137,7 +137,7 @@
       .cp-dashboard-grid strong{display:block;font-size:19px;}
       @media print{body>header,nav.tabs,#cut-form,#cut-print,.cp-no-print{display:none!important;}main{max-width:none;padding:0;}.cp-cut-bar{break-inside:avoid;}}
 
-      /* CPVIDROS V5.1.1 */
+      /* CPVIDROS V5.2.0 */
       :root{--cp-nav-width:252px;}
       body.cp-v4>header.cp-header{position:sticky;top:0;z-index:35;padding:10px 16px!important;box-shadow:0 2px 12px #0a254d0c;}
       body.cp-v4 .cp-heading{max-width:none;justify-content:flex-start;gap:7px 12px;}
@@ -183,7 +183,7 @@
       @media(prefers-reduced-motion:reduce){#cpSidebar{transition:none;}}
       @media print{body.cp-v4 main{margin:0!important;width:100%!important;max-width:none!important;padding:0!important;}#cpSidebar,#cpBackdrop,.cp-no-print{display:none!important;}.cp-hero{background:white;color:#000;border:1px solid #ddd;}.cp-hero p{color:#333;}}
 
-      /* V5.1.1: restrição de largura em telas estreitas. */
+      /* V5.2.0: restrição de largura em telas estreitas. */
       #app{min-width:0;overflow-wrap:anywhere;}
       #app .card,#app .field,#app .row>*{min-width:0;max-width:100%;}
       #app input:not([type="checkbox"]):not([type="radio"]),#app select,#app textarea{min-width:0;max-width:100%;}
@@ -207,7 +207,7 @@
     </style>
   </head>
   <body>
-    <section id="cloudGate" style="position:fixed;inset:0;z-index:99999;background:var(--bg);padding:24px;overflow:auto"><form id="cloudLogin" class="card stack" style="max-width:420px;margin:40px auto;padding:24px"><div class="cp-v4-login-brand"><img src="/cpvidros-icon.svg" alt=""><h2>CPVIDROS V5.1.1</h2><p class="dim">Gestão integrada de vidraçaria e serralheria</p></div><label class="field">E-mail<input class="input" id="cloudEmail" type="email" autocomplete="username" required></label><label class="field">Senha<input class="input" id="cloudPassword" type="password" autocomplete="current-password" required></label><button class="btn-accent" type="submit">Entrar</button><button type="button" id="cloudRegister" class="pill">Criar conta</button><button type="button" id="cloudForgot" class="pill">Esqueci minha senha</button><p id="cloudMessage" role="status"></p></form><form id="passwordForm" class="card stack" hidden style="max-width:420px;margin:40px auto;padding:24px"><h2>Nova senha CPVIDROS</h2><p id="passwordInfo">Digite e confirme sua nova senha.</p><label class="field">Nova senha<input class="input" id="newPassword" type="password" autocomplete="new-password" minlength="8" required></label><label class="field">Confirmar nova senha<input class="input" id="confirmPassword" type="password" autocomplete="new-password" minlength="8" required></label><button class="btn-accent" type="submit">Salvar nova senha</button> <button type="button" id="cancelPassword" class="pill">Cancelar</button><p id="passwordMessage" role="status"></p></form></section><header class="cp-header"><div class="cp-heading"><strong>CPVIDROS V5.1.1</strong><span id="cloudStatus" role="status" aria-live="polite">Desconectado</span><span id="cloudConnection" role="status">Desconectado</span><span id="cloudRoleLabel"></span></div><div class="cp-actions"><button id="cloudDashboard">Painel</button><button id="cloudCut">Plano de corte</button><button id="cloudStock">Estoque</button><button id="cloudProduction">Produção</button><button id="cloudProfiles">Perfis</button><button id="cloudTechnical">Calculadora técnica</button><button id="cloudCosts">Custos</button><button id="cloudAdmin">Gestão</button><button id="cloudScraps">Sobras</button><button id="cloudSuppliers">Fornecedores</button><button id="cloudTempera">Têmpera</button><button id="cloudSectors">Setores</button><button id="cloudTeam" hidden>Equipe</button><button id="cloudSync">Sincronizar</button><button id="cloudExport">Exportar cópia</button><button id="cloudResolve" hidden>Resolver conflito</button><button id="cloudRecoverLocal" hidden>Recuperar dados deste aparelho</button><button id="cloudChange">Alterar senha</button><button id="cloudExit">Sair</button></div></header><main id="app"></main>
+    <section id="cloudGate" style="position:fixed;inset:0;z-index:99999;background:var(--bg);padding:24px;overflow:auto"><form id="cloudLogin" class="card stack" style="max-width:420px;margin:40px auto;padding:24px"><div class="cp-v4-login-brand"><img src="/cpvidros-icon.svg" alt=""><h2>CPVIDROS V5.2.0</h2><p class="dim">Gestão integrada de vidraçaria e serralheria</p></div><label class="field">E-mail<input class="input" id="cloudEmail" type="email" autocomplete="username" required></label><label class="field">Senha<input class="input" id="cloudPassword" type="password" autocomplete="current-password" required></label><button class="btn-accent" type="submit">Entrar</button><button type="button" id="cloudRegister" class="pill">Criar conta</button><button type="button" id="cloudForgot" class="pill">Esqueci minha senha</button><p id="cloudMessage" role="status"></p></form><form id="passwordForm" class="card stack" hidden style="max-width:420px;margin:40px auto;padding:24px"><h2>Nova senha CPVIDROS</h2><p id="passwordInfo">Digite e confirme sua nova senha.</p><label class="field">Nova senha<input class="input" id="newPassword" type="password" autocomplete="new-password" minlength="8" required></label><label class="field">Confirmar nova senha<input class="input" id="confirmPassword" type="password" autocomplete="new-password" minlength="8" required></label><button class="btn-accent" type="submit">Salvar nova senha</button> <button type="button" id="cancelPassword" class="pill">Cancelar</button><p id="passwordMessage" role="status"></p></form></section><header class="cp-header"><div class="cp-heading"><strong>CPVIDROS V5.2.0</strong><span id="cloudStatus" role="status" aria-live="polite">Desconectado</span><span id="cloudConnection" role="status">Desconectado</span><span id="cloudRoleLabel"></span></div><div class="cp-actions"><button id="cloudDashboard">Painel</button><button id="cloudCut">Plano de corte</button><button id="cloudStock">Estoque</button><button id="cloudProduction">Produção</button><button id="cloudProfiles">Perfis</button><button id="cloudTechnical">Calculadora técnica</button><button id="cloudCosts">Custos</button><button id="cloudAdmin">Gestão</button><button id="cloudScraps">Sobras</button><button id="cloudSuppliers">Fornecedores</button><button id="cloudTempera">Têmpera</button><button id="cloudSectors">Setores</button><button id="cloudTeam" hidden>Equipe</button><button id="cloudSync">Sincronizar</button><button id="cloudExport">Exportar cópia</button><button id="cloudResolve" hidden>Resolver conflito</button><button id="cloudRecoverLocal" hidden>Recuperar dados deste aparelho</button><button id="cloudChange">Alterar senha</button><button id="cloudExit">Sair</button></div></header><main id="app"></main>
     <nav class="tabs" aria-label="Seções do aplicativo">
       <div class="inner">
         <button type="button" id="tab-quotes" class="on" aria-pressed="true">Orçamentos</button>
@@ -571,7 +571,7 @@
         // Backup em arquivo JSON (exportar / importar)
         html += '<div class="card" style="margin-top:24px;padding:12px">' +
           '<p style="margin:0;font-size:14px;font-weight:700">Cópia de segurança</p>' +
-          '<p style="margin:4px 0 0;font-size:14px" class="dim">Guarde uma cópia dos orçamentos e do caixa num arquivo, ou recupere uma cópia salva.</p>' +
+          '<p style="margin:4px 0 0;font-size:14px" class="dim">Exporte o estado comercial completo ou abra a prévia de recuperação de uma cópia JSON. Apenas o proprietário pode confirmar a substituição.</p>' +
           '<div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">' +
             '<button type="button" id="bk-export" class="pill">Exportar cópia</button>' +
             '<button type="button" id="bk-import" class="pill">Importar cópia</button>' +
@@ -624,24 +624,50 @@
       }
 
 
-      function importBackup(file) {
-        if(!cloudSession||cloudRole!=='owner'){alert('Somente o proprietário pode restaurar cópias.');return;}
-        if(!file||file.size>20*1024*1024){alert('Selecione uma cópia JSON de até 20 MB.');return;}
-        var org=cloudOrg,revision=cloudVersion,epoch=cloudMutationEpoch,reader=new FileReader();
-        reader.onerror=()=>alert('Não foi possível ler a cópia.');
-        reader.onload=function(){
-          try{
-            if(!cloudSession||cloudRole!=='owner'||cloudOrg!==org||cloudVersion!==revision||cloudMutationEpoch!==epoch||cloudDirty||cloudBusy||cloudConflict||!navigator.onLine)throw Error('Sincronize antes de restaurar.');
-            var data=JSON.parse(String(reader.result)),summary=cpStateCheck(data,false),missing=summary.filter(m=>!(m.key in data)&&Array.isArray(DB[m.key])&&DB[m.key].length>0);
-            if(missing.length)throw Error('Cópia antiga não contém módulos com dados atuais: '+missing.map(m=>m.key).join(', '));
-            var next=cloudNormalize(data);cpStateCheck(next,true);
-            if(!confirm('Restaurar cópia com '+next.quotes.length+' orçamento(s), '+next.cash.length+' lançamento(s) e '+summary.reduce((s,m)=>s+m.count,0)+' registro(s) no total? Os dados atuais serão substituídos.'))return;
-            if(prompt('Digite RESTAURAR para confirmar. Uma cópia dos dados atuais será exportada antes.')!=='RESTAURAR')return;
-            exportBackup();DB=next;ensureProducts(true);draft=null;projectDraft=null;ui.view={kind:'list'};save();render();
-          }catch(e){alert('Restauração não realizada: '+e.message);}
-        };
-        reader.readAsText(file);
-      }
+      function cpRecoveryPreview(current,raw){
+ const prev=cloudNormalize(JSON.parse(JSON.stringify(current))),summary=cpStateCheck(raw,false);
+ const missing=summary.filter(m=>!Object.hasOwn(raw,m.key)&&prev[m.key].length);
+ if(missing.length)throw Error('Cópia sem módulos com dados atuais: '+missing.map(m=>m.key).join(', '));
+ const next=cloudNormalize(JSON.parse(JSON.stringify(raw)));cpStateCheck(prev,true);cpStateCheck(next,true);
+ for(const k of ['nextQuote','nextCash','nextItem','nextProduct','nextProject'])next[k]=Math.max(prev[k],next[k]);
+ const rows=summary.map(m=>{const k=m.key,old=prev[k],now=next[k];if(k==='scrapHistory')return {key:k,current:old.length,backup:now.length,removed:null,recovered:null,changed:cpV503Canonical(old)===cpV503Canonical(now)?0:1};
+ const a=new Map(old.map(r=>[String(r.id),r])),b=new Map(now.map(r=>[String(r.id),r]));
+ return {key:k,current:old.length,backup:now.length,removed:[...a.keys()].filter(id=>!b.has(id)).length,recovered:[...b.keys()].filter(id=>!a.has(id)).length,changed:[...a.keys()].filter(id=>b.has(id)&&cpV503Canonical(a.get(id))!==cpV503Canonical(b.get(id))).length};});
+ return {next,rows,fields:cpV503Compare(prev,next),identical:cpV503Canonical(prev)===cpV503Canonical(next)};
+}
+function cpRecoveryContext(){return {org:cloudOrg,user:cloudSession&&cloudSession.user.id,rev:cloudVersion,epoch:cloudMutationEpoch};}
+function cpRecoveryGuard(c){if(!cloudSession||cloudRole!=='owner'||!c.rev||cloudOrg!==c.org||cloudSession.user.id!==c.user||cloudVersion!==c.rev||cloudMutationEpoch!==c.epoch||cloudDirty||cloudBusy||cloudConflict||!navigator.onLine)throw Error('Somente proprietário, com dados sincronizados e sem alterações pendentes. Sincronize e confira novamente.');}
+async function cpRecoveryOpen(raw,c,source){
+ cpRecoveryGuard(c);
+ const p=cpRecoveryPreview(DB,raw),modal=document.createElement('dialog');
+ if(typeof modal.showModal!=='function')throw Error('Atualize o navegador para usar a recuperação segura.');
+ modal.style.cssText='width:min(94vw,760px);max-height:85vh;overflow:auto;padding:18px;border:1px solid #888;border-radius:14px;color:#17233a;background:#fff;';
+ const items=p.rows.filter(r=>r.removed||r.recovered||r.changed||r.current!==r.backup);
+ modal.innerHTML='<h2>Prévia de recuperação</h2><p>'+esc(source)+'</p><p><b>Revisão atual:</b> '+esc(teamDate(c.rev))+'</p><p>Restauração integral: substitui o estado comercial. Registros novos podem sair do estado ativo; a versão anterior será guardada automaticamente no banco (até 30 versões) se houver alteração.</p><p>Contas de acesso e equipe não são alteradas. Exporte também uma cópia independente antes de prosseguir.</p><div style="overflow:auto"><table style="width:100%;text-align:left"><thead><tr><th>Módulo</th><th>Atual</th><th>Cópia</th><th>Saem</th><th>Retornam</th><th>Alterados</th></tr></thead><tbody>'+items.map(r=>'<tr>'+[r.key,r.current,r.backup,r.removed==null?'—':r.removed,r.recovered==null?'—':r.recovered,r.changed].map(x=>'<td>'+esc(x)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div><p>Campos divergentes: '+esc(p.fields.join(', ')||'Nenhum')+'</p><button class="pill" data-recovery-export>Exportar estado atual</button><p class="dim">Não há recuperação automática de um único registro com vínculos. Confira todos os módulos antes de restaurar.</p><label class="field">Digite RESTAURAR para autorizar<input class="input" data-recovery-word autocomplete="off"></label><p role="status" data-recovery-status></p><div class="row"><button class="pill" data-recovery-cancel>Cancelar</button><button class="btn-accent" data-recovery-apply disabled>Restaurar versão</button></div>';
+ document.body.appendChild(modal);
+ const apply=modal.querySelector('[data-recovery-apply]'),cancel=modal.querySelector('[data-recovery-cancel]'),word=modal.querySelector('[data-recovery-word]'),status=modal.querySelector('[data-recovery-status]'),exp=modal.querySelector('[data-recovery-export]');
+ let busy=false,exported=false;
+ function ready(){apply.disabled=busy||p.identical||!exported||word.value!=='RESTAURAR';}
+ modal.addEventListener('close',()=>modal.remove());
+ modal.addEventListener('cancel',e=>{if(busy)e.preventDefault();});
+ cancel.onclick=()=>{if(!busy)modal.close();};
+ exp.onclick=()=>{try{cpRecoveryGuard(c);exportBackup();exported=true;status.textContent='Exportação iniciada. Confira se o arquivo foi salvo antes de continuar.';ready();}catch(e){status.textContent=e.message;}};
+ word.oninput=ready;
+ if(p.identical)status.textContent='A cópia normalizada coincide com os dados atuais.';
+ apply.onclick=async()=>{if(apply.disabled)return;try{cpRecoveryGuard(c);if(word.value!=='RESTAURAR'||!exported)throw Error('Confirmação incompleta.');busy=true;cloudBusy=true;ready();cancel.disabled=true;exp.disabled=true;word.disabled=true;status.textContent='Confirmando recuperação online…';
+ const row=await teamRpc('cpvidros_restore_v52',{p_org:c.org,p_expected:c.rev,p_payload:p.next});
+ if(!row||!row.payload||!row.updated_at)throw Error('Resposta inesperada. Consulte o diagnóstico antes de repetir.');
+ if(!cloudSession||cloudSession.user.id!==c.user||cloudOrg!==c.org)throw Error('Sessão alterada; entre novamente para conferir.');
+ cloudMutationEpoch++;draft=null;projectDraft=null;ui.view={kind:'list'};cloudApplyRemote(row);modal.close();if(ui.tab==='team')teamPanel();else render();alert('Recuperação confirmada no banco. O estado anterior foi guardado no histórico de backups.');
+ }catch(e){status.textContent='Resultado não confirmado: '+e.message+' Feche a prévia, sincronize e consulte o diagnóstico antes de qualquer nova tentativa.';apply.disabled=true;word.disabled=true;exp.disabled=true;}finally{if(busy){cloudBusy=false;busy=false;cancel.disabled=false;}}};
+ modal.showModal();
+}
+function importBackup(file){
+ try{const c=cpRecoveryContext();cpRecoveryGuard(c);if(!file||file.size>20*1024*1024)throw Error('Selecione uma cópia JSON de até 20 MB.');
+ const reader=new FileReader();reader.onerror=()=>alert('Não foi possível ler a cópia.');
+ reader.onload=()=>{try{cpRecoveryOpen(JSON.parse(String(reader.result)),c,'Arquivo JSON local').catch(e=>alert(e.message));}catch(e){alert('Restauração não realizada: '+e.message);}};reader.readAsText(file);
+ }catch(e){alert(e.message);}
+}
 
       // ------------------------- formulário -------------------------
       var draft = null; // estado do formulário em edição
@@ -3073,7 +3099,7 @@ function cpCrmWarranty(r,today){if(r.kind!=='garantia'||r.status!=='aberto')retu
           html+='<h3>Autorizações pendentes</h3>'+(invites.length?invites.map(function(p,i){return '<div class="card stack-sm" style="padding:12px;margin:8px 0"><b>'+esc(p.display_name)+'</b><span>'+esc(p.email)+' · '+esc(roleNames[p.role])+'</span><span>'+esc(teamSectorText(p.sectors))+'</span><span class="dim">'+esc(teamDate(p.created_at))+'</span>'+(owner?'<button class="pill" data-team-code="'+i+'">Copiar código de convite</button><button class="pill" data-team-cancel="'+i+'">Cancelar autorização</button>':'')+'</div>';}).join(''):'<p class="dim">Nenhuma autorização pendente.</p>');
           var combined=events.map(function(a){return {who:a.actor_id,action:({invite:'Autorização',edit:'Permissões alteradas',revoke:'Acesso revogado',cancel_invite:'Autorização cancelada',claim:'Conta ativada',task_create:'Tarefa criada',task_close:'Tarefa encerrada',task_reopen:'Tarefa reaberta'})[a.action]||a.action,subject:a.subject,date:a.occurred_at};}).concat(writes.map(function(a){return {who:a.actor_id,action:'Dados comerciais '+a.operation,subject:'',date:a.occurred_at};})).sort(function(a,b){return String(b.date).localeCompare(String(a.date));}).slice(0,50);
           html+='<h3>Histórico administrativo</h3>'+(combined.length?combined.map(function(a){return '<div class="card" style="padding:10px;margin:6px 0"><b>'+esc(a.action)+'</b><p class="dim">'+esc(byId[a.who]||a.who)+' · '+esc(teamDate(a.date))+'</p><p>'+esc(a.subject||'')+'</p></div>';}).join(''):'<p>Nenhum registro.</p>');
-          html+='<h3>Backups online</h3>'+(backups.length?backups.map(function(b,i){return '<div class="card row" style="padding:10px;margin:6px 0"><span class="grow">'+esc(teamDate(b.captured_at))+'</span><button class="pill" data-team-backup="'+i+'">Baixar</button></div>';}).join(''):'<p>Nenhum backup anterior.</p>')+'<button id="team-refresh" class="pill">Atualizar painel</button>';
+          html+='<h3>Backups online e recuperação</h3><p class="dim">Até 30 versões anteriores automáticas. Proprietário: confira diferenças antes de restaurar. Administrador: consulta e exportação.</p>'+(backups.length?backups.map(function(b,i){return '<div class="card row" style="padding:10px;margin:6px 0"><span class="grow">'+esc(teamDate(b.captured_at))+'</span><button class="pill" data-team-backup="'+i+'">Baixar</button>'+(owner?'<button class="pill" data-team-preview="'+i+'">Conferir / recuperar</button>':'')+'</div>';}).join(''):'<p>Nenhum backup anterior.</p>')+'<button id="team-refresh" class="pill">Atualizar painel</button>';
           app.innerHTML=html;var editing=null;
           function resetForm(){editing=null;document.getElementById('team-form').reset();document.getElementById('team-email').disabled=false;document.getElementById('team-sector-box').innerHTML=teamCheckboxes([]);document.getElementById('team-form-title').textContent='Autorizar funcionário';document.getElementById('team-reset').hidden=true;}
           async function manage(action,p){if(teamBusy)return;teamBusy=true;try{await teamRpc('cpvidros_team_manage',{p_org:cloudOrg,p_action:action,p_email:p.email||null,p_name:p.name||null,p_role:p.role||null,p_sectors:p.sectors||null,p_user:p.user_id||null});if(ui.tab==='team')teamPanel();}catch(e){alert(e.message);}finally{teamBusy=false;}}
@@ -3086,6 +3112,7 @@ function cpCrmWarranty(r,today){if(r.kind!=='garantia'||r.status!=='aberto')retu
             app.querySelectorAll('[data-team-cancel]').forEach(function(b){b.onclick=function(){var p=invites[Number(b.dataset.teamCancel)];if(confirm('Cancelar autorização de '+p.email+'?'))manage('cancel_invite',p);};});
           }
           app.querySelectorAll('[data-team-backup]').forEach(function(b){b.onclick=async function(){try{var backup=backups[Number(b.dataset.teamBackup)],rows=await cloudRequest(teamUrl('cpvidros_state_backups')+'&id=eq.'+encodeURIComponent(backup.id)+'&select=payload');if(!rows.length)throw Error('Cópia indisponível.');var url=URL.createObjectURL(new Blob([JSON.stringify(rows[0].payload,null,2)],{type:'application/json'})),a=document.createElement('a');a.href=url;a.download='cpvidros-backup-'+backup.id+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(url);},2000);}catch(e){alert(e.message);}};});
+          app.querySelectorAll('[data-team-preview]').forEach(b=>b.onclick=async()=>{try{const c=cpRecoveryContext();cpRecoveryGuard(c);const backup=backups[Number(b.dataset.teamPreview)],rows=await cloudRequest(teamUrl('cpvidros_state_backups')+'&id=eq.'+encodeURIComponent(backup.id)+'&select=payload');if(!Array.isArray(rows)||rows.length!==1)throw Error('Cópia indisponível.');await cpRecoveryOpen(rows[0].payload,c,'Backup online de '+teamDate(backup.captured_at));}catch(e){alert(e.message);}});
           document.getElementById('team-refresh').onclick=function(){if(confirm('Atualizar painel? Alterações não salvas serão descartadas.'))teamPanel();};
         }catch(e){if(seq===teamSerial&&ui.tab==='team'){app.innerHTML='<h2>Equipe</h2><p class="err">'+esc(e.message)+'</p><button id="team-retry" class="pill">Tentar novamente</button>';document.getElementById('team-retry').onclick=teamPanel;}}})();
       }
@@ -3426,7 +3453,7 @@ function cpV503Compare(local,remote){
 }
       async function cpV41Diagnostic(){
         if(!cloudSession||!teamAdmin())return;
-        app.innerHTML='<h2>Diagnóstico operacional V5.1.1</h2><p class="dim">Somente leitura. Nenhuma gravação ou restauração.</p><div id="diag-result" role="status">Verificando…</div><button class="pill cp-no-print" id="diag-retry">Executar novamente</button> <button class="pill cp-no-print" id="diag-print" disabled>Imprimir / salvar PDF</button>';
+        app.innerHTML='<h2>Diagnóstico operacional V5.2.0</h2><p class="dim">Somente leitura. Nenhuma gravação ou restauração.</p><div id="diag-result" role="status">Verificando…</div><button class="pill cp-no-print" id="diag-retry">Executar novamente</button> <button class="pill cp-no-print" id="diag-print" disabled>Imprimir / salvar PDF</button>';
         document.getElementById('diag-retry').onclick=cpV41Diagnostic;
         const print=document.getElementById('diag-print');print.onclick=()=>window.print();
         const target=document.getElementById('diag-result'),org=cloudOrg,user=cloudSession.user.id,epoch=cloudMutationEpoch;
@@ -3852,11 +3879,11 @@ function cpPieceFind(orders,code){
           'Conferir liberação técnica e rastreabilidade individual até a montagem, sem executar cortes de teste.',
           'Conferir painel executivo, pós-venda e garantias com registros fictícios.'
         ];
-        app.innerHTML='<section class="cp-hero"><h2>CPVIDROS V5.1.1 · Manual e implantação</h2><p>Guia de utilização e validação operacional.</p></section><p class="dim">Versão consolidada para implantação assistida. A homologação depende de testes reais e validação técnica dos modelos. Este roteiro não altera dados comerciais.</p><p><a class="pill" href="/homologacao.html" target="_blank" rel="noopener noreferrer">Abrir laboratório isolado atualizado</a></p>'+sections.map((s,i)=>'<div class="card" style="padding:14px;margin:8px 0"><h3>'+esc(s[0])+'</h3><p>'+esc(s[1])+'</p><button class="pill cp-no-print" data-v5-guide="'+i+'">Abrir módulo</button></div>').join('')+'<h3>Roteiro de homologação</h3><p class="dim">Registre apenas testes reais executados. As confirmações ficam salvas na empresa, por revisão. Não certificam o sistema.</p>'+checks.map((s,i)=>'<label class="field" style="display:flex;gap:10px;align-items:flex-start;margin:10px 0"><input type="checkbox" data-v5-check="'+i+'"> '+esc(s)+'</label>').join('')+'<p id="v5-progress" aria-live="polite">0 de '+checks.length+' itens conferidos nesta sessão.</p><button id="v5-print" class="pill cp-no-print">Imprimir guia / salvar PDF</button>';
+        app.innerHTML='<section class="cp-hero"><h2>CPVIDROS V5.2.0 · Manual e implantação</h2><p>Guia de utilização e validação operacional.</p></section><p class="dim">Versão consolidada para implantação assistida. A homologação depende de testes reais e validação técnica dos modelos. Este roteiro não altera dados comerciais.</p><p><a class="pill" href="/homologacao.html" target="_blank" rel="noopener noreferrer">Abrir laboratório isolado atualizado</a></p>'+sections.map((s,i)=>'<div class="card" style="padding:14px;margin:8px 0"><h3>'+esc(s[0])+'</h3><p>'+esc(s[1])+'</p><button class="pill cp-no-print" data-v5-guide="'+i+'">Abrir módulo</button></div>').join('')+'<h3>Roteiro de homologação</h3><p class="dim">Registre apenas testes reais executados. As confirmações ficam salvas na empresa, por revisão. Não certificam o sistema.</p>'+checks.map((s,i)=>'<label class="field" style="display:flex;gap:10px;align-items:flex-start;margin:10px 0"><input type="checkbox" data-v5-check="'+i+'"> '+esc(s)+'</label>').join('')+'<p id="v5-progress" aria-live="polite">0 de '+checks.length+' itens conferidos nesta sessão.</p><button id="v5-print" class="pill cp-no-print">Imprimir guia / salvar PDF</button>';
 
-        var stored=DB.deploymentChecks.filter(r=>r.version==='5.1.1'&&Number.isInteger(r.index)&&r.index>=0&&r.index<checks.length);
+        var stored=DB.deploymentChecks.filter(r=>r.version==='5.2.0'&&Number.isInteger(r.index)&&r.index>=0&&r.index<checks.length);
         document.getElementById('v5-progress').textContent=stored.length+' de '+checks.length+' itens registrados.';
-        app.querySelectorAll('[data-v5-check]').forEach(b=>{var i=Number(b.dataset.v5Check),r=stored.find(r=>r.index===i);b.checked=!!r;if(r){var info=document.createElement('small');info.textContent=teamDate(r.date)+' · '+r.note;b.parentElement.appendChild(info);}b.onchange=()=>{try{cpProdGuard();if(b.checked){var note=prompt('Evidência resumida do teste real, sem senhas ou dados pessoais:');if(!note||!note.trim()){b.checked=false;return;}DB.deploymentChecks=DB.deploymentChecks.filter(r=>!(r.version==='5.1.1'&&r.index===i));DB.deploymentChecks.push({id:cpBizId(),version:'5.1.1',index:i,note:note.trim().slice(0,300),date:new Date().toISOString(),actor:cloudSession.user.id});}else{if(!confirm('Reabrir item como pendente?')){b.checked=true;return;}DB.deploymentChecks=DB.deploymentChecks.filter(r=>!(r.version==='5.1.1'&&r.index===i));}save();cpV5Manual();}catch(e){alert(e.message);cpV5Manual();}};});
+        app.querySelectorAll('[data-v5-check]').forEach(b=>{var i=Number(b.dataset.v5Check),r=stored.find(r=>r.index===i);b.checked=!!r;if(r){var info=document.createElement('small');info.textContent=teamDate(r.date)+' · '+r.note;b.parentElement.appendChild(info);}b.onchange=()=>{try{cpProdGuard();if(b.checked){var note=prompt('Evidência resumida do teste real, sem senhas ou dados pessoais:');if(!note||!note.trim()){b.checked=false;return;}DB.deploymentChecks=DB.deploymentChecks.filter(r=>!(r.version==='5.2.0'&&r.index===i));DB.deploymentChecks.push({id:cpBizId(),version:'5.2.0',index:i,note:note.trim().slice(0,300),date:new Date().toISOString(),actor:cloudSession.user.id});}else{if(!confirm('Reabrir item como pendente?')){b.checked=true;return;}DB.deploymentChecks=DB.deploymentChecks.filter(r=>!(r.version==='5.2.0'&&r.index===i));}save();cpV5Manual();}catch(e){alert(e.message);cpV5Manual();}};});
         var testBox=document.createElement('section');testBox.className='card';testBox.style.padding='12px';testBox.innerHTML='<h3>Testes internos sem gravação</h3><p>Exemplos sintéticos em memória. Não alteram estoque, caixa, orçamentos ou backups reais.</p><button class="pill cp-no-print" id="v5-run">Executar testes internos</button><div id="v5-out" aria-live="polite"></div>';
         app.insertBefore(testBox,app.firstChild);
         document.getElementById('v5-run').onclick=()=>{var r=cpV5SelfTest();document.getElementById('v5-out').innerHTML='<h4>'+r.filter(x=>x.ok).length+' / '+r.length+' aprovados</h4>'+r.map(x=>'<p>'+esc((x.ok?'✓ ':'Falhou: ')+x.name+(x.error?' · '+x.error:''))+'</p>').join('')+'<p class="dim">Não substitui testes reais de login, impressão, restauração e fabricação.</p>';};
@@ -3879,7 +3906,7 @@ function cpPieceFind(orders,code){
           {name:'Sistema',admin:false,items:[['cloudSync',null],['cloudExport',null],['cloudResolve',null],['cloudRecoverLocal',null],['cloudChange',null],['cloudExit',null]]}
         ];
         if(groups.some(g=>g.items.some(x=>!document.getElementById(x[0]))))return;
-        var brand=document.createElement('div');brand.className='cp-brand';brand.innerHTML='<img src="/cpvidros-icon.svg" alt=""><div><strong>CPVIDROS V5.1.1</strong><small>Gestão integrada</small></div>';
+        var brand=document.createElement('div');brand.className='cp-brand';brand.innerHTML='<img src="/cpvidros-icon.svg" alt=""><div><strong>CPVIDROS V5.2.0</strong><small>Gestão integrada</small></div>';
         var old=heading.querySelector('strong');if(old)old.remove();heading.prepend(brand);
         var status=document.createElement('div');status.className='cp-top-status';['cloudStatus','cloudConnection','cloudRoleLabel'].forEach(id=>status.appendChild(document.getElementById(id)));heading.appendChild(status);
         var toggle=document.createElement('button');toggle.type='button';toggle.id='cpMenuToggle';toggle.textContent='☰ Menu';toggle.setAttribute('aria-controls','cpSidebar');toggle.setAttribute('aria-expanded','false');heading.insertBefore(toggle,status);
