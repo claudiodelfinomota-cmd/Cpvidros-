@@ -3527,13 +3527,23 @@ function cpV503Compare(local,remote){
  const keys=Array.from(new Set([...Object.keys(a),...Object.keys(b)])).sort();
  return keys.filter(k=>!Object.prototype.hasOwnProperty.call(a,k)||!Object.prototype.hasOwnProperty.call(b,k)||cpV503Canonical(a[k])!==cpV503Canonical(b[k]));
 }
+      function cpV53SecuritySummaryHTML(s){
+ const checks=[['rls','Controle de acesso por linha (RLS)'],['regular_trigger','Backup automático comum'],['critical_trigger','Arquivo automático antes de remoções'],['archive_readonly','Arquivo crítico protegido contra gravação pelo aplicativo'],['recovery_no_anonymous','Recuperação sem sessão bloqueada']];
+ const status=v=>v===true?'Verificado':v===false?'Atenção: não atende':'Não verificado';
+ const count=v=>Number.isSafeInteger(v)&&v>=0?String(v):'Não verificado';
+ const date=v=>v?teamDate(v):'Nenhum registro';
+ const bytes=v=>Number.isFinite(v)&&v>=0?(v/1048576).toLocaleString('pt-BR',{maximumFractionDigits:3})+' MiB (payload)':'Não verificado';
+ return '<h3>Proteções do servidor</h3><p class="dim">Consulta em '+esc(date(s.checked_at))+' · permissões e gatilhos verificados, não teste de recuperação efetiva.</p>'+checks.map(([k,label])=>'<p><b class="'+(s.checks[k]===true?'good':'bad')+'">'+esc(status(s.checks[k]))+'</b> · '+esc(label)+'</p>').join('')+'<h3>Backups e auditoria</h3><p>Backups comuns: '+esc(count(s.backups.count))+' / até 30 · último: '+esc(date(s.backups.latest))+'</p>'+(s.role==='owner'&&s.critical?'<p>Cópias críticas: '+esc(count(s.critical.count))+' · última: '+esc(date(s.critical.latest))+'</p><p>Volume dos payloads críticos: '+esc(bytes(s.critical.payload_bytes))+' · sem expiração automática. Monitore a capacidade do banco.</p>':'<p>Cópias críticas: consulta exclusiva do proprietário.</p>')+'<p>Eventos comerciais de auditoria: '+esc(count(s.audit.count))+' · último: '+esc(date(s.audit.latest))+'</p><p>Revisão consultada: '+esc(s.state?date(s.state.revision):'Estado indisponível')+'</p><p class="dim">Configuração de senha vazada, MFA e testes de acesso real não são verificados por este painel.</p>';
+}
       async function cpV41Diagnostic(){
         if(!cloudSession||!teamAdmin())return;
-        app.innerHTML='<h2>Diagnóstico operacional V5.3 prévia</h2><p class="dim">Somente leitura. Nenhuma gravação ou restauração.</p><div id="diag-result" role="status">Verificando…</div><button class="pill cp-no-print" id="diag-retry">Executar novamente</button> <button class="pill cp-no-print" id="diag-print" disabled>Imprimir / salvar PDF</button>';
-        document.getElementById('diag-retry').onclick=cpV41Diagnostic;
+        app.innerHTML='<h2>Central de Segurança e Integridade · V5.3</h2><p class="dim">Somente leitura. Nenhuma gravação ou restauração. A conferência não substitui a homologação operacional.</p><div id="diag-server" class="card stack" style="padding:12px;margin:8px 0" role="status">Consultando proteções do servidor…</div><div id="diag-result" role="status">Verificando dados…</div><div class="row cp-no-print"><button class="pill" id="diag-retry">Executar novamente</button><button class="pill" id="diag-team">Equipe, auditoria e lixeira</button><button class="pill" id="diag-export">Exportar estado atual</button><button class="pill" id="diag-print" disabled>Imprimir / salvar PDF</button></div>';
+        document.getElementById('diag-retry').onclick=cpV41Diagnostic;document.getElementById('diag-team').onclick=()=>setTab('team');document.getElementById('diag-export').onclick=()=>{if(teamAdmin())exportBackup();};
         const print=document.getElementById('diag-print');print.onclick=()=>window.print();
         const target=document.getElementById('diag-result'),org=cloudOrg,user=cloudSession.user.id,epoch=cloudMutationEpoch;
         const active=()=>app.contains(target)&&cloudSession&&cloudSession.user.id===user&&cloudOrg===org&&teamAdmin();
+        const summaryTarget=document.getElementById('diag-server'),initialRole=cloudRole;
+        (async()=>{try{const s=await teamRpc('cpvidros_security_summary_v53',{p_org:org});if(!active()||cloudRole!==initialRole||!app.contains(summaryTarget))return;if(!s||s.role!==cloudRole||!s.checks||!s.backups||!s.audit)throw Error('Resposta incompleta.');summaryTarget.innerHTML=cpV53SecuritySummaryHTML(s);}catch(e){if(active()&&app.contains(summaryTarget))summaryTarget.textContent='Proteções do servidor não verificadas nesta sessão. '+e.message;}})();
         try{
           const rows=await cloudRequest(cloudPath()+'&select=payload,updated_at');
           if(!active())return;
