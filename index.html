@@ -6,7 +6,7 @@
     <meta name="referrer" content="no-referrer" />
     <meta name="color-scheme" content="light dark" />
     <link rel="icon" href="/cpvidros-icon.svg" type="image/svg+xml" /><link rel="manifest" href="/manifest.webmanifest" /><meta name="theme-color" content="#09254d" /><meta name="apple-mobile-web-app-capable" content="yes" /><meta name="apple-mobile-web-app-title" content="CPVIDROS" />
-    <title>CPVIDROS V5.0.4 Online</title>
+    <title>CPVIDROS V5.0.5 Online</title>
     <style>
       :root {
         color-scheme: light dark;
@@ -137,7 +137,7 @@
       .cp-dashboard-grid strong{display:block;font-size:19px;}
       @media print{body>header,nav.tabs,#cut-form,#cut-print,.cp-no-print{display:none!important;}main{max-width:none;padding:0;}.cp-cut-bar{break-inside:avoid;}}
 
-      /* CPVIDROS V5.0.4 */
+      /* CPVIDROS V5.0.5 */
       :root{--cp-nav-width:252px;}
       body.cp-v4>header.cp-header{position:sticky;top:0;z-index:35;padding:10px 16px!important;box-shadow:0 2px 12px #0a254d0c;}
       body.cp-v4 .cp-heading{max-width:none;justify-content:flex-start;gap:7px 12px;}
@@ -183,7 +183,7 @@
       @media(prefers-reduced-motion:reduce){#cpSidebar{transition:none;}}
       @media print{body.cp-v4 main{margin:0!important;width:100%!important;max-width:none!important;padding:0!important;}#cpSidebar,#cpBackdrop,.cp-no-print{display:none!important;}.cp-hero{background:white;color:#000;border:1px solid #ddd;}.cp-hero p{color:#333;}}
 
-      /* V5.0.4: restrição de largura em telas estreitas. */
+      /* V5.0.5: restrição de largura em telas estreitas. */
       #app{min-width:0;overflow-wrap:anywhere;}
       #app .card,#app .field,#app .row>*{min-width:0;max-width:100%;}
       #app input:not([type="checkbox"]):not([type="radio"]),#app select,#app textarea{min-width:0;max-width:100%;}
@@ -207,7 +207,7 @@
     </style>
   </head>
   <body>
-    <section id="cloudGate" style="position:fixed;inset:0;z-index:99999;background:var(--bg);padding:24px;overflow:auto"><form id="cloudLogin" class="card stack" style="max-width:420px;margin:40px auto;padding:24px"><div class="cp-v4-login-brand"><img src="/cpvidros-icon.svg" alt=""><h2>CPVIDROS V5.0.4</h2><p class="dim">Gestão integrada de vidraçaria e serralheria</p></div><label class="field">E-mail<input class="input" id="cloudEmail" type="email" autocomplete="username" required></label><label class="field">Senha<input class="input" id="cloudPassword" type="password" autocomplete="current-password" required></label><button class="btn-accent" type="submit">Entrar</button><button type="button" id="cloudRegister" class="pill">Criar conta</button><button type="button" id="cloudForgot" class="pill">Esqueci minha senha</button><p id="cloudMessage" role="status"></p></form><form id="passwordForm" class="card stack" hidden style="max-width:420px;margin:40px auto;padding:24px"><h2>Nova senha CPVIDROS</h2><p id="passwordInfo">Digite e confirme sua nova senha.</p><label class="field">Nova senha<input class="input" id="newPassword" type="password" autocomplete="new-password" minlength="8" required></label><label class="field">Confirmar nova senha<input class="input" id="confirmPassword" type="password" autocomplete="new-password" minlength="8" required></label><button class="btn-accent" type="submit">Salvar nova senha</button> <button type="button" id="cancelPassword" class="pill">Cancelar</button><p id="passwordMessage" role="status"></p></form></section><header class="cp-header"><div class="cp-heading"><strong>CPVIDROS V5.0.4</strong><span id="cloudStatus" role="status" aria-live="polite">Desconectado</span><span id="cloudConnection" role="status">Desconectado</span><span id="cloudRoleLabel"></span></div><div class="cp-actions"><button id="cloudDashboard">Painel</button><button id="cloudCut">Plano de corte</button><button id="cloudStock">Estoque</button><button id="cloudProduction">Produção</button><button id="cloudProfiles">Perfis</button><button id="cloudTechnical">Calculadora técnica</button><button id="cloudCosts">Custos</button><button id="cloudAdmin">Gestão</button><button id="cloudScraps">Sobras</button><button id="cloudSuppliers">Fornecedores</button><button id="cloudTempera">Têmpera</button><button id="cloudSectors">Setores</button><button id="cloudTeam" hidden>Equipe</button><button id="cloudSync">Sincronizar</button><button id="cloudExport">Exportar cópia</button><button id="cloudResolve" hidden>Resolver conflito</button><button id="cloudRecoverLocal" hidden>Recuperar dados deste aparelho</button><button id="cloudChange">Alterar senha</button><button id="cloudExit">Sair</button></div></header><main id="app"></main>
+    <section id="cloudGate" style="position:fixed;inset:0;z-index:99999;background:var(--bg);padding:24px;overflow:auto"><form id="cloudLogin" class="card stack" style="max-width:420px;margin:40px auto;padding:24px"><div class="cp-v4-login-brand"><img src="/cpvidros-icon.svg" alt=""><h2>CPVIDROS V5.0.5</h2><p class="dim">Gestão integrada de vidraçaria e serralheria</p></div><label class="field">E-mail<input class="input" id="cloudEmail" type="email" autocomplete="username" required></label><label class="field">Senha<input class="input" id="cloudPassword" type="password" autocomplete="current-password" required></label><button class="btn-accent" type="submit">Entrar</button><button type="button" id="cloudRegister" class="pill">Criar conta</button><button type="button" id="cloudForgot" class="pill">Esqueci minha senha</button><p id="cloudMessage" role="status"></p></form><form id="passwordForm" class="card stack" hidden style="max-width:420px;margin:40px auto;padding:24px"><h2>Nova senha CPVIDROS</h2><p id="passwordInfo">Digite e confirme sua nova senha.</p><label class="field">Nova senha<input class="input" id="newPassword" type="password" autocomplete="new-password" minlength="8" required></label><label class="field">Confirmar nova senha<input class="input" id="confirmPassword" type="password" autocomplete="new-password" minlength="8" required></label><button class="btn-accent" type="submit">Salvar nova senha</button> <button type="button" id="cancelPassword" class="pill">Cancelar</button><p id="passwordMessage" role="status"></p></form></section><header class="cp-header"><div class="cp-heading"><strong>CPVIDROS V5.0.5</strong><span id="cloudStatus" role="status" aria-live="polite">Desconectado</span><span id="cloudConnection" role="status">Desconectado</span><span id="cloudRoleLabel"></span></div><div class="cp-actions"><button id="cloudDashboard">Painel</button><button id="cloudCut">Plano de corte</button><button id="cloudStock">Estoque</button><button id="cloudProduction">Produção</button><button id="cloudProfiles">Perfis</button><button id="cloudTechnical">Calculadora técnica</button><button id="cloudCosts">Custos</button><button id="cloudAdmin">Gestão</button><button id="cloudScraps">Sobras</button><button id="cloudSuppliers">Fornecedores</button><button id="cloudTempera">Têmpera</button><button id="cloudSectors">Setores</button><button id="cloudTeam" hidden>Equipe</button><button id="cloudSync">Sincronizar</button><button id="cloudExport">Exportar cópia</button><button id="cloudResolve" hidden>Resolver conflito</button><button id="cloudRecoverLocal" hidden>Recuperar dados deste aparelho</button><button id="cloudChange">Alterar senha</button><button id="cloudExit">Sair</button></div></header><main id="app"></main>
     <nav class="tabs" aria-label="Seções do aplicativo">
       <div class="inner">
         <button type="button" id="tab-quotes" class="on" aria-pressed="true">Orçamentos</button>
@@ -2657,7 +2657,7 @@ function cpReleaseBind(o){
         cpReleaseBind(o);
         cpTechLoadCut(o);
         document.getElementById('op-status').value=o.status;
-        cpBizSubmit('op-state',()=>{cpProdGuard();var next=cpBizText('op-status');if(!Object.hasOwn(cpProdStates,next))throw Error('Situação inválida.');if(next===o.status)return;if(['producao','concluida'].includes(next))cpReleaseRequire(o);if(next==='concluida'&&cpGroupRemaining(o.technical,o.batches).length)throw Error('Existem peças de perfil pendentes na ficha.');if(['concluida','cancelada'].includes(next)&&!confirm('Encerrar esta ordem? Os cortes já registrados não serão estornados.'))return;o.status=next;o.history.push({status:next,date:new Date().toISOString()});save();cpProduction();});
+        cpBizSubmit('op-state',()=>{cpProdGuard();var next=cpBizText('op-status');if(!Object.hasOwn(cpProdStates,next))throw Error('Situação inválida.');if(next===o.status)return;if(['producao','concluida'].includes(next))cpReleaseRequire(o);if(next==='concluida'&&cpGroupRemaining(o.technical,o.batches).length)throw Error('Existem peças de perfil pendentes na ficha.');if(next==='concluida'&&!cpPieceComplete(o,DB.workshopLogs))throw Error('Conclua a conferência individual das peças em Etiquetas.');if(['concluida','cancelada'].includes(next)&&!confirm('Encerrar esta ordem? Os cortes já registrados não serão estornados.'))return;o.status=next;o.history.push({status:next,date:new Date().toISOString()});save();cpProduction();});
         if(!profiles.length){document.getElementById('op-profiles').onclick=()=>setTab('profiles');return;}
         var preview=document.getElementById('op-preview'),form=document.getElementById('op-cut');
         function calculate(){var profile=profiles.find(p=>p.id===cpBizText('op-profile')),item=profile&&DB.stockItems.find(i=>i.id===profile.item),machining=cpBizText('op-machining'),pieces=cpProdParse(cpBizText('op-pieces')),kerf=Number(cpBizText('op-kerf')),min=Number(cpBizText('op-min'));if(!profile||!item||!machining)throw Error('Confira o perfil e a orientação.');cpCheckCutAllowance(o.technical,o.batches,profile.id,pieces);var plan=cpProdPlan(pieces,profile.length,kerf,min,DB.cutScraps.filter(s=>s.profile===profile.id),item.balance/1000);return {profile,item,machining,pieces,kerf,min,plan};}
@@ -3222,7 +3222,7 @@ function cpV503Compare(local,remote){
 }
       async function cpV41Diagnostic(){
         if(!cloudSession||!teamAdmin())return;
-        app.innerHTML='<h2>Diagnóstico operacional V5.0.4</h2><p class="dim">Somente leitura. Nenhuma gravação ou restauração.</p><div id="diag-result" role="status">Verificando…</div><button class="pill cp-no-print" id="diag-retry">Executar novamente</button> <button class="pill cp-no-print" id="diag-print" disabled>Imprimir / salvar PDF</button>';
+        app.innerHTML='<h2>Diagnóstico operacional V5.0.5</h2><p class="dim">Somente leitura. Nenhuma gravação ou restauração.</p><div id="diag-result" role="status">Verificando…</div><button class="pill cp-no-print" id="diag-retry">Executar novamente</button> <button class="pill cp-no-print" id="diag-print" disabled>Imprimir / salvar PDF</button>';
         document.getElementById('diag-retry').onclick=cpV41Diagnostic;
         const print=document.getElementById('diag-print');print.onclick=()=>window.print();
         const target=document.getElementById('diag-result'),org=cloudOrg,user=cloudSession.user.id,epoch=cloudMutationEpoch;
@@ -3442,6 +3442,81 @@ function cpV503Compare(local,remote){
  if(index!==208)throw Error('Matriz QR incompleta.');return m;
 }
       function cpWorkshopTotals(orders,logs){let pieces=0,kerf=0,waste=0,reuse=0,used=0;for(const o of orders)for(const b of o.batches||[]){for(const bin of b.plan.bins){pieces+=bin.pieces.reduce((s,n)=>s+Math.round(n*10),0);kerf+=Math.round(bin.kerf*10);used+=Math.round(bin.original*10);if(bin.reusable)reuse+=Math.round(bin.remaining*10);else waste+=Math.round(bin.remaining*10);}}if(used!==pieces+kerf+waste+reuse)throw Error('Balanço de corte inconsistente.');let minutes=0,qty=0,reworks=0;for(const l of logs){if(l.kind==='atividade'){minutes+=l.minutes;qty+=l.qty;}if(l.kind==='retrabalho')reworks++;}return {pieces:pieces/10,kerf:kerf/10,waste:waste/10,reuse:reuse/10,used:used/10,minutes,qty,reworks};}
+function cpPieceLabels(o){
+ const out=[],ids=new Set();
+ for(const b of o.batches||[]){
+  if(!b.id||typeof b.id!=='string'||ids.has(b.id))throw Error('Lote sem identificação única.');
+  ids.add(b.id);const short=b.id.replace(/-/g,'').slice(0,10).toUpperCase();
+  if(!/^[A-Z0-9]{10}$/.test(short))throw Error('Identificador de lote incompatível com etiqueta.');
+  let n=0;
+  for(const bin of b.plan.bins)for(const length of bin.pieces){
+   n++;if(n>9999||!Number.isFinite(length)||length<=0)throw Error('Peça inválida.');
+   out.push({key:b.id+':'+n,code:'P:'+short+':'+String(n).padStart(4,'0'),batch:b.id,index:n,length,label:b.label,machining:b.machining});
+  }
+ }
+ return out;
+}
+function cpPieceNext(state,action){
+ const stages=['cortada','usinada','separada','montada','conferida'];
+ if(!stages.includes(state))throw Error('Etapa inválida.');
+ if(action==='retrabalho')return 'cortada';
+ const i=stages.indexOf(state);
+ if(i===stages.length-1||action!==stages[i+1])throw Error('Avance uma etapa por vez.');
+ return action;
+}
+function cpPieceState(order,key,logs){
+ let state='cortada',history=[];
+ for(const e of logs)if(e.kind==='peca'&&e.order===order&&e.pieceKey===key){
+  if(e.from!==state||e.to!==cpPieceNext(state,e.action))throw Error('Histórico de peça inconsistente.');
+  state=e.to;history.push(e);
+ }
+ return {state,history};
+}
+function cpPieceComplete(o,logs){return cpPieceLabels(o).every(p=>cpPieceState(o.id,p.key,logs).state==='conferida');}
+function cpPieceFind(orders,code){
+ const found=[];for(const o of orders)for(const p of cpPieceLabels(o))if(p.code===code)found.push({order:o.id,key:p.key});
+ if(found.length!==1)throw Error('Código não localizado ou duplicado; confira a identificação completa.');
+ return found[0];
+}
+
+      var cpPiecePage=0,cpPieceFocus='',cpPieceFilter='todas';
+      function cpPieceTrack(orders,logs,sel,target){
+        const labels={cortada:'Cortada',usinada:'Usinada / conferida',separada:'Separada por obra',montada:'Montada',conferida:'Conferida'};
+        const stages=Object.keys(labels);
+        function draw(){
+          try{
+            const o=orders.find(x=>x.id===sel.value);
+            if(!o){target.textContent='Selecione uma ordem.';return;}
+            const pieces=cpPieceLabels(o).map(p=>({...p,...cpPieceState(o.id,p.key,logs)})),counts=stages.map(s=>[labels[s],pieces.filter(p=>p.state===s).length]);
+            const filtered=pieces.filter(p=>(!cpPieceFocus||p.key===cpPieceFocus)&&(cpPieceFilter==='todas'||p.state===cpPieceFilter)),pages=Math.max(1,Math.ceil(filtered.length/40));
+            cpPiecePage=Math.min(Math.max(0,cpPiecePage),pages-1);
+            const visible=filtered.slice(cpPiecePage*40,(cpPiecePage+1)*40),active=['planejada','producao'].includes(o.status);
+            target.innerHTML='<h3>Rastreabilidade · '+esc(o.title)+'</h3><p>Peças cortadas: '+pieces.length+' · Conferidas: '+counts[4][1]+'</p><div class="cp-dashboard-grid">'+counts.map(([s,n])=>'<div class="card"><span>'+esc(s)+'</span><strong>'+n+'</strong></div>').join('')+'</div><div class="cp-no-print">'+cpBizSelect('piece-filter','Filtrar etapa',[['todas','Todas']].concat(stages.map(s=>[s,labels[s]])))+'<button class="pill" id="piece-reset">Exibir todas</button><p>Página '+(cpPiecePage+1)+' de '+pages+' · '+filtered.length+' peça(s)</p><button class="pill" id="piece-prev">Anterior</button> <button class="pill" id="piece-next">Próxima</button> <button class="pill" id="piece-print">Imprimir etiquetas desta página</button></div><p class="dim">QR individual de cada peça cortada. Registre a usinagem somente após execução ou conferência de que não é necessária. O registro não baixa estoque novamente nem certifica a qualidade física.</p>'+visible.map((p,i)=>{
+              let unique=false;try{const found=cpPieceFind(orders,p.code);unique=found.order===o.id&&found.key===p.key;}catch(e){}
+              const next=stages[stages.indexOf(p.state)+1],last=p.history[p.history.length-1];
+              return '<div class="card cp-cut-bar" style="padding:10px;margin:8px 0;break-inside:avoid"><div class="row" style="align-items:flex-start">'+(unique?cpQrSvg(p.code):'<p class="err">Código duplicado: não imprimir QR.</p>')+'<div class="grow"><b>'+esc(p.label)+'</b><p>'+esc(p.code)+' · '+p.length+' mm</p><p>OP '+esc(o.id.slice(0,8))+' · Lote '+esc(p.batch.slice(0,8))+' · Peça '+p.index+'</p><p>'+esc(p.machining||'')+'</p><strong>'+esc(labels[p.state])+'</strong>'+(last?'<p>'+esc(last.person)+' · '+esc(teamDate(last.timestamp))+'</p>':'')+'</div></div><div class="cp-no-print">'+(active&&unique?(next?'<button class="pill" data-piece-next="'+i+'">Registrar '+esc(labels[next])+'</button> ':'')+'<button class="pill" data-piece-rework="'+i+'">Registrar retrabalho</button>':'')+'<details><summary>Histórico ('+p.history.length+')</summary>'+p.history.map(e=>'<p>'+esc(labels[e.from])+' → '+esc(labels[e.to])+' · '+esc(e.person)+' · '+esc(e.note)+' · '+esc(teamDate(e.timestamp))+'</p>').join('')+'</details></div></div>';
+            }).join('');
+            const filter=document.getElementById('piece-filter');filter.value=cpPieceFilter;filter.onchange=()=>{cpPieceFilter=filter.value;cpPieceFocus='';cpPiecePage=0;draw();};
+            document.getElementById('piece-reset').onclick=()=>{cpPieceFilter='todas';cpPieceFocus='';cpPiecePage=0;draw();};
+            document.getElementById('piece-prev').disabled=cpPiecePage===0;document.getElementById('piece-prev').onclick=()=>{cpPiecePage--;draw();};
+            document.getElementById('piece-next').disabled=cpPiecePage===pages-1;document.getElementById('piece-next').onclick=()=>{cpPiecePage++;draw();};
+            document.getElementById('piece-print').onclick=()=>window.print();
+            function advance(p,action){try{
+              cpProdGuard();if(!['planejada','producao'].includes(o.status))throw Error('Ordem encerrada.');cpReleaseRequire(o);
+              const found=cpPieceFind(orders,p.code);if(found.order!==o.id||found.key!==p.key)throw Error('Peça divergente.');
+              const current=cpPieceState(o.id,p.key,logs).state;if(current!==p.state)throw Error('Etapa mudou. Atualize.');
+              const to=cpPieceNext(current,action),person=prompt('Responsável pela etapa:');if(!person||!person.trim())return;
+              const note=prompt(action==='retrabalho'?'Motivo do retrabalho e providência (não gera novo corte):':'Evidência de execução / conferência:');if(!note||!note.trim())return;
+              logs.push({id:cpBizId(),kind:'peca',order:o.id,pieceKey:p.key,code:p.code,from:current,to,action,person:person.trim().slice(0,100),note:note.trim().slice(0,500),date:todayISO(),timestamp:new Date().toISOString(),actor:cloudSession.user.id});save();draw();
+            }catch(e){alert(e.message);}}
+            target.querySelectorAll('[data-piece-next]').forEach(b=>b.onclick=()=>{const p=visible[Number(b.dataset.pieceNext)];advance(p,stages[stages.indexOf(p.state)+1]);});
+            target.querySelectorAll('[data-piece-rework]').forEach(b=>b.onclick=()=>advance(visible[Number(b.dataset.pieceRework)],'retrabalho'));
+          }catch(e){target.textContent='Rastreabilidade não disponível: '+e.message;}
+        }
+        if(cpWorkshopOrder)sel.value=cpWorkshopOrder;sel.onchange=()=>{cpWorkshopOrder=sel.value;cpPiecePage=0;cpPieceFocus='';cpPieceFilter='todas';draw();};
+        document.getElementById('ws-find').onclick=()=>{try{const code=cpBizText('ws-qr-search').toUpperCase();if(code.startsWith('OP:')){const matches=orders.filter(o=>'OP:'+o.id.slice(0,8).toUpperCase()===code);if(matches.length!==1)throw Error('Ordem não localizada ou duplicada.');sel.value=matches[0].id;cpPieceFocus='';}else{const hit=cpPieceFind(orders,code);sel.value=hit.order;cpPieceFocus=hit.key;}cpWorkshopOrder=sel.value;cpPieceFilter='todas';cpPiecePage=0;draw();}catch(e){alert(e.message);}};
+        draw();
+      }
       function cpWorkshopLabels(o){const out=[];for(const b of o.batches||[]){let n=0;for(const bin of b.plan.bins)for(const length of bin.pieces){n++;out.push({code:'OP:'+o.id.slice(0,8).toUpperCase(),batch:b.id.slice(0,8),index:n,length,label:b.label,machining:b.machining});}}return out;}
       var cpWorkshopMode='painel',cpWorkshopOrder=null;
       var cpWorkshopChecks={fabricacao:['Medidas e referência da ficha conferidas','Perfil, acabamento e ferragens conferidos','Cortes, esquadro e usinagens conferidos','Vidro, acabamento e integridade conferidos','Montagem, funcionamento e limpeza conferidos'],instalacao:['Vão, fixação e condições do local conferidos','Peças e ferragens sem danos','Funcionamento e ajustes conferidos','Acabamento e limpeza conferidos','Entrega, orientações e pendências registradas']};
@@ -3461,7 +3536,7 @@ function cpV503Compare(local,remote){
         }else if(mode==='retrabalho'){
           html+='<h2>Retrabalhos e não conformidades</h2>'+cpBizForm('ws-rework',cpBizSelect('ws-op','Ordem de produção',opOptions)+cpBizField('ws-person','Responsável pelo registro','required maxlength="100"')+cpBizSelect('ws-cause','Categoria',[['medicao','Medição'],['corte','Corte'],['usinagem','Usinagem'],['vidro','Vidro'],['montagem','Montagem'],['instalacao','Instalação'],['outra','Outra']])+cpBizField('ws-note','Descrição e providências','required maxlength="500"')+cpBizField('ws-loss','Perda adicional medida (mm de alumínio, opcional)','type="number" min="0" max="1000000" step=".1" value="0"')+'<p class="dim">A perda informada é apenas registro de ocorrência. Não altera estoque e não entra novamente nos totais do plano de corte.</p>','Registrar ocorrência');
         }else if(mode==='etiquetas'){
-          html+='<h2>Etiquetas de peças e QR Code</h2><p class="dim">QR Code contém apenas o identificador curto da ordem, não dados de clientes nem um link de acesso. Busque o código nesta tela após entrar no aplicativo.</p><div class="cp-no-print">'+cpBizField('ws-qr-search','Código lido (OP:XXXXXXXX)','maxlength="20"')+'<button class="pill" id="ws-find">Localizar ordem</button>'+cpBizSelect('ws-label-op','Ordem de produção',opOptions)+'</div><div id="ws-labels"></div>';
+          html+='<h2>Etiquetas de peças e QR Code</h2><p class="dim">QR Code identifica cada peça cortada, sem dados de clientes. Leia com a câmera do celular e informe o código nesta tela. Códigos antigos de ordem continuam aceitos.</p><div class="cp-no-print">'+cpBizField('ws-qr-search','Código lido (P:... ou OP:...)','maxlength="20"')+'<button class="pill" id="ws-find">Localizar ordem</button>'+cpBizSelect('ws-label-op','Ordem de produção',opOptions)+'</div><div id="ws-labels"></div>';
         }else if(mode==='manutencao'){
           html+='<h2>Manutenção de equipamentos</h2><p class="dim">Registre os equipamentos e prazos definidos pelo manual ou técnico responsável. Não autoriza o uso de máquina em condição insegura.</p>'+cpBizForm('ws-equip',cpBizField('ws-equip-name','Equipamento (ex.: DeWALT DWS780-B2)','required maxlength="120"')+cpBizField('ws-equip-ref','Identificação / série','maxlength="120"')+cpBizField('ws-equip-due','Próxima manutenção prevista','type="date"')+cpBizField('ws-equip-note','Referência do manual / serviço previsto','required maxlength="300"'),'Cadastrar equipamento')+'<h3>Equipamentos</h3>'+equipment.map(e=>'<div class="card" style="padding:12px;margin:8px 0"><b>'+esc(e.name)+'</b><p>'+esc(e.ref)+' · '+esc(e.note)+'</p><p>Próxima manutenção: '+esc(e.nextDue||'Sem data')+(e.nextDue&&e.nextDue<=todayISO()?' · conferir prazo':'')+'</p>'+ (e.history||[]).slice().reverse().map(h=>'<p>'+esc(h.date)+' · '+esc(h.person)+' · '+esc(h.note)+'</p>').join('')+'<button class="pill" data-ws-maint="'+esc(e.id)+'">Registrar manutenção realizada</button></div>').join('');
         }
@@ -3475,7 +3550,7 @@ function cpV503Compare(local,remote){
         bind('ws-activity',()=>{var o=op(),person=cpBizText('ws-person'),task=cpBizText('ws-task'),date=cpAdminDate('ws-date'),minutes=Number(cpBizText('ws-minutes')),qty=Number(cpBizText('ws-qty'));if(!person||!task||!Number.isInteger(minutes)||minutes<1||minutes>1440||!Number.isInteger(qty)||qty<0||qty>2000||date>todayISO())throw Error('Confira os dados da atividade.');add('atividade',o,{person,task,date,minutes,qty});});
         bind('ws-rework',()=>{var o=op(),person=cpBizText('ws-person'),note=cpBizText('ws-note'),loss=Number(cpBizText('ws-loss'));if(!person||!note||!Number.isFinite(loss)||loss<0||loss>1000000)throw Error('Confira a ocorrência.');add('retrabalho',o,{person,note,loss,cause:cpBizText('ws-cause'),status:'aberto'});});
         app.querySelectorAll('[data-ws-resolve]').forEach(b=>b.onclick=()=>{try{cpProdGuard();var l=logs.find(l=>l.id===b.dataset.wsResolve);if(!l||l.status!=='aberto')return;var resolution=prompt('Descreva a solução e a conferência.');if(!resolution||!resolution.trim())return;l.resolution=resolution.trim().slice(0,500);l.status='encerrado';l.closedAt=new Date().toISOString();save();cpWorkshopView();}catch(e){alert(e.message);}});
-        if(mode==='etiquetas'){var sel=document.getElementById('ws-label-op'),target=document.getElementById('ws-labels');function drawLabels(){var o=orders.find(o=>o.id===sel.value);if(!o){target.textContent='Selecione uma ordem.';return;}var code='OP:'+o.id.slice(0,8).toUpperCase();if(orders.filter(x=>'OP:'+x.id.slice(0,8).toUpperCase()===code).length!==1){target.textContent='Código curto duplicado. Identifique a ordem pelo ID completo.';return;}var labels=cpWorkshopLabels(o);target.innerHTML='<div class="card" style="padding:12px;display:flex;gap:12px;align-items:center;break-inside:avoid">'+cpQrSvg(code)+'<div><b>'+esc(code)+'</b><p>Ordem de produção</p><p>'+esc(o.id)+'</p></div></div><p class="dim">Etiquetas de peças dos lotes já confirmados: '+labels.length+'</p>'+labels.map(l=>'<div class="card" style="padding:8px;margin:6px 0;display:flex;gap:10px;align-items:center;break-inside:avoid">'+cpQrSvg(code)+'<div><b>'+esc(l.label)+'</b><p>'+esc(l.length)+' mm · peça '+l.index+'</p><p>'+esc(l.batch)+' · '+esc(l.machining)+'</p></div></div>').join('')+'<button class="pill cp-no-print" id="ws-print">Imprimir etiquetas / salvar PDF</button>';document.getElementById('ws-print').onclick=()=>window.print();}if(cpWorkshopOrder)sel.value=cpWorkshopOrder;sel.onchange=()=>{cpWorkshopOrder=sel.value;drawLabels();};document.getElementById('ws-find').onclick=()=>{var code=cpBizText('ws-qr-search').toUpperCase(),matches=orders.filter(o=>'OP:'+o.id.slice(0,8).toUpperCase()===code);if(matches.length!==1){alert('Código não localizado ou duplicado.');return;}sel.value=matches[0].id;cpWorkshopOrder=sel.value;drawLabels();};drawLabels();}
+        if(mode==='etiquetas')cpPieceTrack(orders,logs,document.getElementById('ws-label-op'),document.getElementById('ws-labels'));
         bind('ws-equip',()=>{var name=cpBizText('ws-equip-name'),ref=cpBizText('ws-equip-ref'),note=cpBizText('ws-equip-note'),nextDue=cpBizText('ws-equip-due');if(!name||!note||equipment.some(e=>e.name.toLowerCase()===name.toLowerCase()&&e.ref===ref))throw Error('Confira equipamento ou registro duplicado.');if(nextDue)cpAdminDate('ws-equip-due');equipment.push({id:cpBizId(),name,ref,note,nextDue,history:[]});});
         app.querySelectorAll('[data-ws-maint]').forEach(b=>b.onclick=()=>{try{cpProdGuard();var e=equipment.find(e=>e.id===b.dataset.wsMaint);if(!e)return;var person=prompt('Responsável pela manutenção realizada:');if(!person||!person.trim())return;var note=prompt('Serviço realizado e conferência:');if(!note||!note.trim())return;var due=prompt('Próxima data prevista (AAAA-MM-DD), deixe vazio se não definida:');if(due===null)return;if(due&&(!/^\d{4}-\d{2}-\d{2}$/.test(due)||!Number.isFinite(Date.parse(due))||new Date(due).toISOString().slice(0,10)!==due||due<todayISO()))throw Error('Data futura inválida.');e.history.push({date:todayISO(),person:person.trim().slice(0,100),note:note.trim().slice(0,500),actor:cloudSession.user.id});e.nextDue=due;save();cpWorkshopView();}catch(err){alert(err.message);}});
       }
@@ -3568,11 +3643,11 @@ function cpV503Compare(local,remote){
           'Conferir agenda, fluxo da obra, checklists, relatórios e acesso dos funcionários.',
           'Conferir proteção contra senhas vazadas e configuração da autenticação.'
         ];
-        app.innerHTML='<section class="cp-hero"><h2>CPVIDROS V5.0.4 · Manual e implantação</h2><p>Guia de utilização e validação operacional.</p></section><p class="dim">Versão consolidada para implantação assistida. A homologação depende de testes reais e validação técnica dos modelos. Este roteiro não altera dados comerciais.</p><p><a class="pill" href="/homologacao.html" target="_blank" rel="noopener noreferrer">Abrir laboratório isolado (26 testes)</a></p>'+sections.map((s,i)=>'<div class="card" style="padding:14px;margin:8px 0"><h3>'+esc(s[0])+'</h3><p>'+esc(s[1])+'</p><button class="pill cp-no-print" data-v5-guide="'+i+'">Abrir módulo</button></div>').join('')+'<h3>Roteiro de homologação</h3><p class="dim">Registre apenas testes reais executados. As confirmações ficam salvas na empresa, por revisão. Não certificam o sistema.</p>'+checks.map((s,i)=>'<label class="field" style="display:flex;gap:10px;align-items:flex-start;margin:10px 0"><input type="checkbox" data-v5-check="'+i+'"> '+esc(s)+'</label>').join('')+'<p id="v5-progress" aria-live="polite">0 de '+checks.length+' itens conferidos nesta sessão.</p><button id="v5-print" class="pill cp-no-print">Imprimir guia / salvar PDF</button>';
+        app.innerHTML='<section class="cp-hero"><h2>CPVIDROS V5.0.5 · Manual e implantação</h2><p>Guia de utilização e validação operacional.</p></section><p class="dim">Versão consolidada para implantação assistida. A homologação depende de testes reais e validação técnica dos modelos. Este roteiro não altera dados comerciais.</p><p><a class="pill" href="/homologacao.html" target="_blank" rel="noopener noreferrer">Abrir laboratório isolado (26 testes)</a></p>'+sections.map((s,i)=>'<div class="card" style="padding:14px;margin:8px 0"><h3>'+esc(s[0])+'</h3><p>'+esc(s[1])+'</p><button class="pill cp-no-print" data-v5-guide="'+i+'">Abrir módulo</button></div>').join('')+'<h3>Roteiro de homologação</h3><p class="dim">Registre apenas testes reais executados. As confirmações ficam salvas na empresa, por revisão. Não certificam o sistema.</p>'+checks.map((s,i)=>'<label class="field" style="display:flex;gap:10px;align-items:flex-start;margin:10px 0"><input type="checkbox" data-v5-check="'+i+'"> '+esc(s)+'</label>').join('')+'<p id="v5-progress" aria-live="polite">0 de '+checks.length+' itens conferidos nesta sessão.</p><button id="v5-print" class="pill cp-no-print">Imprimir guia / salvar PDF</button>';
 
-        var stored=DB.deploymentChecks.filter(r=>r.version==='5.0.4'&&Number.isInteger(r.index)&&r.index>=0&&r.index<checks.length);
+        var stored=DB.deploymentChecks.filter(r=>r.version==='5.0.5'&&Number.isInteger(r.index)&&r.index>=0&&r.index<checks.length);
         document.getElementById('v5-progress').textContent=stored.length+' de '+checks.length+' itens registrados.';
-        app.querySelectorAll('[data-v5-check]').forEach(b=>{var i=Number(b.dataset.v5Check),r=stored.find(r=>r.index===i);b.checked=!!r;if(r){var info=document.createElement('small');info.textContent=teamDate(r.date)+' · '+r.note;b.parentElement.appendChild(info);}b.onchange=()=>{try{cpProdGuard();if(b.checked){var note=prompt('Evidência resumida do teste real, sem senhas ou dados pessoais:');if(!note||!note.trim()){b.checked=false;return;}DB.deploymentChecks=DB.deploymentChecks.filter(r=>!(r.version==='5.0.4'&&r.index===i));DB.deploymentChecks.push({id:cpBizId(),version:'5.0.4',index:i,note:note.trim().slice(0,300),date:new Date().toISOString(),actor:cloudSession.user.id});}else{if(!confirm('Reabrir item como pendente?')){b.checked=true;return;}DB.deploymentChecks=DB.deploymentChecks.filter(r=>!(r.version==='5.0.4'&&r.index===i));}save();cpV5Manual();}catch(e){alert(e.message);cpV5Manual();}};});
+        app.querySelectorAll('[data-v5-check]').forEach(b=>{var i=Number(b.dataset.v5Check),r=stored.find(r=>r.index===i);b.checked=!!r;if(r){var info=document.createElement('small');info.textContent=teamDate(r.date)+' · '+r.note;b.parentElement.appendChild(info);}b.onchange=()=>{try{cpProdGuard();if(b.checked){var note=prompt('Evidência resumida do teste real, sem senhas ou dados pessoais:');if(!note||!note.trim()){b.checked=false;return;}DB.deploymentChecks=DB.deploymentChecks.filter(r=>!(r.version==='5.0.5'&&r.index===i));DB.deploymentChecks.push({id:cpBizId(),version:'5.0.5',index:i,note:note.trim().slice(0,300),date:new Date().toISOString(),actor:cloudSession.user.id});}else{if(!confirm('Reabrir item como pendente?')){b.checked=true;return;}DB.deploymentChecks=DB.deploymentChecks.filter(r=>!(r.version==='5.0.5'&&r.index===i));}save();cpV5Manual();}catch(e){alert(e.message);cpV5Manual();}};});
         var testBox=document.createElement('section');testBox.className='card';testBox.style.padding='12px';testBox.innerHTML='<h3>Testes internos sem gravação</h3><p>Exemplos sintéticos em memória. Não alteram estoque, caixa, orçamentos ou backups reais.</p><button class="pill cp-no-print" id="v5-run">Executar testes internos</button><div id="v5-out" aria-live="polite"></div>';
         app.insertBefore(testBox,app.firstChild);
         document.getElementById('v5-run').onclick=()=>{var r=cpV5SelfTest();document.getElementById('v5-out').innerHTML='<h4>'+r.filter(x=>x.ok).length+' / '+r.length+' aprovados</h4>'+r.map(x=>'<p>'+esc((x.ok?'✓ ':'Falhou: ')+x.name+(x.error?' · '+x.error:''))+'</p>').join('')+'<p class="dim">Não substitui testes reais de login, impressão, restauração e fabricação.</p>';};
@@ -3595,7 +3670,7 @@ function cpV503Compare(local,remote){
           {name:'Sistema',admin:false,items:[['cloudSync',null],['cloudExport',null],['cloudResolve',null],['cloudRecoverLocal',null],['cloudChange',null],['cloudExit',null]]}
         ];
         if(groups.some(g=>g.items.some(x=>!document.getElementById(x[0]))))return;
-        var brand=document.createElement('div');brand.className='cp-brand';brand.innerHTML='<img src="/cpvidros-icon.svg" alt=""><div><strong>CPVIDROS V5.0.4</strong><small>Gestão integrada</small></div>';
+        var brand=document.createElement('div');brand.className='cp-brand';brand.innerHTML='<img src="/cpvidros-icon.svg" alt=""><div><strong>CPVIDROS V5.0.5</strong><small>Gestão integrada</small></div>';
         var old=heading.querySelector('strong');if(old)old.remove();heading.prepend(brand);
         var status=document.createElement('div');status.className='cp-top-status';['cloudStatus','cloudConnection','cloudRoleLabel'].forEach(id=>status.appendChild(document.getElementById(id)));heading.appendChild(status);
         var toggle=document.createElement('button');toggle.type='button';toggle.id='cpMenuToggle';toggle.textContent='☰ Menu';toggle.setAttribute('aria-controls','cpSidebar');toggle.setAttribute('aria-expanded','false');heading.insertBefore(toggle,status);
