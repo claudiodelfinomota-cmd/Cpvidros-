@@ -46,10 +46,10 @@ begin
  if auth.uid() is null or not exists(select 1 from public.cpvidros_members m where m.organization_id=p_org and m.user_id=auth.uid() and m.role='owner') then raise exception 'Somente o proprietario pode restaurar' using errcode='42501'; end if;
  if p_expected is null or p_payload is null then raise exception 'Copia ou revisao invalida'; end if;
  select s.payload,s.updated_at into old_payload,actual_revision from public.cpvidros_app_state s where s.organization_id=p_org for update;
- if not found or actual_revision is distinct from p_expected then raise exception 'Revisao alterada; sincronize e confira novamente' using errcode='40001'; end if;
+ if not found or actual_revision is distinct from p_expected then raise exception 'Revisao alterada; sincronize e confira novamente' using errcode='PT409'; end if;
  if not private.cpvidros_v53_recovery_allowed(old_payload,p_payload) then raise exception 'Protecao V5.3: somente a inclusao de um rascunho avulso e permitida' using errcode='22023'; end if;
  update public.cpvidros_app_state s set payload=p_payload where s.organization_id=p_org and s.updated_at=p_expected returning jsonb_build_object('payload',s.payload,'updated_at',s.updated_at) into result;
- if result is null then raise exception 'Restauracao nao efetuada' using errcode='40001'; end if;
+ if result is null then raise exception 'Restauracao nao efetuada' using errcode='PT409'; end if;
  return result;
 end $fn$;
 revoke all on function public.cpvidros_restore_v52(uuid,timestamptz,jsonb) from public,anon;

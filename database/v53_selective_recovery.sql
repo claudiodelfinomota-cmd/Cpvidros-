@@ -42,13 +42,13 @@ begin
  if auth.uid() is null or not exists(select 1 from public.cpvidros_members m where m.organization_id=p_org and m.user_id=auth.uid() and m.role='owner') then raise exception 'Somente o proprietario pode recuperar' using errcode='42501'; end if;
  if p_expected is null or p_preview is null then raise exception 'Revisao ou modo invalido' using errcode='22023'; end if;
  select s.payload,s.updated_at into old_payload,actual_revision from public.cpvidros_app_state s where s.organization_id=p_org for update;
- if not found or actual_revision is distinct from p_expected then raise exception 'Revisao alterada; sincronize novamente' using errcode='40001'; end if;
+ if not found or actual_revision is distinct from p_expected then raise exception 'Revisao alterada; sincronize novamente' using errcode='PT409'; end if;
  select b.payload,b.removed into archive_payload,losses from public.cpvidros_critical_backups b where b.id=p_backup and b.organization_id=p_org;
  if not found or not coalesce(losses ? p_module,false) then raise exception 'Copia ou modulo indisponivel' using errcode='22023'; end if;
  candidate:=private.cpvidros_v53_selective_candidate(old_payload,archive_payload,p_module,p_id);
  if p_preview then return jsonb_build_object('payload',candidate,'updated_at',actual_revision,'preview',true); end if;
  update public.cpvidros_app_state s set payload=candidate where s.organization_id=p_org and s.updated_at=p_expected returning jsonb_build_object('payload',s.payload,'updated_at',s.updated_at,'preview',false) into result;
- if result is null then raise exception 'Recuperacao nao efetuada' using errcode='40001'; end if;
+ if result is null then raise exception 'Recuperacao nao efetuada' using errcode='PT409'; end if;
  return result;
 end $fn$;
 revoke all on function public.cpvidros_recover_selective_v53(uuid,timestamptz,uuid,text,text,boolean) from public,anon;

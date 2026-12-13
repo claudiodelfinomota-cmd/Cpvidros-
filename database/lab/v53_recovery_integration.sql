@@ -23,7 +23,7 @@ begin
  begin
   perform public.cpvidros_recover_selective_v53(org,s.updated_at,b.id,'clients','recovery1',false);
   raise exception 'Revisao antiga aceita';
- exception when sqlstate '40001' then null; end;
+ exception when sqlstate 'PT409' then null; end;
  select * into s from public.cpvidros_app_state where organization_id=org;
  begin
   perform public.cpvidros_recover_selective_v53(org,s.updated_at,b.id,'clients','recovery1',false);
