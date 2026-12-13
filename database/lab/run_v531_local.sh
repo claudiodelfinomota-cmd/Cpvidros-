@@ -5,9 +5,9 @@ if [[ $# -ne 0 ]]; then echo "Não informe credenciais ou parâmetros."; exit 2;
 cd "$(dirname "$0")/../.."
 command -v docker >/dev/null || { echo "Docker local não instalado."; exit 2; }
 # Evita contexto Docker remoto. Exige socket Unix local.
+unset DOCKER_HOST DOCKER_CONTEXT
 endpoint=$(docker context inspect "$(docker context show)" --format '{{.Endpoints.docker.Host}}')
 case "$endpoint" in unix://*) ;; *) echo "Contexto Docker não local; abortando."; exit 2;; esac
-unset DOCKER_HOST DOCKER_CONTEXT
 name="cpvidros-v531-lab-$$"
 cleanup(){ docker rm -f "$name" >/dev/null 2>&1 || true; }
 trap cleanup EXIT
