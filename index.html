@@ -6,7 +6,7 @@
     <meta name="referrer" content="no-referrer" />
     <meta name="color-scheme" content="light dark" />
     <link rel="icon" href="data:," />
-    <title>CPVIDROS V3.8 Online</title>
+    <title>CPVIDROS V3.9 Online</title>
     <style>
       :root {
         color-scheme: light dark;
@@ -129,7 +129,7 @@
       .cp-heading strong {font-size:18px;color:var(--accent);}
       .cp-actions {margin-top:8px;}
       .cp-actions button {border:1px solid var(--border);border-radius:9px;padding:5px 10px;min-height:44px;font-size:13px;}
-      body.employee-mode #cloudDashboard,body.employee-mode #cloudCut,body.employee-mode #cloudStock,body.employee-mode #cloudSuppliers,body.employee-mode #cloudTempera,body.employee-mode #cloudProduction,body.employee-mode #cloudProfiles,body.employee-mode #cloudScraps,body.employee-mode #cloudTechnical,body.employee-mode #cloudCosts {display:none!important;}
+      body.employee-mode #cloudDashboard,body.employee-mode #cloudCut,body.employee-mode #cloudStock,body.employee-mode #cloudSuppliers,body.employee-mode #cloudTempera,body.employee-mode #cloudProduction,body.employee-mode #cloudProfiles,body.employee-mode #cloudScraps,body.employee-mode #cloudTechnical,body.employee-mode #cloudCosts,body.employee-mode #cloudAdmin {display:none!important;}
       nav.tabs button {overflow-wrap:anywhere;min-height:44px;}
       @media(max-width:480px){nav.tabs .inner{grid-template-columns:repeat(3,minmax(0,1fr));}nav.tabs button{padding:8px 3px;font-size:12px;}main{padding-bottom:calc(130px + env(safe-area-inset-bottom));}.stickybar{bottom:calc(104px + env(safe-area-inset-bottom));}}
       .cp-dashboard-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(138px,1fr));gap:10px;}
@@ -139,7 +139,7 @@
     </style>
   </head>
   <body>
-    <section id="cloudGate" style="position:fixed;inset:0;z-index:99999;background:var(--bg);padding:24px;overflow:auto"><form id="cloudLogin" class="card stack" style="max-width:420px;margin:40px auto;padding:24px"><h2>CPVIDROS V3.8 Online</h2><label class="field">E-mail<input class="input" id="cloudEmail" type="email" required></label><label class="field">Senha<input class="input" id="cloudPassword" type="password" required></label><button class="btn-accent" type="submit">Entrar</button><button type="button" id="cloudRegister" class="pill">Criar conta</button><button type="button" id="cloudForgot" class="pill">Esqueci minha senha</button><p id="cloudMessage" role="status"></p></form><form id="passwordForm" class="card stack" hidden style="max-width:420px;margin:40px auto;padding:24px"><h2>Nova senha CPVIDROS</h2><p id="passwordInfo">Digite e confirme sua nova senha.</p><label class="field">Nova senha<input class="input" id="newPassword" type="password" autocomplete="new-password" minlength="8" required></label><label class="field">Confirmar nova senha<input class="input" id="confirmPassword" type="password" autocomplete="new-password" minlength="8" required></label><button class="btn-accent" type="submit">Salvar nova senha</button> <button type="button" id="cancelPassword" class="pill">Cancelar</button><p id="passwordMessage" role="status"></p></form></section><header class="cp-header"><div class="cp-heading"><strong>CPVIDROS V3.8</strong><span id="cloudStatus" role="status" aria-live="polite">Desconectado</span><span id="cloudConnection" role="status">Desconectado</span><span id="cloudRoleLabel"></span></div><div class="cp-actions"><button id="cloudDashboard">Painel</button><button id="cloudCut">Plano de corte</button><button id="cloudStock">Estoque</button><button id="cloudProduction">Produção</button><button id="cloudProfiles">Perfis</button><button id="cloudTechnical">Calculadora técnica</button><button id="cloudCosts">Custos</button><button id="cloudScraps">Sobras</button><button id="cloudSuppliers">Fornecedores</button><button id="cloudTempera">Têmpera</button><button id="cloudSectors">Setores</button><button id="cloudTeam" hidden>Equipe</button><button id="cloudSync">Sincronizar</button><button id="cloudExport">Exportar cópia</button><button id="cloudResolve" hidden>Resolver conflito</button><button id="cloudRecoverLocal" hidden>Recuperar dados deste aparelho</button><button id="cloudChange">Alterar senha</button><button id="cloudExit">Sair</button></div></header><main id="app"></main>
+    <section id="cloudGate" style="position:fixed;inset:0;z-index:99999;background:var(--bg);padding:24px;overflow:auto"><form id="cloudLogin" class="card stack" style="max-width:420px;margin:40px auto;padding:24px"><h2>CPVIDROS V3.9 Online</h2><label class="field">E-mail<input class="input" id="cloudEmail" type="email" required></label><label class="field">Senha<input class="input" id="cloudPassword" type="password" required></label><button class="btn-accent" type="submit">Entrar</button><button type="button" id="cloudRegister" class="pill">Criar conta</button><button type="button" id="cloudForgot" class="pill">Esqueci minha senha</button><p id="cloudMessage" role="status"></p></form><form id="passwordForm" class="card stack" hidden style="max-width:420px;margin:40px auto;padding:24px"><h2>Nova senha CPVIDROS</h2><p id="passwordInfo">Digite e confirme sua nova senha.</p><label class="field">Nova senha<input class="input" id="newPassword" type="password" autocomplete="new-password" minlength="8" required></label><label class="field">Confirmar nova senha<input class="input" id="confirmPassword" type="password" autocomplete="new-password" minlength="8" required></label><button class="btn-accent" type="submit">Salvar nova senha</button> <button type="button" id="cancelPassword" class="pill">Cancelar</button><p id="passwordMessage" role="status"></p></form></section><header class="cp-header"><div class="cp-heading"><strong>CPVIDROS V3.9</strong><span id="cloudStatus" role="status" aria-live="polite">Desconectado</span><span id="cloudConnection" role="status">Desconectado</span><span id="cloudRoleLabel"></span></div><div class="cp-actions"><button id="cloudDashboard">Painel</button><button id="cloudCut">Plano de corte</button><button id="cloudStock">Estoque</button><button id="cloudProduction">Produção</button><button id="cloudProfiles">Perfis</button><button id="cloudTechnical">Calculadora técnica</button><button id="cloudCosts">Custos</button><button id="cloudAdmin">Gestão</button><button id="cloudScraps">Sobras</button><button id="cloudSuppliers">Fornecedores</button><button id="cloudTempera">Têmpera</button><button id="cloudSectors">Setores</button><button id="cloudTeam" hidden>Equipe</button><button id="cloudSync">Sincronizar</button><button id="cloudExport">Exportar cópia</button><button id="cloudResolve" hidden>Resolver conflito</button><button id="cloudRecoverLocal" hidden>Recuperar dados deste aparelho</button><button id="cloudChange">Alterar senha</button><button id="cloudExit">Sair</button></div></header><main id="app"></main>
     <nav class="tabs" aria-label="Seções do aplicativo">
       <div class="inner">
         <button type="button" id="tab-quotes" class="on" aria-pressed="true">Orçamentos</button>
@@ -396,7 +396,7 @@
 
       function setTab(tab) {
         if(cloudRole==="member"&&tab!=="sectors")tab="sectors";
-        if(["team","dashboard","cut","stock","suppliers","tempera","production","profiles","scraps","technical","costs"].includes(tab)&&!teamAdmin())tab="sectors";
+        if(["team","dashboard","cut","stock","suppliers","tempera","production","profiles","scraps","technical","costs","admin"].includes(tab)&&!teamAdmin())tab="sectors";
         ui.tab = tab;
         ["quotes", "receivable", "products", "cash", "projects", "mapping"].forEach(function (t) {
           var b = document.getElementById("tab-" + t);
@@ -427,6 +427,7 @@
         if(ui.tab==="scraps"&&teamAdmin())return cpScraps();
         if(ui.tab==="technical"&&teamAdmin())return cpTech();
         if(ui.tab==="costs"&&teamAdmin())return cpCostView();
+        if(ui.tab==="admin"&&teamAdmin())return cpAdmin();
         if(ui.tab==="team")return teamPanel();
         if(ui.tab==="sectors")return sectorPanel();
         if (ui.tab === "quotes") renderQuotes();
@@ -940,6 +941,7 @@
       }
 
       function saveQuoteForm(existing) {
+        if(existing&&cpQuotePlan(existing.id)){alert("Orçamento com parcelas: altere pelo controle financeiro.");return;}
         if (!draft.clientName.trim()) { draft.error = "Informe o nome do cliente."; paintQuoteForm(existing); return; }
         var payloadItems = [];
         for (var i = 0; i < draft.items.length; i++) {
@@ -1097,6 +1099,7 @@
       function renderQuoteDetail(id) {
         var q = findQuote(id);
         if (!q) { ui.view = { kind: "list" }; renderQuoteList(); return; }
+        if(cpQuotePlan(q.id))return cpManagedQuote(q);
         if (detailUi.forId !== id) {
           detailUi = { confirmDelete: false, received: false, askRemainder: false, editDown: false, editCard: false, downError: null, editDiscount: false, discType: "none", discInput: "", discError: null, forId: id };
         }
@@ -1490,7 +1493,7 @@
           ui.recvDetailId = null;
         }
         var pending = DB.quotes
-          .filter(function (q) { return q.serviceDone && q.remainderPaid !== true && remainderOf(q) > 0; })
+          .filter(function (q) { return !cpQuotePlan(q.id) && q.serviceDone && q.remainderPaid !== true && remainderOf(q) > 0; })
           .sort(function (a, b) { return b.updatedAt - a.updatedAt; });
         var totalPending = pending.reduce(function (s, q) { return s + remainderOf(q); }, 0);
         var term = recvUi.search.trim().toLowerCase();
@@ -2359,6 +2362,7 @@
         app.querySelectorAll("[data-del-confirm]").forEach(function (b) {
           b.addEventListener("click", function () {
             var id = Number(b.getAttribute("data-del-confirm"));
+            if(DB.cash.some(e=>e.id===id&&e.finId)){alert("Use Financeiro para estornar uma baixa vinculada.");cashForm.confirmDeleteId=null;renderCash();return;}
             DB.cash = DB.cash.filter(function (e) { return e.id !== id; });
             cashForm.confirmDeleteId = null;
             save();
@@ -2404,7 +2408,7 @@
         var income=cash.filter(e=>e.kind==='entrada').reduce((s,e)=>s+(Number(e.amountCents)||0),0);
         var expense=cash.filter(e=>e.kind==='saida').reduce((s,e)=>s+(Number(e.amountCents)||0),0);
         var metrics=[['Orçamentos · total',quotes.length],['Valor dos orçamentos',fmtBRL(sum(quotes))],['Aprovados',fmtBRL(sum(approved))],['Serviços aprovados pendentes',approved.filter(q=>!q.serviceDone).length],['Entradas neste mês',fmtBRL(income)],['Saídas neste mês',fmtBRL(expense)],['Saldo de caixa do mês',fmtBRL(income-expense)],['Projetos técnicos',DB.projects.length]];
-        app.innerHTML='<h2>Painel administrativo</h2><p class="dim">Resumo dos dados carregados. Orçamento não equivale a receita recebida.</p><div class="cp-dashboard-grid">'+metrics.map(m=>'<div class="card"><span class="dim">'+esc(m[0])+'</span><strong>'+esc(m[1])+'</strong></div>').join('')+'</div><h3>Atalhos</h3><div class="cp-actions">'+[['quotes','Orçamentos'],['cash','Caixa'],['receivable','A receber'],['projects','Projetos'],['sectors','Produção e setores'],['team','Equipe'],['cut','Plano de corte'],['stock','Estoque'],['suppliers','Fornecedores'],['tempera','Têmpera'],['production','Produção'],['profiles','Perfis'],['scraps','Sobras'],['technical','Calculadora técnica'],['costs','Custos e preços']].map(t=>'<button class="pill" data-cp-tab="'+t[0]+'">'+t[1]+'</button>').join('')+'</div>';
+        app.innerHTML='<h2>Painel administrativo</h2><p class="dim">Resumo dos dados carregados. Orçamento não equivale a receita recebida.</p><div class="cp-dashboard-grid">'+metrics.map(m=>'<div class="card"><span class="dim">'+esc(m[0])+'</span><strong>'+esc(m[1])+'</strong></div>').join('')+'</div><h3>Atalhos</h3><div class="cp-actions">'+[['quotes','Orçamentos'],['cash','Caixa'],['receivable','A receber'],['projects','Projetos'],['sectors','Produção e setores'],['team','Equipe'],['cut','Plano de corte'],['stock','Estoque'],['suppliers','Fornecedores'],['tempera','Têmpera'],['production','Produção'],['profiles','Perfis'],['scraps','Sobras'],['technical','Calculadora técnica'],['costs','Custos e preços'],['admin','Gestão administrativa']].map(t=>'<button class="pill" data-cp-tab="'+t[0]+'">'+t[1]+'</button>').join('')+'</div>';
         app.querySelectorAll('[data-cp-tab]').forEach(b=>b.onclick=()=>setTab(b.dataset.cpTab));
       }
       var cpCutDraft={profile:'',bar:'6000',kerf:'3.2',min:'300',pieces:''};
@@ -2432,7 +2436,7 @@
       function cpHoles(raw,w,h){if(!Number.isFinite(w)||!Number.isFinite(h)||w<=0||h<=0||w>10000||h>10000)throw Error('Dimensões inválidas.');const rows=String(raw).split(/\r?\n/).filter(s=>s.trim());if(rows.length>40)throw Error('Máximo de 40 furos por peça.');return rows.map((line,i)=>{const p=line.trim().split(/\s*;\s*/);if(p.length!==3||p.some(s=>!/^\d+(?:[.,]\d{1,2})?$/.test(s)))throw Error('Furo '+(i+1)+': use X;Y;diâmetro em mm.');const [x,y,d]=p.map(s=>Number(s.replace(',','.')));if(d<=0||x-d/2<0||y-d/2<0||x+d/2>w||y+d/2>h)throw Error('Furo '+(i+1)+' ultrapassa a peça.');return {x,y,d};});}
       function cpBizReady(){return !!cloudSession&&teamAdmin();}
       function cpBizWrite(){if(!cpBizReady())throw Error('Acesso não autorizado.');if(cloudConflict)throw Error('Resolva o conflito de sincronização antes de alterar.');if(!navigator.onLine)throw Error('Conecte-se à internet antes de registrar.');}
-      function cpBizFields(){['stockItems','stockMoves','suppliers','temperaOrders','profiles','productionOrders','cutScraps','scrapHistory','techModels','techCalculations','costEstimates'].forEach(k=>{if(!Array.isArray(DB[k]))DB[k]=[];});}
+      function cpBizFields(){['stockItems','stockMoves','suppliers','temperaOrders','profiles','productionOrders','cutScraps','scrapHistory','techModels','techCalculations','costEstimates','clients','works','agenda','finEntries'].forEach(k=>{if(!Array.isArray(DB[k]))DB[k]=[];});}
       function cpBizId(){return crypto.randomUUID();}
       function cpBizText(id){return document.getElementById(id).value.trim();}
       function cpBizNum(n){return Number(n).toLocaleString('pt-BR',{maximumFractionDigits:3});}
@@ -2656,7 +2660,68 @@
       }
       document.getElementById('cloudCosts').onclick=()=>{if(cpBizReady()){cpCostSheet=null;cpCostReportMode=false;setTab('costs');}};
 
-      // CPVIDROS V3.8: equipe e setores
+
+      function cpFinSplit(total,count,first){
+ if(!Number.isSafeInteger(total)||total<=0||!Number.isInteger(count)||count<1||count>60||total<count||!/^\d{4}-\d{2}-\d{2}$/.test(first))throw Error('Valor, parcelas ou data inválidos.');
+ const d=new Date(first+'T12:00:00Z');if(!Number.isFinite(d.getTime())||d.toISOString().slice(0,10)!==first)throw Error('Data inválida.');
+ const base=Math.floor(total/count),extra=total%count;
+ return Array.from({length:count},(_,i)=>{const m=new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+i+1,0,12));m.setUTCDate(Math.min(m.getUTCDate(),d.getUTCDate()));return {amount:base+(i<extra?1:0),due:m.toISOString().slice(0,10)};});
+}
+      function cpFinSummary(entries,today){return entries.reduce((s,e)=>{if(e.cancelled)return s;const k=e.kind==='receber'?'receivable':'payable';if(!e.cashId){s[k]+=e.amount;if(e.due<today)s.overdue+=e.amount;}else{s[e.kind==='receber'?'received':'paid']+=e.amount;}return s;},{receivable:0,payable:0,overdue:0,received:0,paid:0});}
+      var cpAdminMode='clients',cpFinFilterQuote=null;
+      function cpAdminDate(id){var d=cpBizText(id);if(!/^\d{4}-\d{2}-\d{2}$/.test(d)||!Number.isFinite(Date.parse(d))||new Date(d+'T12:00:00Z').toISOString().slice(0,10)!==d)throw Error('Informe uma data válida.');return d;}
+      function cpAdminGuard(){cpProdGuard();cpBizFields();}
+      function cpClientOptions(){return [['','Sem cliente vinculado']].concat(DB.clients.map(x=>[x.id,x.name]));}
+      function cpWorkOptions(){return [['','Sem obra vinculada']].concat(DB.works.map(x=>[x.id,x.title]));}
+      function cpClientName(id){var x=DB.clients.find(x=>x.id===id);return x?x.name:'—';}
+      function cpWorkName(id){var x=DB.works.find(x=>x.id===id);return x?x.title:'—';}
+      function cpAdminTabs(){return '<div class="cp-actions cp-no-print">'+[['clients','Clientes'],['works','Obras'],['agenda','Agenda'],['finance','Financeiro'],['report','Relatórios']].map(t=>'<button class="pill '+(cpAdminMode===t[0]?'on':'')+'" data-admin-mode="'+t[0]+'">'+t[1]+'</button>').join('')+'</div>';}
+      function cpAdmin(){
+        if(!cpBizReady())return;cpBizFields();var tabs=cpAdminTabs(),html=tabs;
+        if(cpAdminMode==='clients'){
+          html+='<h2>Cadastro de clientes</h2>'+cpBizForm('cl-form',cpBizField('cl-name','Nome / razão social','required maxlength="150"')+cpBizField('cl-phone','Telefone / WhatsApp','maxlength="30"')+cpBizField('cl-email','E-mail','type="email" maxlength="150"')+cpBizField('cl-doc','CPF / CNPJ (opcional)','maxlength="25"')+cpBizField('cl-address','Endereço da obra / cliente','maxlength="250"')+cpBizField('cl-note','Observações','maxlength="300"'),'Salvar cliente')+'<p class="dim">Dados pessoais restritos à administração. Cadastre somente os dados necessários.</p><h3>Clientes</h3>'+DB.clients.map((x,i)=>'<div class="card" style="padding:12px;margin:8px 0"><b>'+esc(x.name)+'</b><p>'+esc(x.phone)+' · '+esc(x.email)+'</p><p>'+esc(x.address)+'</p><button class="pill" data-cl-edit="'+i+'">Editar</button><button class="pill" data-cl-quote="'+i+'">Novo orçamento</button></div>').join('')+'<h3>Clientes dos orçamentos existentes</h3>'+DB.quotes.filter((q,i,a)=>a.findIndex(x=>x.clientName===q.clientName&&x.clientPhone===q.clientPhone)===i).map(q=>'<button class="quote-card" data-cl-import="'+esc(q.id)+'">'+esc(q.clientName)+' · '+esc(q.clientPhone)+' · preencher cadastro</button>').join('');
+          app.innerHTML=html;var editing=null;app.querySelectorAll('[data-cl-edit]').forEach(b=>b.onclick=()=>{editing=DB.clients[Number(b.dataset.clEdit)];['name','phone','email','doc','address','note'].forEach(k=>document.getElementById('cl-'+k).value=editing[k]||'');document.getElementById('cl-form').scrollIntoView();});
+          app.querySelectorAll('[data-cl-import]').forEach(b=>b.onclick=()=>{var q=DB.quotes.find(q=>String(q.id)===b.dataset.clImport);if(q){editing=null;document.getElementById('cl-form').reset();document.getElementById('cl-name').value=q.clientName;document.getElementById('cl-phone').value=q.clientPhone;document.getElementById('cl-form').scrollIntoView();}});
+          cpBizSubmit('cl-form',()=>{cpAdminGuard();var d={};['name','phone','email','doc','address','note'].forEach(k=>d[k]=cpBizText('cl-'+k));if(!d.name)throw Error('Informe o nome.');if(DB.clients.some(x=>x!==editing&&x.name.toLowerCase()===d.name.toLowerCase()&&x.phone.replace(/\D/g,'')===d.phone.replace(/\D/g,'')))throw Error('Cliente já cadastrado.');if(editing)Object.assign(editing,d);else DB.clients.push(Object.assign({id:cpBizId()},d));save();cpAdmin();});
+          app.querySelectorAll('[data-cl-quote]').forEach(b=>b.onclick=()=>{var x=DB.clients[Number(b.dataset.clQuote)];if(!x)return;draft=null;ui.view={kind:'new'};setTab('quotes');if(draft){draft.clientName=x.name;draft.clientPhone=x.phone;paintQuoteForm(null);}});
+        }else if(cpAdminMode==='works'){
+          var states={planejada:'Planejada',medicao:'Medição',producao:'Produção',instalacao:'Instalação',concluida:'Concluída',cancelada:'Cancelada'};
+          html+='<h2>Controle de obras</h2>'+cpBizForm('wk-form',cpBizField('wk-title','Nome da obra','required maxlength="150"')+cpBizSelect('wk-client','Cliente',cpClientOptions())+cpBizSelect('wk-quote','Orçamento aprovado',[['','Sem orçamento']].concat(DB.quotes.filter(q=>q.status==='aprovado').map(q=>[String(q.id),q.clientName+' · '+q.title])))+cpBizField('wk-address','Endereço','maxlength="250"')+cpBizField('wk-due','Prazo','type="date"')+cpBizField('wk-note','Observações','maxlength="500"'),'Cadastrar obra')+'<h3>Obras cadastradas</h3>'+DB.works.map((w,i)=>'<div class="card" style="padding:12px;margin:8px 0"><b>'+esc(w.title)+'</b><p>'+esc(cpClientName(w.client))+' · '+esc(w.address)+'</p><p>Prazo: '+esc(w.due||'—')+' · '+esc(states[w.status])+'</p><label class="field">Situação<select class="input" data-wk-status="'+i+'">'+Object.entries(states).map(k=>'<option value="'+k[0]+'" '+(w.status===k[0]?'selected':'')+'>'+k[1]+'</option>').join('')+'</select></label><p>'+esc(w.note)+'</p><button class="pill" data-wk-agenda="'+i+'">Agendar</button></div>').join('');app.innerHTML=html;
+          cpBizSubmit('wk-form',()=>{cpAdminGuard();var title=cpBizText('wk-title'),client=cpBizText('wk-client'),q=cpBizText('wk-quote'),due=cpBizText('wk-due');if(!title)throw Error('Informe o nome.');if(due)cpAdminDate('wk-due');DB.works.push({id:cpBizId(),title,client,quoteId:q?Number(q):null,address:cpBizText('wk-address'),due,note:cpBizText('wk-note'),status:'planejada'});save();cpAdmin();});
+          app.querySelectorAll('[data-wk-status]').forEach(b=>b.onchange=()=>{try{cpAdminGuard();var w=DB.works[Number(b.dataset.wkStatus)];if(!w||!Object.hasOwn(states,b.value))throw Error('Situação inválida.');w.status=b.value;save();cpAdmin();}catch(e){alert(e.message);cpAdmin();}});
+          app.querySelectorAll('[data-wk-agenda]').forEach(b=>b.onclick=()=>{var w=DB.works[Number(b.dataset.wkAgenda)];cpAdminMode='agenda';cpAdmin();document.getElementById('ag-work').value=w.id;document.getElementById('ag-title').value=w.title;});
+        }else if(cpAdminMode==='agenda'){
+          html+='<h2>Agenda de serviços</h2>'+cpBizForm('ag-form',cpBizSelect('ag-type','Atividade',[['medicao','Medição'],['instalacao','Instalação'],['visita','Visita'],['entrega','Entrega'],['outro','Outro']])+cpBizSelect('ag-work','Obra',cpWorkOptions())+cpBizField('ag-title','Descrição','required maxlength="150"')+cpBizField('ag-date','Data','type="date" required')+cpBizField('ag-time','Hora','type="time" required')+cpBizField('ag-person','Responsável','maxlength="100"')+cpBizField('ag-note','Observações','maxlength="300"'),'Agendar')+'<h3>Compromissos</h3>'+DB.agenda.slice().sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time)).map(x=>'<div class="card" style="padding:12px;margin:8px 0"><b>'+esc(x.date)+' · '+esc(x.time)+' · '+esc(x.type)+'</b><p>'+esc(x.title)+' · '+esc(cpWorkName(x.work))+'</p><p>'+esc(x.person)+' · '+esc(x.note)+'</p><p>'+esc(x.status)+'</p>'+(x.status==='agendado'?'<button class="pill" data-ag-done="'+esc(x.id)+'">Concluir</button> <button class="pill" data-ag-cancel="'+esc(x.id)+'">Cancelar</button>':'')+'</div>').join('');app.innerHTML=html;
+          cpBizSubmit('ag-form',()=>{cpAdminGuard();var title=cpBizText('ag-title'),date=cpAdminDate('ag-date'),time=cpBizText('ag-time');if(!title||!/^([01]\d|2[0-3]):[0-5]\d$/.test(time))throw Error('Confira a atividade e horário.');DB.agenda.push({id:cpBizId(),title,date,time,type:cpBizText('ag-type'),work:cpBizText('ag-work'),person:cpBizText('ag-person'),note:cpBizText('ag-note'),status:'agendado'});save();cpAdmin();});
+          app.querySelectorAll('[data-ag-done],[data-ag-cancel]').forEach(b=>b.onclick=()=>{try{cpAdminGuard();var x=DB.agenda.find(x=>x.id===(b.dataset.agDone||b.dataset.agCancel));if(!x||x.status!=='agendado')return;x.status=b.dataset.agDone?'concluido':'cancelado';save();cpAdmin();}catch(e){alert(e.message);}});
+        }else if(cpAdminMode==='finance'){cpFinance(tabs);}
+        else {var s=cpFinSummary(DB.finEntries,todayISO()),month=currentMonth(),cash=DB.cash.filter(e=>String(e.date).startsWith(month)),ins=cash.filter(e=>e.kind==='entrada').reduce((a,e)=>a+e.amountCents,0),outs=cash.filter(e=>e.kind==='saida').reduce((a,e)=>a+e.amountCents,0),metrics=[['Clientes',DB.clients.length],['Obras em andamento',DB.works.filter(w=>!['concluida','cancelada'].includes(w.status)).length],['Agenda pendente',DB.agenda.filter(x=>x.status==='agendado').length],['Contas a receber registradas',fmtBRL(s.receivable)],['Contas a pagar registradas',fmtBRL(s.payable)],['Vencidas (total)',fmtBRL(s.overdue)],['Entradas de caixa no mês',fmtBRL(ins)],['Saídas de caixa no mês',fmtBRL(outs)],['Saldo do mês',fmtBRL(ins-outs)]];app.innerHTML=html+'<h2>Indicadores administrativos</h2><p class="dim">Valores de caixa efetivamente lançados; contas pendentes não são saldo. O relatório de parcelas não inclui orçamentos antigos sem plano financeiro.</p><div class="cp-dashboard-grid">'+metrics.map(m=>'<div class="card"><span class="dim">'+esc(m[0])+'</span><strong>'+esc(m[1])+'</strong></div>').join('')+'</div><button id="admin-print" class="pill cp-no-print">Imprimir relatório</button>';document.getElementById('admin-print').onclick=()=>window.print();}
+        app.querySelectorAll('[data-admin-mode]').forEach(b=>b.onclick=()=>{cpAdminMode=b.dataset.adminMode;cpFinFilterQuote=null;cpAdmin();});
+      }
+      function cpQuotePlan(id){return Array.isArray(DB.finEntries)&&DB.finEntries.some(e=>e.quoteId===id&&!e.cancelled);}
+      function cpFinance(tabs){
+        var eligible=DB.quotes.filter(q=>q.status==='aprovado'&&q.totalCents>0&&!q.serviceDone&&!q.remainderPaid&&!cpQuotePlan(q.id)&&!DB.cash.some(e=>e.quoteId===q.id));
+        var s=cpFinSummary(DB.finEntries,todayISO()),html=tabs+'<h2>Contas a pagar e receber</h2><p class="dim">Parcelas de orçamento apenas para vendas aprovadas sem recebimento ou conclusão anterior. Cada baixa gera um lançamento no caixa. Para registros anteriores, continue usando o fluxo antigo.</p><div class="cp-dashboard-grid"><div class="card">A receber<strong>'+fmtBRL(s.receivable)+'</strong></div><div class="card">A pagar<strong>'+fmtBRL(s.payable)+'</strong></div></div>';
+        if(eligible.length)html+=cpBizForm('fin-plan','<h3>Parcelar orçamento</h3>'+cpBizSelect('fp-quote','Orçamento',eligible.map(q=>[String(q.id),q.clientName+' · '+fmtBRL(q.totalCents)]))+cpBizField('fp-count','Número de parcelas','type="number" min="1" max="60" value="1" required')+cpBizField('fp-date','Primeiro vencimento','type="date" required')+'<label><input id="fp-confirm" type="checkbox" required> Confirmei que não existe recebimento anterior, inclusive sinal ou lançamento manual. Este plano substitui o recebimento integral antigo.</label>','Criar parcelas mensais');
+        html+=cpBizForm('fin-pay','<h3>Nova conta a pagar / comissão</h3>'+cpBizSelect('fp-kind','Categoria',[['fornecedor','Fornecedor'],['comissao','Comissão de funcionário'],['despesa','Despesa'],['outro','Outro']])+cpBizSelect('fp-supplier','Fornecedor',[['','Não vinculado']].concat(DB.suppliers.map(x=>[x.id,x.name])))+cpBizSelect('fp-work','Obra',cpWorkOptions())+cpBizField('fp-desc','Descrição / beneficiário','required maxlength="150"')+cpBizField('fp-amount','Valor total (R$)','required inputmode="decimal"')+cpBizField('fp-due','Vencimento','type="date" required'),'Registrar conta')+'<h3>Contas registradas</h3>'+(cpFinFilterQuote!==null?'<button class="pill" id="fin-clear">Mostrar todas as contas</button>':'')+DB.finEntries.filter(e=>cpFinFilterQuote===null||e.quoteId===cpFinFilterQuote).slice().sort((a,b)=>a.due.localeCompare(b.due)).map(e=>'<div class="card" style="padding:12px;margin:8px 0"><b>'+esc(e.desc)+'</b><p>'+esc(e.kind)+' · '+fmtBRL(e.amount)+' · '+esc(e.due)+'</p><p>'+esc(e.cancelled?'Cancelada':e.cashId?'Baixada':e.due<todayISO()?'Vencida':'Pendente')+'</p>'+(!e.cancelled&&!e.cashId?'<button class="pill" data-fin-settle="'+esc(e.id)+'">Registrar '+(e.kind==='receber'?'recebimento':'pagamento')+'</button>'+(e.quoteId==null?'<button class="pill" data-fin-cancel="'+esc(e.id)+'">Cancelar conta</button>':''):e.cashId?'<button class="pill" data-fin-reverse="'+esc(e.id)+'">Estornar baixa</button>':'')+'</div>').join('');
+        app.innerHTML=html;
+        if(eligible.length)cpBizSubmit('fin-plan',()=>{cpAdminGuard();var q=eligible.find(q=>String(q.id)===cpBizText('fp-quote'));if(!q||cpQuotePlan(q.id)||DB.cash.some(e=>e.quoteId===q.id)||q.serviceDone||!document.getElementById('fp-confirm').checked)throw Error('Orçamento indisponível.');var rows=cpFinSplit(q.totalCents,Number(cpBizText('fp-count')),cpAdminDate('fp-date'));rows.forEach((p,i)=>DB.finEntries.push({id:cpBizId(),kind:'receber',quoteId:q.id,desc:q.clientName+' · Parcela '+(i+1)+'/'+rows.length,amount:p.amount,due:p.due,cashId:null}));save();cpFinFilterQuote=q.id;cpAdmin();});
+        cpBizSubmit('fin-pay',()=>{cpAdminGuard();var amount=cpCostMoney('fp-amount'),desc=cpBizText('fp-desc');if(!amount||!desc)throw Error('Informe descrição e valor.');DB.finEntries.push({id:cpBizId(),kind:'pagar',category:cpBizText('fp-kind'),supplier:cpBizText('fp-supplier'),work:cpBizText('fp-work'),desc,amount,due:cpAdminDate('fp-due'),cashId:null});save();cpFinFilterQuote=null;cpAdmin();});
+        var clear=document.getElementById('fin-clear');if(clear)clear.onclick=()=>{cpFinFilterQuote=null;cpAdmin();};
+        app.querySelectorAll('[data-fin-settle],[data-fin-cancel],[data-fin-reverse]').forEach(b=>b.onclick=()=>{try{cpAdminGuard();var e=DB.finEntries.find(e=>e.id===(b.dataset.finSettle||b.dataset.finCancel||b.dataset.finReverse));if(!e||e.cancelled)return;
+          if(b.dataset.finSettle){if(e.cashId||DB.cash.some(x=>x.finId===e.id))throw Error('Baixa já registrada.');if(!confirm('Confirma o '+(e.kind==='receber'?'recebimento':'pagamento')+' efetivo de '+fmtBRL(e.amount)+' hoje? Não registre novamente no caixa manual.'))return;var id=DB.nextCash++;DB.cash.push({id,kind:e.kind==='receber'?'entrada':'saida',description:e.desc,amountCents:e.amount,date:todayISO(),quoteId:e.quoteId||null,finId:e.id});e.cashId=id;}
+          else if(b.dataset.finReverse){if(!e.cashId||!confirm('Estornar a baixa e remover seu lançamento vinculado do caixa?'))return;DB.cash=DB.cash.filter(x=>!(x.id===e.cashId&&x.finId===e.id));e.cashId=null;}
+          else {if(e.cashId||e.quoteId!=null||!confirm('Cancelar esta conta pendente?'))return;e.cancelled=true;}
+          save();cpAdmin();}catch(err){alert(err.message);}});
+      }
+      function cpManagedQuote(q){
+        var entries=DB.finEntries.filter(e=>e.quoteId===q.id&&!e.cancelled),paid=entries.filter(e=>e.cashId).reduce((a,e)=>a+e.amount,0);
+        app.innerHTML='<button id="mq-back" class="pill">Voltar</button><h2>'+esc(q.clientName)+'</h2><p>'+esc(q.title)+' · '+fmtBRL(q.totalCents)+'</p><p>Recebido: '+fmtBRL(paid)+' · Pendente: '+fmtBRL(q.totalCents-paid)+'</p><p class="dim">Orçamento com plano financeiro ativo. Alteração de preço, exclusão e recebimento integral ficam bloqueados para proteger as parcelas. Use Financeiro para baixas e estornos.</p>'+entries.map(e=>'<p>'+esc(e.desc)+' · '+esc(e.due)+' · '+fmtBRL(e.amount)+' · '+(e.cashId?'Recebida':'Pendente')+'</p>').join('')+'<button class="btn-accent" id="mq-fin">Abrir parcelas</button><p><button class="pill" id="mq-done">'+(q.serviceDone?'Reabrir serviço':'Marcar serviço concluído')+'</button></p><button class="pill" id="mq-wa">Compartilhar orçamento</button>';
+        document.getElementById('mq-back').onclick=()=>{ui.view={kind:'list'};ui.recvDetailId=null;ui.recvEditId=null;setTab('quotes');};document.getElementById('mq-fin').onclick=()=>{cpAdminMode='finance';cpFinFilterQuote=q.id;setTab('admin');};document.getElementById('mq-done').onclick=()=>{try{cpAdminGuard();q.serviceDone=!q.serviceDone;q.updatedAt=Date.now();save();cpManagedQuote(q);}catch(e){alert(e.message);}};document.getElementById('mq-wa').onclick=()=>window.open('https://wa.me/?text='+encodeURIComponent(buildWhatsAppText(q)),'_blank','noopener,noreferrer');
+      }
+      document.getElementById('cloudAdmin').onclick=()=>{if(cpBizReady()){cpAdminMode='clients';cpFinFilterQuote=null;setTab('admin');}};
+
+      // CPVIDROS V3.9: equipe e setores
       var cloudRole=null, teamTimer=null, teamChecking=false, teamSerial=0, teamBusy=false;
       var sectorNames={comercial:'Comercial',producao:'Produção',instalacao:'Instalação'};
       var roleNames={owner:'Proprietário',admin:'Administrador',member:'Funcionário'};
@@ -2898,7 +2963,7 @@
         if(!Array.isArray(state.quotes)||!Array.isArray(state.cash))throw new Error('Formato de dados incompatível.');
         if(!Array.isArray(state.products))state.products=[];
         if(!Array.isArray(state.projects))state.projects=[];
-        ['stockItems','stockMoves','suppliers','temperaOrders','profiles','productionOrders','cutScraps','scrapHistory','techModels','techCalculations','costEstimates'].forEach(k=>{if(!Array.isArray(state[k]))state[k]=[];});
+        ['stockItems','stockMoves','suppliers','temperaOrders','profiles','productionOrders','cutScraps','scrapHistory','techModels','techCalculations','costEstimates','clients','works','agenda','finEntries'].forEach(k=>{if(!Array.isArray(state[k]))state[k]=[];});
         if(typeof state.pixKey!=='string')state.pixKey='';
         function nextId(list){return list.reduce(function(m,v){return Math.max(m,Number(v.id)||0);},0)+1;}
         ['Quote','Cash','Product','Project'].forEach(function(k){var field=k==='Cash'?'cash':k.toLowerCase()+'s';state['next'+k]=Math.max(Number(state['next'+k])||1,nextId(state[field]));});
