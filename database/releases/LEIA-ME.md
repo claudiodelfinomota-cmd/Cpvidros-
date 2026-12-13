@@ -1,0 +1,2 @@
+# Candidato de correção HTTP 409
+Escopo: apenas as duas RPCs de recuperação. O script verifica previamente a equivalência dos corpos e a configuração de segurança; aborta a transação se divergirem. Não instala o dispatcher V5.3.1, não altera tabelas, não contém dados comerciais. Não mesclar nem executar em produção sem autorização e validação de pré-requisitos. O rollback é exclusivo para a alteração pontual e reintroduz o comportamento anterior de conflito. Os testes Auth locais executam a sequência aplicação, reversão, reaplicação e regressão HTTP.

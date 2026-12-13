@@ -22,8 +22,17 @@ set +a
 [[ "$DB_URL" == "postgresql://postgres:postgres@127.0.0.1:54322/postgres" || "$DB_URL" == "postgresql://postgres:postgres@localhost:54322/postgres" ]] || exit 3
 psql "$DB_URL" -X -v ON_ERROR_STOP=1 < "$repo/database/lab/v53_auth_fixture.sql"
 for f in v53_recovery_guard v53_critical_backups v53_selective_recovery v53_quote_recovery v53_legacy_recovery_compat; do
- psql "$DB_URL" -X -v ON_ERROR_STOP=1 < "$repo/database/$f.sql"
+ if [[ "$f" == "v53_recovery_guard" || "$f" == "v53_selective_recovery" ]]; then
+  sed 's/PT409/40001/g' "$repo/database/$f.sql" | psql "$DB_URL" -X -v ON_ERROR_STOP=1
+ else
+  psql "$DB_URL" -X -v ON_ERROR_STOP=1 < "$repo/database/$f.sql"
+ fi
 done
+# Aplica/reverte/reaplica SOMENTE no Supabase descartavel.
+psql "$DB_URL" -X -v ON_ERROR_STOP=1 < "$repo/database/releases/v531_conflict_http409.sql"
+psql "$DB_URL" -X -v ON_ERROR_STOP=1 < "$repo/database/releases/v531_conflict_http409_rollback.sql"
+psql "$DB_URL" -X -v ON_ERROR_STOP=1 < "$repo/database/releases/v531_conflict_http409.sql"
+echo "Patch pontual, reversao e reaplicacao executados no laboratorio."
 psql "$DB_URL" -X -v ON_ERROR_STOP=1 < "$repo/database/lab/v53_auth_sectors.sql"
 psql "$DB_URL" -X -v ON_ERROR_STOP=1 -c "notify pgrst, 'reload schema';"
 python3 "$repo/database/lab/v53_auth_http.py"
