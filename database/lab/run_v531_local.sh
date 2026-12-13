@@ -41,3 +41,25 @@ cat "$tmp/a" "$tmp/b"
 grep -q 'Revisao alterada; sincronize' "$tmp/a" "$tmp/b"
 [[ "$(psql_lab -Atc "select (payload->'stockItems'->0->>'balance')='1000' and jsonb_array_length(payload->'stockMoves')=1 from public.cpvidros_app_state")" == t ]]
 echo "Concorrência local aprovada; container será removido."
+
+# Regressao V5.3: executa os SQL originais e exige todas as linhas true.
+check_cases(){
+ local file="$1" count="$2" output
+ output=$(psql_lab -qAt -F '|' < "$file")
+ printf '%s\n' "$output"
+ printf '%s\n' "$output" | awk -F '|' -v expected="$count" '$NF!="t"{bad=1} END{exit (bad || NR!=expected)}'
+ echo "$file: $count/$count"
+}
+psql_lab < database/lab/v53_recovery_fixture.sql
+psql_lab < database/v53_recovery_guard.sql
+check_cases database/v53_recovery_guard_test.sql 14
+psql_lab < database/v53_critical_backups.sql
+check_cases database/v53_critical_backups_test.sql 11
+psql_lab < database/v53_selective_recovery.sql
+check_cases database/v53_selective_recovery_test.sql 14
+psql_lab < database/v53_quote_recovery.sql
+check_cases database/v53_quote_recovery_test.sql 18
+psql_lab < database/v53_legacy_recovery_compat.sql
+check_cases database/v53_legacy_recovery_compat_test.sql 5
+psql_lab < database/lab/v53_recovery_integration.sql
+echo "Regressao de recuperacao: 62/62 casos e integracao de arquivo/RLS aprovados."
