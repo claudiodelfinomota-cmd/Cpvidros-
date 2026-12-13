@@ -24,5 +24,6 @@ psql "$DB_URL" -X -v ON_ERROR_STOP=1 < "$repo/database/lab/v53_auth_fixture.sql"
 for f in v53_recovery_guard v53_critical_backups v53_selective_recovery v53_quote_recovery v53_legacy_recovery_compat; do
  psql "$DB_URL" -X -v ON_ERROR_STOP=1 < "$repo/database/$f.sql"
 done
+psql "$DB_URL" -X -v ON_ERROR_STOP=1 < "$repo/database/lab/v53_auth_sectors.sql"
 psql "$DB_URL" -X -v ON_ERROR_STOP=1 -c "notify pgrst, 'reload schema';"
 python3 "$repo/database/lab/v53_auth_http.py"

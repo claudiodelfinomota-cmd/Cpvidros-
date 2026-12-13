@@ -40,7 +40,7 @@ for role in ("owner","admin","employee","other","outsider"):
     users[role]=(uid,session["access_token"],session["refresh_token"])
 for role in ("owner","admin","employee","other"):
     org=org2 if role=="other" else org1
-    actual="owner" if role=="other" else role
+    actual="owner" if role=="other" else ("member" if role=="employee" else role)
     sql(f"insert into public.cpvidros_members values ('{org}','{users[role][0]}','{actual}')")
 for org,cid in ((org1,"c1"),(org2,"c2")):
     payload=json.dumps({"clients":[{"id":cid,"name":"Cliente ficticio "+cid,"phone":"123","email":"","doc":"","address":"","note":""}],"quotes":[],"products":[]})
@@ -77,7 +77,7 @@ rows("cpvidros_app_state","employee",[])
 code,data=rest("cpvidros_app_state","employee",{"select":"payload,updated_at","organization_id":"eq."+org1})
 check("Funcionario sem acesso direto ao payload mesmo com metadata owner",code==200 and data==[])
 code,data=rest("cpvidros_members","employee",{"select":"organization_id,user_id,role"})
-check("Funcionario conserva acesso ao proprio vinculo",code==200 and data==[{"organization_id":org1,"user_id":users["employee"][0],"role":"employee"}])
+check("Funcionario conserva acesso ao proprio vinculo",code==200 and data==[{"organization_id":org1,"user_id":users["employee"][0],"role":"member"}])
 code,data=rest("cpvidros_members","employee",{"user_id":"eq."+users["employee"][0]},"PATCH",{"role":"owner"},prefer="return=representation")
 check("Funcionario nao pode promover seu proprio vinculo",code in (401,403))
 for role,org in (("employee",org1),("outsider",org1),("other",org1),("owner",org2)):
@@ -109,10 +109,53 @@ check("Conflitos preservam dados e revisao",code==200 and after[0]["payload"]==r
 code,_=rest("cpvidros_critical_backups","owner",{"id":"eq."+backups[0]["id"]},"DELETE")
 check("Backup imutavel para owner",code in (401,403))
 # A mudança de papel precisa valer mesmo para um JWT já emitido.
-sql(f"update public.cpvidros_members set role='employee' where organization_id='{org1}' and user_id='{users['admin'][0]}'")
+sql(f"update public.cpvidros_members set role='member' where organization_id='{org1}' and user_id='{users['admin'][0]}'")
 rows("cpvidros_app_state","admin",[])
 code,data=rest("cpvidros_members","admin",{"select":"role"})
-check("Rebaixamento imediato sem renovar JWT",code==200 and data==[{"role":"employee"}])
+check("Rebaixamento imediato sem renovar JWT",code==200 and data==[{"role":"member"}])
 sql(f"delete from public.cpvidros_members where organization_id='{org1}' and user_id='{users['admin'][0]}'")
 rows("cpvidros_app_state","admin",[])
 print(f"AUTH E RLS LOCAL: {n}/{n} verificacoes aprovadas")
+
+# A fixture dos setores e uma proposta; reproduz os campos do aplicativo.
+sql(f"insert into public.cpvidros_sector_access values ('{org1}','{users['employee'][0]}','producao')")
+tasks={}
+for sector in ("comercial","producao","instalacao"):
+    code,data=rest("cpvidros_sector_tasks","owner",method="POST",body={"organization_id":org1,"sector":sector,"title":"Ficticio "+sector,"description":"Medida de teste","due_date":None},prefer="return=representation")
+    check("Owner cria tarefa "+sector,code==201 and len(data)==1)
+    tasks[sector]=data[0]["id"]
+code,data=rest("cpvidros_sector_tasks","other",method="POST",body={"organization_id":org2,"sector":"producao","title":"Outra empresa"},prefer="return=representation")
+check("Tarefa empresa externa criada",code==201 and len(data)==1)
+other_task=data[0]["id"]
+code,data=rest("cpvidros_sector_tasks","employee",{"select":"id,sector,cpvidros_sector_updates(actor_id,status,note,created_at)"})
+check("Funcionario ve apenas setor autorizado",code==200 and len(data)==1 and data[0]["id"]==tasks["producao"])
+code,data=rest("cpvidros_sector_access","employee",{"select":"sector"})
+check("Funcionario consulta propria permissao de setor",code==200 and data==[{"sector":"producao"}])
+code,data=rest("cpvidros_sector_tasks","outsider")
+check("Nao membro nao ve tarefas",code==200 and data==[])
+code,data=rest("cpvidros_sector_tasks","other")
+check("Outra empresa nao ve tarefas locais",code==200 and [x["id"] for x in data]==[other_task])
+code,_=rest("cpvidros_sector_tasks","employee",method="POST",body={"organization_id":org1,"sector":"producao","title":"Indevida"})
+check("Funcionario nao cria tarefa",code in (401,403))
+for tid,label in ((tasks["comercial"],"setor indevido"),(other_task,"empresa externa")):
+    code,_=rest("cpvidros_sector_updates","employee",method="POST",body={"task_id":tid,"status":"andamento","note":"indevida"})
+    check("Andamento bloqueado "+label,code in (401,403))
+code,data=rest("cpvidros_sector_updates","employee",method="POST",body={"task_id":tasks["producao"],"status":"andamento","note":"Teste"},prefer="return=representation")
+check("Andamento autorizado com ator real",code==201 and len(data)==1 and data[0]["actor_id"]==users["employee"][0])
+code,_=rest("cpvidros_sector_updates","employee",method="POST",body={"task_id":tasks["producao"],"actor_id":users["owner"][0],"status":"andamento","note":"indevida"})
+check("Ator falsificado bloqueado",code in (401,403))
+code,data=rest("cpvidros_sector_tasks","employee",{"id":"eq."+tasks["producao"]},"PATCH",{"closed":True},prefer="return=representation")
+check("Funcionario nao encerra tarefa",code in (401,403) or (code==200 and data==[]))
+code,data=rest("cpvidros_sector_tasks","owner",{"id":"eq."+tasks["producao"]},"PATCH",{"closed":True},prefer="return=representation")
+check("Owner encerra tarefa",code==200 and len(data)==1 and data[0]["closed"] is True)
+code,_=rest("cpvidros_sector_updates","employee",method="POST",body={"task_id":tasks["producao"],"status":"concluido","note":"indevida"})
+check("Tarefa encerrada bloqueia andamento",code in (401,403))
+sql(f"delete from public.cpvidros_sector_access where organization_id='{org1}' and user_id='{users['employee'][0]}'")
+code,data=rest("cpvidros_sector_tasks","employee")
+check("Revogacao setor vale no JWT anterior",code==200 and data==[])
+code,data=rest("cpvidros_sector_updates","employee")
+check("Historico protegido apos revogacao",code==200 and data==[])
+print(f"AUTH, RLS E SETORES LOCAL: {n}/{n} verificacoes aprovadas")
+# Realtime usa tokens reais e a politica restritiva. Nenhuma credencial vai ao log.
+subprocess.run(["node","--experimental-websocket",os.path.join(os.path.dirname(__file__),"v53_auth_realtime.js")],
+ input=json.dumps({"api":api,"anon":anon,"org1":org1,"org2":org2,"tokens":{k:users[k][1] for k in ("owner","employee","other","outsider")}}),text=True,check=True)
