@@ -3147,7 +3147,7 @@ function cpCrmWarranty(r,today){if(r.kind!=='garantia'||r.status!=='aberto')retu
           var combined=events.map(function(a){return {who:a.actor_id,action:({invite:'Autorização',edit:'Permissões alteradas',revoke:'Acesso revogado',cancel_invite:'Autorização cancelada',claim:'Conta ativada',task_create:'Tarefa criada',task_close:'Tarefa encerrada',task_reopen:'Tarefa reaberta'})[a.action]||a.action,subject:a.subject,date:a.occurred_at};}).concat(writes.map(function(a){return {who:a.actor_id,action:'Dados comerciais '+a.operation,subject:'',date:a.occurred_at};})).sort(function(a,b){return String(b.date).localeCompare(String(a.date));}).slice(0,50);
           html+='<h3>Histórico administrativo</h3>'+(combined.length?combined.map(function(a){return '<div class="card" style="padding:10px;margin:6px 0"><b>'+esc(a.action)+'</b><p class="dim">'+esc(byId[a.who]||a.who)+' · '+esc(teamDate(a.date))+'</p><p>'+esc(a.subject||'')+'</p></div>';}).join(''):'<p>Nenhum registro.</p>');
           html+='<h3>Backups online e recuperação</h3><p class="dim">Até 30 versões anteriores automáticas. Proprietário: confira diferenças antes de restaurar. Administrador: consulta e exportação.</p>'+(backups.length?backups.map(function(b,i){return '<div class="card row" style="padding:10px;margin:6px 0"><span class="grow">'+esc(teamDate(b.captured_at))+'</span><button class="pill" data-team-backup="'+i+'">Baixar</button>'+(owner?'<button class="pill" data-team-preview="'+i+'">Conferir / recuperar</button>':'')+'</div>';}).join(''):'<p>Nenhum backup anterior.</p>')+'<button id="team-refresh" class="pill">Atualizar painel</button>';
-          app.innerHTML=html;var editing=null;
+          app.innerHTML=html;var editing=null;if(owner)cpV53CriticalPanel(seq);
           function resetForm(){editing=null;document.getElementById('team-form').reset();document.getElementById('team-email').disabled=false;document.getElementById('team-sector-box').innerHTML=teamCheckboxes([]);document.getElementById('team-form-title').textContent='Autorizar funcionário';document.getElementById('team-reset').hidden=true;}
           async function manage(action,p){if(teamBusy)return;teamBusy=true;try{await teamRpc('cpvidros_team_manage',{p_org:cloudOrg,p_action:action,p_email:p.email||null,p_name:p.name||null,p_role:p.role||null,p_sectors:p.sectors||null,p_user:p.user_id||null});if(ui.tab==='team')teamPanel();}catch(e){alert(e.message);}finally{teamBusy=false;}}
           if(owner){
@@ -3163,6 +3163,17 @@ function cpCrmWarranty(r,today){if(r.kind!=='garantia'||r.status!=='aberto')retu
           document.getElementById('team-refresh').onclick=function(){if(confirm('Atualizar painel? Alterações não salvas serão descartadas.'))teamPanel();};
         }catch(e){if(seq===teamSerial&&ui.tab==='team'){app.innerHTML='<h2>Equipe</h2><p class="err">'+esc(e.message)+'</p><button id="team-retry" class="pill">Tentar novamente</button>';document.getElementById('team-retry').onclick=teamPanel;}}})();
       }
+      async function cpV53CriticalPanel(seq){
+ const host=document.createElement('section');host.className='card stack';host.style.padding='12px';host.innerHTML='<h3>Segurança · Lixeira de operações</h3><p class="dim">Cópias anteriores às remoções, fora do limite de 30 backups comuns. Exclusivo do proprietário. Exporte para conferência; a recuperação seletiva ainda está em validação.</p><div role="status">Consultando cópias críticas…</div>';app.appendChild(host);
+ const org=cloudOrg,user=cloudSession?.user.id,valid=()=>seq===teamSerial&&ui.tab==='team'&&cloudRole==='owner'&&cloudOrg===org&&cloudSession?.user.id===user&&host.isConnected;
+ const out=host.querySelector('[role="status"]');
+ try{
+ const rows=await cloudRequest(teamUrl('cpvidros_critical_backups')+'&select=id,captured_at,removed&order=captured_at.desc,id.desc&limit=50');
+ if(!valid())return;if(!Array.isArray(rows))throw Error('Resposta inválida.');
+ out.innerHTML=rows.length?'<p>Últimas '+rows.length+' cópias críticas.</p>'+rows.map((b,i)=>'<div class="card stack-sm" style="padding:10px;margin:6px 0"><b>'+esc(teamDate(b.captured_at))+'</b><p>'+esc(Object.entries(b.removed||{}).map(([k,n])=>k+': '+n).join(' · '))+'</p><button class="pill" data-critical-export="'+i+'">Baixar cópia anterior</button></div>').join(''):'<p>Nenhuma remoção arquivada desde a ativação.</p>';
+ out.querySelectorAll('[data-critical-export]').forEach(b=>b.onclick=async()=>{if(!valid())return;b.disabled=true;try{const row=rows[Number(b.dataset.criticalExport)],r=await cloudRequest(teamUrl('cpvidros_critical_backups')+'&id=eq.'+encodeURIComponent(row.id)+'&select=payload');if(!valid())return;if(!Array.isArray(r)||r.length!==1||!r[0].payload)throw Error('Cópia indisponível.');const url=URL.createObjectURL(new Blob([JSON.stringify(r[0].payload,null,2)],{type:'application/json'})),a=document.createElement('a');a.href=url;a.download='cpvidros-critico-'+row.id+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);}catch(e){if(valid())alert(e.message);}finally{b.disabled=false;}});
+ }catch(e){if(valid())out.textContent='Cópias críticas não verificadas: '+e.message;}
+}
       function sectorPanel(){
         var seq=++teamSerial;app.innerHTML='<h2>Setores e tarefas</h2><p>Carregando…</p>';
         (async function(){try{
