@@ -1,4 +1,4 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'"><title>CPVIDROS V5.0.2 — Laboratório isolado</title><style>*{box-sizing:border-box}body{margin:0;background:#f4f6fa;color:#16233c;font:16px/1.5 system-ui,sans-serif}main{max-width:760px;margin:auto;padding:16px}header,section{background:white;border:1px solid #d7dee9;border-radius:14px;padding:18px;margin-bottom:12px}h1{font-size:24px;margin:0}h2{font-size:19px}button{font:inherit;font-weight:700;background:#09254d;color:white;border:0;border-radius:10px;padding:12px 16px;margin:4px 0;min-height:44px}li{margin:8px 0;overflow-wrap:anywhere}.ok{color:#167748}.fail{color:#a62222}p{overflow-wrap:anywhere}a{color:#0b2a6b}@media print{button,a{display:none}body{background:white}}</style></head><body><main><header><h1>CPVIDROS V5.0.2</h1><h2>Laboratório de homologação isolado</h2><p>Dados 100% fictícios. As funções de cálculo são cópias da V5.0.1; não existe conexão com Supabase, credenciais, armazenamento local ou gravação de dados comerciais nesta página. Fechar ou atualizar descarta os resultados.</p><p><strong>Não é autorização para fabricar.</strong> Login, permissões reais, sincronização, impressão física, catálogo e restauração online ainda exigem homologação separada.</p><a href="/">Voltar ao aplicativo</a></header><section><button id="run">Executar 26 testes</button> <button id="print">Imprimir resultado</button><h2 id="summary" aria-live="polite">Nenhum teste executado.</h2><ol id="out"></ol></section></main><script>"use strict";
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'"><title>CPVIDROS V5.1.0 — Laboratório isolado</title><style>*{box-sizing:border-box}body{margin:0;background:#f4f6fa;color:#16233c;font:16px/1.5 system-ui,sans-serif}main{max-width:760px;margin:auto;padding:16px}header,section{background:white;border:1px solid #d7dee9;border-radius:14px;padding:18px;margin-bottom:12px}h1{font-size:24px;margin:0}h2{font-size:19px}button{font:inherit;font-weight:700;background:#09254d;color:white;border:0;border-radius:10px;padding:12px 16px;margin:4px 0;min-height:44px}li{margin:8px 0;overflow-wrap:anywhere}.ok{color:#167748}.fail{color:#a62222}p{overflow-wrap:anywhere}a{color:#0b2a6b}@media print{button,a{display:none}body{background:white}}</style></head><body><main><header><h1>CPVIDROS V5.1.0</h1><h2>Laboratório de homologação isolado</h2><p>Dados 100% fictícios. As funções de cálculo são cópias da V5.0.1; não existe conexão com Supabase, credenciais, armazenamento local ou gravação de dados comerciais nesta página. Fechar ou atualizar descarta os resultados.</p><p><strong>Não é autorização para fabricar.</strong> Login, permissões reais, sincronização, impressão física, catálogo e restauração online ainda exigem homologação separada.</p><a href="/">Voltar ao aplicativo</a></header><section><button id="run">Executar 48 testes</button> <button id="print">Imprimir resultado</button><h2 id="summary" aria-live="polite">Nenhum teste executado.</h2><ol id="out"></ol></section></main><script>"use strict";
 function cpCutPlan(pieces,bar,kerf,min){
   if(!Number.isFinite(bar)||bar<=0||!Number.isFinite(kerf)||kerf<0||!Number.isFinite(min)||min<0||min>bar)throw Error("Medidas inválidas.");
   const scale=10;
@@ -111,7 +111,7 @@ function cloudNormalize(data){
         var state=Object.assign({quotes:[],cash:[],products:[],projects:[],nextProject:1,pixKey:'',nextQuote:1,nextItem:1,nextCash:1,nextProduct:1},data||{});
         if(!Array.isArray(state.quotes)||!Array.isArray(state.cash))throw new Error('Formato de dados incompatível.');
         if(!Array.isArray(state.products)||!Array.isArray(state.projects))throw Error('Produtos ou projetos inválidos.');
-        ['stockItems','stockMoves','suppliers','temperaOrders','profiles','productionOrders','cutScraps','scrapHistory','techModels','techCalculations','costEstimates','clients','works','agenda','finEntries','catalogRefs','glassProjects','presentations','workFlows','workshopLogs','workshopEquipment','salesGoals','workResults','deploymentChecks'].forEach(k=>{if(state[k]===undefined)state[k]=[];else if(!Array.isArray(state[k]))throw Error('Módulo inválido: '+k);});
+        ['stockItems','stockMoves','suppliers','temperaOrders','profiles','productionOrders','cutScraps','scrapHistory','techModels','techCalculations','costEstimates','clients','works','agenda','finEntries','catalogRefs','glassProjects','presentations','workFlows','workshopLogs','workshopEquipment','salesGoals','workResults','deploymentChecks','purchaseRequests','crmRecords'].forEach(k=>{if(state[k]===undefined)state[k]=[];else if(!Array.isArray(state[k]))throw Error('Módulo inválido: '+k);});
         if(typeof state.pixKey!=='string')state.pixKey='';
         function nextId(list){return list.reduce(function(m,v){return Math.max(m,Number(v.id)||0);},0)+1;}
         ['Quote','Cash','Product','Project'].forEach(function(k){var field=k==='Cash'?'cash':k.toLowerCase()+'s';state['next'+k]=Math.max(Number(state['next'+k])||1,nextId(state[field]));});
@@ -120,7 +120,7 @@ function cloudNormalize(data){
         return state;
       }
 function cpStateCheck(data,strict){
- const keys=['quotes','cash','products','projects','stockItems','stockMoves','suppliers','temperaOrders','profiles','productionOrders','cutScraps','scrapHistory','techModels','techCalculations','costEstimates','clients','works','agenda','finEntries','catalogRefs','glassProjects','presentations','workFlows','workshopLogs','workshopEquipment','salesGoals','workResults','deploymentChecks'];
+ const keys=['quotes','cash','products','projects','stockItems','stockMoves','suppliers','temperaOrders','profiles','productionOrders','cutScraps','scrapHistory','techModels','techCalculations','costEstimates','clients','works','agenda','finEntries','catalogRefs','glassProjects','presentations','workFlows','workshopLogs','workshopEquipment','salesGoals','workResults','deploymentChecks','purchaseRequests','crmRecords'];
  if(!data||typeof data!=='object'||Array.isArray(data))throw Error('Cópia inválida.');
  keys.forEach(k=>{if(!(k in data)){if(k==='quotes'||k==='cash'||strict)throw Error('Módulo ausente: '+k);return;}if(!Array.isArray(data[k]))throw Error('Módulo inválido: '+k);const seen=new Set();data[k].forEach(r=>{if(!r||typeof r!=='object'||Array.isArray(r))throw Error('Registro inválido: '+k);if(k!=='scrapHistory'){const id=r.id==null?'':String(r.id);if(!id||seen.has(id))throw Error('Identificação ausente ou duplicada: '+k);seen.add(id);}});});
  const money=v=>Number.isSafeInteger(v)&&v>=0;
@@ -128,6 +128,7 @@ function cpStateCheck(data,strict){
  data.cash.forEach(e=>{if(!money(e.amountCents)||!['entrada','saida'].includes(e.kind)||typeof e.date!=='string')throw Error('Caixa inválido.');});
  const fin=data.finEntries||[],linked=new Set();fin.forEach(e=>{if(!money(e.amount)||e.amount<=0||!['receber','pagar'].includes(e.kind)||typeof e.due!=='string')throw Error('Conta inválida.');if(e.quoteId!=null&&!data.quotes.some(q=>q.id===e.quoteId))throw Error('Conta sem orçamento.');if(e.cashId!=null){if(e.cancelled||linked.has(e.cashId)||!data.cash.some(x=>x.id===e.cashId&&x.finId===e.id&&x.amountCents===e.amount&&x.kind===(e.kind==='receber'?'entrada':'saida')))throw Error('Baixa financeira inconsistente.');linked.add(e.cashId);}});
  data.cash.filter(x=>x.finId).forEach(x=>{if(!fin.some(e=>e.id===x.finId&&e.cashId===x.id))throw Error('Caixa sem conta correspondente.');});
+ if(strict){const issues=cpIntegrationIssues(data);if(issues.length)throw Error(issues.join('; '));}
  return keys.map(k=>({key:k,count:(data[k]||[]).length}));
 }
 function cpV5SelfTest(){
@@ -153,6 +154,208 @@ function cpV5SelfTest(){
  run('Cópia corrompida',()=>rejects(()=>cpStateCheck({quotes:[],cash:[],stockItems:null},false)));
  return r;
 }
+function cpV503Canonical(value){
+ if(value===null||typeof value!=='object')return JSON.stringify(value);
+ if(Array.isArray(value))return '['+value.map(cpV503Canonical).join(',')+']';
+ return '{'+Object.keys(value).sort().map(k=>JSON.stringify(k)+':'+cpV503Canonical(value[k])).join(',')+'}';
+}
+function cpV503Compare(local,remote){
+ const a=cloudNormalize(JSON.parse(JSON.stringify(local))),b=cloudNormalize(JSON.parse(JSON.stringify(remote)));
+ const keys=Array.from(new Set([...Object.keys(a),...Object.keys(b)])).sort();
+ return keys.filter(k=>!Object.prototype.hasOwnProperty.call(a,k)||!Object.prototype.hasOwnProperty.call(b,k)||cpV503Canonical(a[k])!==cpV503Canonical(b[k]));
+}
+function cpIntegrationIssues(d){
+ const issues=[],add=(code)=>issues.push(code),purchases=d.purchaseRequests||[],moves=d.stockMoves||[],fin=d.finEntries||[],invoiceKeys=new Set(),receiptMoves=new Set(),invoiceEntries=new Set(),validQty=n=>Number.isSafeInteger(n)&&n>=0;
+ for(const p of purchases){
+  if(!validQty(p.qty)||!validQty(p.received)||p.qty<=0||p.received>p.qty||!['rascunho','enviado','recebido','cancelado'].includes(p.status)||(p.status==='recebido')!==(p.received===p.qty)||p.status==='rascunho'&&p.received!==0)add('Compra: quantidade ou situação inconsistente');
+  if(!(d.stockItems||[]).some(i=>i.id===p.item)||!(d.suppliers||[]).some(s=>s.id===p.supplier))add('Compra: material ou fornecedor ausente');
+  const receipts=Array.isArray(p.receipts)?p.receipts:[],invoices=Array.isArray(p.invoices)?p.invoices:[],refs=new Set();
+  if(receipts.reduce((n,r)=>n+r.qty,0)!==p.received)add('Compra: total recebido divergente');
+  for(const r of receipts){const ref=String(r.ref||'').trim().toUpperCase(),m=moves.find(m=>m.id===r.movementId);
+   if(!ref||refs.has(ref)||receiptMoves.has(r.movementId)||!validQty(r.qty)||!r.qty||!m||m.purchaseId!==p.id||m.item!==p.item||m.kind!=='entrada'||m.qty!==r.qty)add('Compra: recebimento ou movimento inconsistente');refs.add(ref);receiptMoves.add(r.movementId);}
+  if(invoices.filter(v=>!v.cancelled).reduce((n,v)=>n+v.qty,0)>p.received)add('Compra: faturamento acima do recebido');
+  for(const v of invoices){const key=p.supplier+'|'+String(v.doc||'').trim().toUpperCase(),a=fin.filter(e=>e.purchaseId===p.id&&e.invoiceId===v.id);
+   if(!v.cancelled&&invoiceKeys.has(key))add('Compra: nota duplicada');if(!v.cancelled)invoiceKeys.add(key);
+   if(!validQty(v.qty)||!v.qty||!validQty(v.total)||!v.total||!a.length||a.reduce((n,e)=>n+e.amount,0)!==v.total||!Array.isArray(v.entryIds)||v.entryIds.length!==a.length||new Set(v.entryIds).size!==a.length||a.some(e=>!v.entryIds.includes(e.id)||e.kind!=='pagar'||e.supplier!==p.supplier||!!e.cancelled!==!!v.cancelled))add('Compra: parcelas da nota divergentes');
+   for(const e of a){if(invoiceEntries.has(e.id))add('Compra: parcela duplicada');invoiceEntries.add(e.id);}
+  }
+ }
+ for(const m of moves)if(m.purchaseId&&!receiptMoves.has(m.id))add('Estoque: entrada de compra sem recebimento');
+ for(const e of fin)if((e.purchaseId||e.invoiceId)&&!invoiceEntries.has(e.id))add('Financeiro: parcela de compra sem nota');
+ for(const r of d.crmRecords||[])if(!(d.clients||[]).some(c=>c.id===r.client)||r.work&&!(d.works||[]).some(w=>w.id===r.work&&w.client===r.client))add('Pós-venda: vínculo de cliente ou obra divergente');
+ return [...new Set(issues)];
+}
+function cpPieceCodeCounts(orders){const counts=new Map();for(const o of orders)for(const p of cpPieceLabels(o))counts.set(p.code,(counts.get(p.code)||0)+1);return counts;}
+function cpPieceLabels(o){
+ const out=[],ids=new Set();
+ for(const b of o.batches||[]){
+  if(!b.id||typeof b.id!=='string'||ids.has(b.id))throw Error('Lote sem identificação única.');
+  ids.add(b.id);const short=b.id.replace(/-/g,'').slice(0,10).toUpperCase();
+  if(!/^[A-Z0-9]{10}$/.test(short))throw Error('Identificador de lote incompatível com etiqueta.');
+  let n=0;
+  for(const bin of b.plan.bins)for(const length of bin.pieces){
+   n++;if(n>9999||!Number.isFinite(length)||length<=0)throw Error('Peça inválida.');
+   out.push({key:b.id+':'+n,code:'P:'+short+':'+String(n).padStart(4,'0'),batch:b.id,index:n,length,label:b.label,machining:b.machining});
+  }
+ }
+ return out;
+}
+function cpPieceNext(state,action){
+ const stages=['cortada','usinada','separada','montada','conferida'];
+ if(!stages.includes(state))throw Error('Etapa inválida.');
+ if(action==='retrabalho')return 'cortada';
+ const i=stages.indexOf(state);
+ if(i===stages.length-1||action!==stages[i+1])throw Error('Avance uma etapa por vez.');
+ return action;
+}
+function cpPieceState(order,key,logs){
+ let state='cortada',history=[];
+ for(const e of logs)if(e.kind==='peca'&&e.order===order&&e.pieceKey===key){
+  if(e.from!==state||e.to!==cpPieceNext(state,e.action))throw Error('Histórico de peça inconsistente.');
+  state=e.to;history.push(e);
+ }
+ return {state,history};
+}
+function cpPieceComplete(o,logs){return cpPieceLabels(o).every(p=>cpPieceState(o.id,p.key,logs).state==='conferida');}
+function cpPieceFind(orders,code){
+ const found=[];for(const o of orders)for(const p of cpPieceLabels(o))if(p.code===code)found.push({order:o.id,key:p.key});
+ if(found.length!==1)throw Error('Código não localizado ou duplicado; confira a identificação completa.');
+ return found[0];
+}
+function cpReleaseSnapshot(o,t,profiles,items,refs,quotes){
+ if(!o||!t||o.techId!==t.id||!Array.isArray(o.technical)||!o.technical.length||o.quoteId!==t.quoteId)throw Error('Vincule uma ficha técnica compatível.');
+ if(o.quoteId!=null&&!quotes.some(q=>q.id===o.quoteId&&q.status==='aprovado'))throw Error('Orçamento vinculado não está aprovado.');
+ cpCatalogReview(t.model,t.L,t.A);
+ const ref=refs.find(r=>r.id===t.model.review.ref);
+ if(!ref||!ref.edition||!ref.maker||!ref.url||!t.model.source)throw Error('Referência de catálogo incompleta.');
+ const result=cpTechCalculate(t.model,t.L,t.A,t.units,profiles,items);
+ if(cpV503Canonical(result)!==cpV503Canonical(t.result)||cpV503Canonical(result)!==cpV503Canonical(o.technical))throw Error('Ficha, perfis ou lista técnica divergentes.');
+ cpGroupRemaining(o.technical,o.batches||[]);
+ const used=profiles.filter(p=>result.some(r=>r.kind==='perfil'&&r.profile===p.id)).map(p=>({id:p.id,item:p.item,line:p.line,code:p.code,length:p.length,maker:p.maker,source:p.source,notes:p.notes})).sort((a,b)=>String(a.id).localeCompare(String(b.id)));
+ return cpV503Canonical(JSON.parse(JSON.stringify({order:o.id,quote:o.quoteId,tech:t.id,L:t.L,A:t.A,units:t.units,model:t.model,ref,result,profiles:used})));
+}
+function cpReleaseValid(r,s){return !!(r&&r.version===1&&r.snapshot===s&&typeof r.actor==='string'&&r.actor&&typeof r.date==='string'&&Number.isFinite(Date.parse(r.date))&&typeof r.reviewer==='string'&&r.reviewer.trim()&&typeof r.evidence==='string'&&r.evidence.trim()&&Array.isArray(r.checks)&&r.checks.length===6&&r.checks.every(x=>x===true));}
+function cpCatalogReview(m,L,A){if(!m||!m.review)throw Error('Modelo anterior sem faixa dimensional conferida. Cadastre novo modelo com referência e limites.');if(!m.review.ref||!m.review.reviewer||!m.review.page)throw Error('Conferência técnica incompleta.');cpReviewRange(L,A,m.review.minL,m.review.maxL,m.review.minA,m.review.maxA);}
+function cpTechCalculate(m,L,A,units,profiles,items){
+ if(!Number.isFinite(L)||!Number.isFinite(A)||L<=0||A<=0||L>30000||A>30000||!Number.isInteger(units)||units<1||units>100)throw Error('Dimensões ou quantidade inválidas.');
+ if(!m||!m.source||!m.confirmed||!Array.isArray(m.rows)||!m.rows.length||m.rows.length>50)throw Error('Modelo sem regras conferidas.');
+ let total=0;return m.rows.map(r=>{const qty=r.qty*units;if(!r.name||!Number.isInteger(r.qty)||r.qty<1||qty>1000||(total+=qty)>2000)throw Error('Quantidade inválida; limite de 2.000 peças.');
+ if(r.kind==='perfil'){const p=profiles.find(p=>p.id===r.ref),i=p&&items.find(i=>i.id===p.item&&i.type==='aluminio'&&i.unit==='barra');if(!p||!i)throw Error('Perfil indisponível: '+r.name);const length=cpTechFormula(r.f1,L,A);if(length>p.length)throw Error('Peça maior que a barra: '+r.name);return {kind:r.kind,name:r.name,qty,profile:p.id,item:i.id,label:p.code+' · '+i.name+' '+i.detail,length,note:r.note};}
+ if(r.kind==='vidro'){const w=cpTechFormula(r.f1,L,A),h=cpTechFormula(r.f2,L,A);if(w>10000||h>10000||![4,5,6,8,10,12,15,19].includes(r.thickness))throw Error('Vidro fora dos limites.');return {kind:r.kind,name:r.name,qty,w,h,thickness:r.thickness,area:w*h*qty/1000000,note:r.note};}
+ if(r.kind==='ferragem'){const i=items.find(i=>i.id===r.ref&&i.unit==='un');if(!i)throw Error('Material indisponível: '+r.name);return {kind:r.kind,name:r.name,qty,item:i.id,label:i.name+' '+i.detail,note:r.note};}throw Error('Tipo inválido.');});
+}
+function cpStockNext(current,amount,kind,unit){if(!Number.isSafeInteger(current)||current<0||!Number.isSafeInteger(amount)||amount<=0||!['entrada','saida'].includes(kind))throw Error('Movimento inválido.');if(['barra','un'].includes(unit)&&amount%1000!==0)throw Error('Use quantidade inteira para barras e unidades.');const n=current+(kind==='entrada'?amount:-amount);if(n<0)throw Error('Estoque insuficiente.');if(!Number.isSafeInteger(n)||n>1000000000000)throw Error('Saldo fora do limite.');return n;}
+function cpPurchaseNeed(orders,profiles,items,scraps,purchases){
+ const groups=new Map(),warnings=[],glass=[],hardware=new Map(),itemProfiles=new Map();
+ for(const o of orders.filter(o=>['planejada','producao'].includes(o.status))){
+  if(!Array.isArray(o.technical)){warnings.push(o.title+': sem ficha técnica.');continue;}
+  let rem;try{rem=cpGroupRemaining(o.technical,o.batches||[]);}catch(e){warnings.push(o.title+': '+e.message);continue;}
+  for(const r of rem){const p=profiles.find(p=>p.id===r.profile),i=p&&items.find(i=>i.id===p.item&&i.type==='aluminio'&&i.unit==='barra');if(!p||!i){warnings.push(o.title+': perfil indisponível.');continue;}let g=groups.get(p.id);if(!g){g={p,i,rows:[],orders:new Set()};groups.set(p.id,g);}g.rows.push(r);g.orders.add(o.title);if(!itemProfiles.has(i.id))itemProfiles.set(i.id,new Set());itemProfiles.get(i.id).add(p.id);}
+  for(const r of o.technical){if(r.kind==='vidro')glass.push({order:o.title,name:r.name,w:r.w,h:r.h,qty:r.qty,thickness:r.thickness});if(r.kind==='ferragem'){const i=items.find(i=>i.id===r.item&&i.unit==='un');if(!i||!Number.isSafeInteger(r.qty)||r.qty<=0){warnings.push(o.title+': ferragem indisponível.');continue;}const g=hardware.get(i.id)||{item:i,qty:0,orders:new Set()};g.qty+=r.qty;g.orders.add(o.title);hardware.set(i.id,g);}}
+ }
+ const incoming=id=>purchases.filter(p=>p.item===id&&p.status==='enviado').reduce((n,p)=>n+p.qty-p.received,0);
+ const aluminum=[];
+ for(const g of groups.values()){
+  try{if(itemProfiles.get(g.i.id).size!==1||profiles.filter(p=>p.item===g.i.id).length!==1)throw Error('Mais de um perfil vinculado ao mesmo material; confira o cadastro para não contar estoque duas vezes.');
+   if(!Number.isSafeInteger(g.i.balance)||g.i.balance<0||g.i.balance%1000)throw Error('Saldo de barras inválido.');
+   const count=g.rows.reduce((n,r)=>n+r.qty,0);if(count>2000)throw Error('Mais de 2.000 peças; separe o planejamento.');
+   const pieces=g.rows.flatMap(r=>Array(r.qty).fill(r.length)),plan=cpProdPlan(pieces,g.p.length,3.2,300,scraps.filter(s=>s.profile===g.p.id),g.i.balance/1000),open=incoming(g.i.id)/1000;
+   aluminum.push({item:g.i,profile:g.p.code,orders:[...g.orders],pieces:count,bars:plan.bars,scraps:plan.scraps,missing:plan.shortage,incoming:open,buy:Math.max(0,plan.shortage-open)});
+  }catch(e){warnings.push(g.p.code+': '+e.message);}
+ }
+ return {aluminum,hardware:[...hardware.values()].map(g=>({...g,orders:[...g.orders],balance:g.item.balance/1000})),glass,warnings};
+}
+function cpPurchaseReceipt(p,item,qty,ref){
+ if(!p||p.status!=='enviado'||!item||p.item!==item.id||!Number.isSafeInteger(p.qty)||!Number.isSafeInteger(p.received)||p.received<0||p.received>=p.qty||!Number.isSafeInteger(qty)||qty<=0||qty>p.qty-p.received||typeof ref!=='string'||!ref.trim())throw Error('Recebimento inválido ou superior ao saldo do pedido.');
+ const reference=ref.trim().toUpperCase();
+ if((p.receipts||[]).some(r=>r.ref.toUpperCase()===reference))throw Error('Documento de recebimento já registrado neste pedido.');
+ const balance=cpStockNext(item.balance,qty,'entrada',item.unit),received=p.received+qty;
+ return {balance,received,status:received===p.qty?'recebido':'enviado',reference};
+}
+function cpBuyInvoicePlan(p,purchases,entries,doc,qty,total,count,first,work){
+ if(!p||p.status==='rascunho'||!Number.isSafeInteger(p.received)||p.received<=0)throw Error('Registre o recebimento físico primeiro.');
+ doc=String(doc||'').trim().toUpperCase().replace(/\s+/g,' ');
+ if(!doc||doc.length>100)throw Error('Informe número e série ou chave da nota fiscal.');
+ const active=(p.invoices||[]).filter(x=>!x.cancelled);
+ if(!Number.isSafeInteger(qty)||qty<=0||qty>p.received-active.reduce((n,x)=>n+x.qty,0))throw Error('Quantidade faturada supera o recebimento ainda não faturado.');
+ if(purchases.some(x=>x.supplier===p.supplier&&(x.invoices||[]).some(v=>!v.cancelled&&v.doc===doc)))throw Error('Documento já registrado para este fornecedor. Não duplique a nota.');
+ if(!Number.isSafeInteger(total)||total<=0||total>100000000000)throw Error('Valor inválido.');
+ const rows=cpFinSplit(total,count,first);
+ return {doc,qty,total,work:work||'',rows};
+}
+function cpBuyInvoiceCancel(p,v,entries){
+ if(!p||!v||v.cancelled)throw Error('Nota indisponível.');
+ const a=entries.filter(e=>e.purchaseId===p.id&&e.invoiceId===v.id);
+ if(!a.length||a.some(e=>e.cancelled||e.cashId!=null)||a.reduce((n,e)=>n+e.amount,0)!==v.total)throw Error('Parcelas divergentes ou já pagas. Estorne as baixas antes de cancelar.');
+ return a;
+}
+function cpCashForecast(entries,today){
+ const months=new Map();let overdueIn=0,overdueOut=0;
+ for(const e of entries){if(e.cancelled||e.cashId!=null)continue;if(!['receber','pagar'].includes(e.kind)||!Number.isSafeInteger(e.amount)||e.amount<=0||typeof e.due!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(e.due))throw Error('Conta pendente inválida.');
+ const income=e.kind==='receber';if(e.due<today){if(income)overdueIn+=e.amount;else overdueOut+=e.amount;continue;}
+ const k=e.due.slice(0,7),r=months.get(k)||{month:k,income:0,out:0};r[income?'income':'out']+=e.amount;months.set(k,r);}
+ return {overdueIn,overdueOut,months:[...months.values()].sort((a,b)=>a.month.localeCompare(b.month))};
+}
+function cpWorkExpense(entries,work){
+ const rows=entries.filter(e=>e.kind==='pagar'&&!e.cancelled&&e.work===work);
+ return {committed:rows.reduce((n,e)=>n+e.amount,0),paid:rows.filter(e=>e.cashId!=null).reduce((n,e)=>n+e.amount,0),pending:rows.filter(e=>e.cashId==null).reduce((n,e)=>n+e.amount,0)};
+}
+function cpExecutivePeriod(db,period){
+ if(!/^\d{4}(?:-(?:0[1-9]|1[0-2]))?$/.test(period))throw Error('Período inválido.');
+ const inPeriod=d=>cpManagerMonth(d).startsWith(period),sum=(a,k)=>a.reduce((n,x)=>n+(Number.isSafeInteger(x[k])&&x[k]>=0?x[k]:0),0);
+ const quotes=db.quotes||[],cash=db.cash||[],approved=quotes.filter(q=>q.status==='aprovado'&&inPeriod(q.approvedAt)),created=quotes.filter(q=>inPeriod(q.createdAt)),cashPeriod=cash.filter(e=>inPeriod(e.date)),ranking=new Map();
+ for(const q of approved)for(const it of q.items||[]){const key=productKey(it.description);if(!key||!Number.isSafeInteger(it.quantity)||it.quantity<=0)continue;const gross=itemLineTotal(it);if(!Number.isSafeInteger(gross)||gross<0)continue;const r=ranking.get(key)||{name:String(it.description).trim(),qty:0,gross:0};r.qty+=it.quantity;r.gross+=gross;ranking.set(key,r);}
+ const results=[],workCounts=new Map(),quoteCounts=new Map();
+ for(const r of db.workResults||[])workCounts.set(r.workId,(workCounts.get(r.workId)||0)+1);
+ for(const w of db.works||[])if(w.quoteId!=null)quoteCounts.set(w.quoteId,(quoteCounts.get(w.quoteId)||0)+1);
+ let stale=0;
+ for(const r of db.workResults||[]){if(!inPeriod(r.date))continue;const w=(db.works||[]).find(w=>w.id===r.workId),q=w&&quotes.find(q=>q.id===w.quoteId);
+ if(!w||!q||w.status!=='concluida'||q.status!=='aprovado'||quoteCounts.get(q.id)!==1||workCounts.get(w.id)!==1||q.totalCents!==r.revenue||q.updatedAt!==r.quoteUpdatedAt||!Number.isSafeInteger(r.cost)||r.cost<0||!Number.isSafeInteger(r.revenue)||r.revenue<=0){stale++;continue;}
+ results.push({work:w.title,revenue:r.revenue,cost:r.cost,profit:r.revenue-r.cost});}
+ let batches=0,pieces=0,bars=0;
+ for(const o of db.productionOrders||[])for(const b of o.batches||[])if(inPeriod(b.date)){batches++;bars+=b.plan.bars;for(const bin of b.plan.bins)pieces+=bin.pieces.length;}
+ const income=sum(cashPeriod.filter(e=>e.kind==='entrada'),'amountCents'),out=sum(cashPeriod.filter(e=>e.kind==='saida'),'amountCents'),revenue=sum(results,'revenue'),cost=sum(results,'cost');
+ return {created:created.length,approved:approved.length,sales:sum(approved,'totalCents'),income,out,net:income-out,undated:quotes.filter(q=>q.status==='aprovado'&&!cpManagerMonth(q.approvedAt)).length,batches,pieces,bars,ranking:[...ranking.values()].sort((a,b)=>b.qty-a.qty||b.gross-a.gross||a.name.localeCompare(b.name)),results,stale,revenue,cost,profit:revenue-cost,margin:revenue?(revenue-cost)/revenue*100:null};
+}
+function cpExecutivePending(db,today){
+ const orders=(db.productionOrders||[]).filter(o=>['planejada','producao'].includes(o.status)),purchases=(db.purchaseRequests||[]).filter(p=>p.status==='enviado'&&p.received<p.qty),tempera=(db.temperaOrders||[]).filter(o=>!['recebido','cancelado'].includes(o.status));
+ const due=(db.finEntries||[]).filter(e=>!e.cancelled&&e.cashId==null&&e.due>=today),end=new Date(today+'T12:00:00Z');end.setUTCDate(end.getUTCDate()+7);const limit=end.toISOString().slice(0,10);
+ return {orders:orders.length,purchases:purchases.length,tempera:tempera.length,stock:(db.stockItems||[]).filter(i=>i.balance<=i.min).length,lateWorks:(db.works||[]).filter(w=>!['concluida','cancelada'].includes(w.status)&&w.due&&w.due<today).length,nextPay:due.filter(e=>e.kind==='pagar'&&e.due<=limit).reduce((n,e)=>n+e.amount,0),nextReceive:due.filter(e=>e.kind==='receber'&&e.due<=limit).reduce((n,e)=>n+e.amount,0)};
+}
+function productKey(name) {
+        return String(name == null ? "" : name).trim().replace(/\s+/g, " ").toLowerCase();
+      }
+function areaM2(w, h) {
+        if (w == null || h == null) return null;
+        return (w * h) / 1000000;
+      }
+function itemLineTotal(it) {
+        if (it.priceMode === "m2") {
+          var area = areaM2(it.widthMm, it.heightMm);
+          if (area == null) return 0;
+          return Math.round(area * it.unitPriceCents) * it.quantity;
+        }
+        return it.quantity * it.unitPriceCents;
+      }
+function cpCrmPhone(raw){const n=String(raw||'').replace(/\D/g,'');if(/^[1-9]\d{9,10}$/.test(n))return '55'+n;if(/^55[1-9]\d{9,10}$/.test(n))return n;return '';}
+function cpCrmQuotes(client,quotes,works){
+ if(!client)return [];
+ const linked=new Set(works.filter(w=>w.client===client.id&&w.quoteId!=null).map(w=>w.quoteId)),phone=cpCrmPhone(client.phone);
+ return quotes.filter(q=>{const owners=works.filter(w=>w.quoteId===q.id&&w.client);if(owners.some(w=>w.client!==client.id))return false;return linked.has(q.id)||(phone&&cpCrmPhone(q.clientPhone)===phone&&productKey(q.clientName)===productKey(client.name));});
+}
+function cpCrmDate(s){return typeof s==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(s)&&Number.isFinite(Date.parse(s))&&new Date(s+'T12:00:00Z').toISOString().slice(0,10)===s;}
+function cpCrmValidate(r,clients,works,quotes){
+ const c=clients.find(c=>c.id===r.client);if(!c||!['contato','garantia','assistencia'].includes(r.kind)||!String(r.title||'').trim()||!String(r.note||'').trim())throw Error('Informe cliente, assunto e registro.');
+ if(r.due&&!cpCrmDate(r.due))throw Error('Data de retorno inválida.');
+ const w=r.work?works.find(w=>w.id===r.work&&w.client===c.id):null;
+ if(r.work&&!w)throw Error('Obra não pertence ao cliente.');
+ if(r.quote!=null&&!cpCrmQuotes(c,quotes,works).some(q=>q.id===r.quote))throw Error('Orçamento não associado ao cliente.');
+ if(r.quote!=null&&w&&w.quoteId!=null&&w.quoteId!==r.quote)throw Error('Orçamento não corresponde à obra.');
+ if(r.kind==='garantia'&&(!w||w.status!=='concluida'||!cpCrmDate(r.start)||!cpCrmDate(r.end)||r.end<r.start))throw Error('Informe obra concluída e datas válidas da garantia comercial.');
+ return true;
+}
+function cpCrmPending(records,today){return records.filter(r=>r.status==='aberto'&&r.kind!=='garantia'&&r.due&&r.due<=today);}
+function cpCrmWarranty(r,today){if(r.kind!=='garantia'||r.status!=='aberto')return 'Arquivada';return today<r.start?'Futura':today>r.end?'Prazo comercial encerrado':'Vigente no prazo cadastrado';}
 function cpLabRun(){
  const results=cpV5SelfTest();
  const run=(name,fn)=>{try{results.push({name,ok:!!fn()});}catch(e){results.push({name,ok:false,error:e.message});}};
@@ -166,6 +369,33 @@ function cpLabRun(){
  run('Baixa financeira e vínculo da parcela',()=>{const d=demo();d.finEntries.push({id:1,kind:'receber',amount:50000,due:'2026-01-31',quoteId:1,cashId:1});d.cash.push({id:1,kind:'entrada',amountCents:50000,date:'2026-01-31',finId:1});return cpStateCheck(d,true).length>0&&cpFinSummary(d.finEntries,'2026-02-01').received===50000;});
  run('Detecção de baixa duplicada',()=>{const d=demo();d.finEntries.push({id:1,kind:'receber',amount:50000,due:'2026-01-31',quoteId:1,cashId:1},{id:2,kind:'receber',amount:50000,due:'2026-02-28',quoteId:1,cashId:1});d.cash.push({id:1,kind:'entrada',amountCents:50000,date:'2026-01-31',finId:1});return rejects(()=>cpStateCheck(d,true));});
  run('Exportação e recuperação JSON em memória',()=>{const d=demo(),restored=cloudNormalize(JSON.parse(JSON.stringify(d)));return cpStateCheck(restored,true).find(x=>x.key==='quotes').count===1&&restored.quotes[0].totalCents===150000;});
+ run('Comparação integral ignora ordem de chaves',()=>cpV503Canonical({b:1,a:2})===cpV503Canonical({a:2,b:1}));
+ run('Diferença de valores na sincronização',()=>cpV503Compare(demo(),{...demo(),pixKey:'demo'}).includes('pixKey'));
+ const item={id:'i',type:'aluminio',unit:'barra',balance:1000},p={id:'p',item:'i',code:'DEMO',length:6000},o={id:'o',title:'Obra fictícia',status:'planejada',technical:[{kind:'perfil',profile:'p',length:3000,qty:2,name:'Perfil'}],batches:[]};
+ run('Compras consolidadas sem duplicar estoque',()=>cpPurchaseNeed([o,{...o,id:'o2'}],[p],[item],[],[]).aluminum[0].missing===3);
+ run('Compra com recebimento parcial',()=>cpPurchaseReceipt({item:'i',status:'enviado',qty:2000,received:0,receipts:[]},item,1000,'R1').received===1000);
+ run('Bloqueio de recebimento acima do pedido',()=>rejects(()=>cpPurchaseReceipt({item:'i',status:'enviado',qty:1000,received:0,receipts:[]},item,2000,'R1')));
+ const purchase={id:'p',supplier:'s',item:'i',received:1000,qty:2000,status:'enviado',receipts:[{qty:1000,ref:'R1',movementId:'m'}]};
+ run('Nota fiscal e parcelas',()=>cpBuyInvoicePlan(purchase,[purchase],[],'NF 1',1000,10001,3,'2026-01-31','').rows.reduce((s,x)=>s+x.amount,0)===10001);
+ const invoice={id:'n',doc:'NF 1',qty:1000,total:10000,entryIds:['e']},entry={id:'e',kind:'pagar',supplier:'s',purchaseId:'p',invoiceId:'n',amount:10000,due:'2026-02-01',cashId:null};
+ const data=cloudNormalize({quotes:[],cash:[],stockItems:[item],suppliers:[{id:'s'}],purchaseRequests:[{...purchase,invoices:[invoice]}],stockMoves:[{id:'m',purchaseId:'p',item:'i',kind:'entrada',qty:1000}],finEntries:[entry]});
+ run('Compra, estoque e financeiro vinculados',()=>cpIntegrationIssues(data).length===0&&cpStateCheck(data,true).length===30);
+ run('Backup com movimento de compra ausente é bloqueado',()=>rejects(()=>cpStateCheck({...data,stockMoves:[]},true)));
+ run('Backup com parcela de nota ausente é bloqueado',()=>rejects(()=>cpStateCheck({...data,finEntries:[]},true)));
+ run('Nota fiscal duplicada é bloqueada',()=>rejects(()=>cpBuyInvoicePlan(data.purchaseRequests[0],data.purchaseRequests,[],'nf 1',1000,10000,1,'2026-01-31','')));
+ run('Cancelamento de nota paga é bloqueado',()=>rejects(()=>cpBuyInvoiceCancel(purchase,invoice,[{...entry,cashId:1}])));
+ run('Previsão não inclui parcela paga',()=>cpCashForecast([entry,{...entry,cashId:1}],'2026-01-01').months[0].out===10000);
+ const op={id:'op',batches:[{id:'12345678-1234-4567-9999-123456789abc',plan:{bins:[{pieces:[1000,1000]}]}}]};
+ run('QR único por peça',()=>new Set(cpPieceLabels(op).map(x=>x.code)).size===2&&cpPieceLabels(op).every(x=>cpQrMatrix(x.code).length===21));
+ run('QR duplicado detectado',()=>cpPieceCodeCounts([op,{...op,id:'other'}]).get(cpPieceLabels(op)[0].code)===2);
+ run('Não permite pular usinagem',()=>rejects(()=>cpPieceNext('cortada','montada')));
+ run('Retrabalho reabre a conferência',()=>cpPieceNext('conferida','retrabalho')==='cortada');
+ run('Liberação técnica ausente bloqueada',()=>!cpReleaseValid(null,'demo'));
+ run('Liberação técnica desatualizada bloqueada',()=>!cpReleaseValid({version:1,snapshot:'old'},'new'));
+ run('Painel executivo não confunde venda e recebimento',()=>{const v=cpExecutivePeriod({quotes:[{id:1,status:'aprovado',approvedAt:'2026-01-01',totalCents:10000,items:[]}],cash:[{kind:'entrada',amountCents:2000,date:'2026-01-01'}]},'2026');return v.sales===10000&&v.income===2000;});
+ run('Retornos de clientes pendentes',()=>cpCrmPending([{kind:'contato',status:'aberto',due:'2026-01-01'},{kind:'contato',status:'concluido',due:'2026-01-01'}],'2026-01-01').length===1);
+ run('Garantia com datas inválidas bloqueada',()=>!cpCrmDate('2026-02-30'));
+ run('Vínculo de cliente inexistente detectado',()=>cpIntegrationIssues({...data,crmRecords:[{client:'inexistente'}]}).length>0);
  return results;
 }
 document.getElementById('run').onclick=()=>{const r=cpLabRun(),out=document.getElementById('out');out.replaceChildren();for(const x of r){const li=document.createElement('li');li.className=x.ok?'ok':'fail';li.textContent=(x.ok?'Aprovado: ':'Falhou: ')+x.name+(x.error?' — '+x.error:'');out.appendChild(li);}document.getElementById('summary').textContent=r.filter(x=>x.ok).length+' / '+r.length+' aprovados · '+new Date().toLocaleString('pt-BR');};document.getElementById('print').onclick=()=>window.print();</script></body></html>
