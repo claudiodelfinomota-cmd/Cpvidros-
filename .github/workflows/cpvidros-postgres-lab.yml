@@ -14,3 +14,6 @@ jobs:
           persist-credentials: false
       - name: SQL integrado, isolamento e concorrencia
         run: bash database/lab/run_v531_local.sh
+
+      - name: Verificar funcoes reais do aplicativo sem rede
+        run: node database/lab/v531_client_sync_test.js
