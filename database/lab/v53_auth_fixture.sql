@@ -22,3 +22,9 @@ create policy lab_state_write on public.cpvidros_app_state for update to authent
 create function private.lab_revision() returns trigger language plpgsql set search_path to '' as $$
 begin new.updated_at:=greatest(clock_timestamp(),old.updated_at+interval '1 microsecond');new.updated_by:=auth.uid();return new;end $$;
 create trigger lab_revision before update of payload on public.cpvidros_app_state for each row execute function private.lab_revision();
+
+-- Proposta de laboratório; não executar no banco comercial sem comparar policies/grants.
+-- A política restritiva impede que uma policy permissiva de membros libere todo o payload.
+create policy lab_state_admin_read on public.cpvidros_app_state
+ as restrictive for select to authenticated
+ using (private.cpvidros_is_admin(organization_id));

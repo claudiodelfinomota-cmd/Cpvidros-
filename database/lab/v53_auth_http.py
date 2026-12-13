@@ -55,8 +55,9 @@ def rows(table,role,expected):
 for attempt in range(15):
     if rest("cpvidros_app_state","owner")[0]==200: break
     time.sleep(1)
-for role in ("owner","admin","employee"):
+for role in ("owner","admin"):
     rows("cpvidros_app_state",role,[org1])
+rows("cpvidros_app_state","employee",[])
 rows("cpvidros_app_state","other",[org2])
 rows("cpvidros_app_state","outsider",[])
 for role,expected in (("owner",[org1]),("other",[org2]),("admin",[]),("employee",[]),("outsider",[])):
@@ -72,6 +73,13 @@ code,data=call("/auth/v1/token?grant_type=refresh_token","POST",{"refresh_token"
 check("Renovacao real de sessao",code==200 and bool(data["access_token"]))
 users["employee"]=(users["employee"][0],data["access_token"],data["refresh_token"])
 rows("cpvidros_critical_backups","employee",[])
+rows("cpvidros_app_state","employee",[])
+code,data=rest("cpvidros_app_state","employee",{"select":"payload,updated_at","organization_id":"eq."+org1})
+check("Funcionario sem acesso direto ao payload mesmo com metadata owner",code==200 and data==[])
+code,data=rest("cpvidros_members","employee",{"select":"organization_id,user_id,role"})
+check("Funcionario conserva acesso ao proprio vinculo",code==200 and data==[{"organization_id":org1,"user_id":users["employee"][0],"role":"employee"}])
+code,data=rest("cpvidros_members","employee",{"user_id":"eq."+users["employee"][0]},"PATCH",{"role":"owner"},prefer="return=representation")
+check("Funcionario nao pode promover seu proprio vinculo",code in (401,403))
 for role,org in (("employee",org1),("outsider",org1),("other",org1),("owner",org2)):
     code,data=rest("cpvidros_app_state",role,{"organization_id":"eq."+org},"PATCH",{"payload":{"unauthorized":True}},prefer="return=representation")
     check("Gravacao indevida bloqueada "+role,code in (401,403) or (code==200 and data==[]))
@@ -100,6 +108,11 @@ code,after=rest("cpvidros_app_state","owner",{"organization_id":"eq."+org1})
 check("Conflitos preservam dados e revisao",code==200 and after[0]["payload"]==result["payload"] and after[0]["updated_at"]==result["updated_at"])
 code,_=rest("cpvidros_critical_backups","owner",{"id":"eq."+backups[0]["id"]},"DELETE")
 check("Backup imutavel para owner",code in (401,403))
+# A mudança de papel precisa valer mesmo para um JWT já emitido.
+sql(f"update public.cpvidros_members set role='employee' where organization_id='{org1}' and user_id='{users['admin'][0]}'")
+rows("cpvidros_app_state","admin",[])
+code,data=rest("cpvidros_members","admin",{"select":"role"})
+check("Rebaixamento imediato sem renovar JWT",code==200 and data==[{"role":"employee"}])
 sql(f"delete from public.cpvidros_members where organization_id='{org1}' and user_id='{users['admin'][0]}'")
 rows("cpvidros_app_state","admin",[])
 print(f"AUTH E RLS LOCAL: {n}/{n} verificacoes aprovadas")
