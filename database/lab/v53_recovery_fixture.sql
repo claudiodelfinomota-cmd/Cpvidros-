@@ -25,3 +25,6 @@ insert into public.cpvidros_members values
 insert into public.cpvidros_app_state(organization_id,payload,updated_at) values
  ('00000000-0000-4000-8000-000000000041','{"clients":[{"id":"recovery1","name":"Demo ficticio","phone":"123","email":"","doc":"","address":"","note":""}],"quotes":[],"products":[]}',clock_timestamp()),
  ('00000000-0000-4000-8000-000000000051','{"clients":[{"id":"recovery2","name":"Outro ficticio","phone":"456","email":"","doc":"","address":"","note":""}],"quotes":[],"products":[]}',clock_timestamp());
+
+-- Politica adicional exclusivamente no laboratorio.
+create policy lab_state_admin_read on public.cpvidros_app_state as restrictive for select to authenticated using (private.cpvidros_is_admin(organization_id));

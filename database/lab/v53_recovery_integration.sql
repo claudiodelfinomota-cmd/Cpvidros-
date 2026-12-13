@@ -40,6 +40,23 @@ set local request.jwt.claim.sub='00000000-0000-4000-8000-000000000044';
 do $$ begin if exists(select 1 from public.cpvidros_critical_backups) then raise exception 'Funcionario leu arquivo';end if; end $$;
 set local request.jwt.claim.sub='00000000-0000-4000-8000-000000000052';
 do $$ begin if (select count(*) from public.cpvidros_critical_backups)<>1 or exists(select 1 from public.cpvidros_critical_backups where organization_id<>'00000000-0000-4000-8000-000000000051') then raise exception 'RLS empresa externa falhou';end if; end $$;
+set local request.jwt.claim.sub='00000000-0000-4000-8000-000000000043';
+do $ begin
+ if (select count(*) from public.cpvidros_app_state)<>1 then raise exception 'Admin perdeu acesso ao estado';end if;
+end $;
+set local request.jwt.claim.sub='00000000-0000-4000-8000-000000000044';
+do $ begin
+ if exists(select 1 from public.cpvidros_app_state) then raise exception 'Funcionario leu estado comercial';end if;
+ if (select count(*) from public.cpvidros_members where role='employee')<>1 then raise exception 'Funcionario perdeu proprio vinculo';end if;
+end $;
+reset role;
+update public.cpvidros_members set role='employee' where user_id='00000000-0000-4000-8000-000000000043';
+set local role authenticated;
+set local request.jwt.claim.sub='00000000-0000-4000-8000-000000000043';
+do $ begin
+ if exists(select 1 from public.cpvidros_app_state) then raise exception 'Admin rebaixado manteve acesso';end if;
+end $;
 reset role;
 rollback;
+select 'RLS restritiva: admin autorizado, funcionario bloqueado, vinculo e revogacao preservados' as resultado;
 select 'Arquivo critico, RLS do arquivo, previa, restauracao e rejeicao de duplicacao aprovados' as resultado;
