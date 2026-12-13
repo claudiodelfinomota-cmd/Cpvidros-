@@ -6,7 +6,7 @@
     <meta name="referrer" content="no-referrer" />
     <meta name="color-scheme" content="light dark" />
     <link rel="icon" href="data:," />
-    <title>CPVIDROS V3.4 Online</title>
+    <title>CPVIDROS V3.5 Online</title>
     <style>
       :root {
         color-scheme: light dark;
@@ -129,7 +129,7 @@
       .cp-heading strong {font-size:18px;color:var(--accent);}
       .cp-actions {margin-top:8px;}
       .cp-actions button {border:1px solid var(--border);border-radius:9px;padding:5px 10px;min-height:44px;font-size:13px;}
-      body.employee-mode #cloudDashboard,body.employee-mode #cloudCut {display:none!important;}
+      body.employee-mode #cloudDashboard,body.employee-mode #cloudCut,body.employee-mode #cloudStock,body.employee-mode #cloudSuppliers,body.employee-mode #cloudTempera {display:none!important;}
       nav.tabs button {overflow-wrap:anywhere;min-height:44px;}
       @media(max-width:480px){nav.tabs .inner{grid-template-columns:repeat(3,minmax(0,1fr));}nav.tabs button{padding:8px 3px;font-size:12px;}main{padding-bottom:calc(130px + env(safe-area-inset-bottom));}.stickybar{bottom:calc(104px + env(safe-area-inset-bottom));}}
       .cp-dashboard-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(138px,1fr));gap:10px;}
@@ -139,7 +139,7 @@
     </style>
   </head>
   <body>
-    <section id="cloudGate" style="position:fixed;inset:0;z-index:99999;background:var(--bg);padding:24px;overflow:auto"><form id="cloudLogin" class="card stack" style="max-width:420px;margin:40px auto;padding:24px"><h2>CPVIDROS V3.4 Online</h2><label class="field">E-mail<input class="input" id="cloudEmail" type="email" required></label><label class="field">Senha<input class="input" id="cloudPassword" type="password" required></label><button class="btn-accent" type="submit">Entrar</button><button type="button" id="cloudRegister" class="pill">Criar conta</button><button type="button" id="cloudForgot" class="pill">Esqueci minha senha</button><p id="cloudMessage" role="status"></p></form><form id="passwordForm" class="card stack" hidden style="max-width:420px;margin:40px auto;padding:24px"><h2>Nova senha CPVIDROS</h2><p id="passwordInfo">Digite e confirme sua nova senha.</p><label class="field">Nova senha<input class="input" id="newPassword" type="password" autocomplete="new-password" minlength="8" required></label><label class="field">Confirmar nova senha<input class="input" id="confirmPassword" type="password" autocomplete="new-password" minlength="8" required></label><button class="btn-accent" type="submit">Salvar nova senha</button> <button type="button" id="cancelPassword" class="pill">Cancelar</button><p id="passwordMessage" role="status"></p></form></section><header class="cp-header"><div class="cp-heading"><strong>CPVIDROS V3.4</strong><span id="cloudStatus" role="status" aria-live="polite">Desconectado</span><span id="cloudConnection" role="status">Desconectado</span><span id="cloudRoleLabel"></span></div><div class="cp-actions"><button id="cloudDashboard">Painel</button><button id="cloudCut">Plano de corte</button><button id="cloudSectors">Setores</button><button id="cloudTeam" hidden>Equipe</button><button id="cloudSync">Sincronizar</button><button id="cloudExport">Exportar cópia</button><button id="cloudResolve" hidden>Resolver conflito</button><button id="cloudRecoverLocal" hidden>Recuperar dados deste aparelho</button><button id="cloudChange">Alterar senha</button><button id="cloudExit">Sair</button></div></header><main id="app"></main>
+    <section id="cloudGate" style="position:fixed;inset:0;z-index:99999;background:var(--bg);padding:24px;overflow:auto"><form id="cloudLogin" class="card stack" style="max-width:420px;margin:40px auto;padding:24px"><h2>CPVIDROS V3.5 Online</h2><label class="field">E-mail<input class="input" id="cloudEmail" type="email" required></label><label class="field">Senha<input class="input" id="cloudPassword" type="password" required></label><button class="btn-accent" type="submit">Entrar</button><button type="button" id="cloudRegister" class="pill">Criar conta</button><button type="button" id="cloudForgot" class="pill">Esqueci minha senha</button><p id="cloudMessage" role="status"></p></form><form id="passwordForm" class="card stack" hidden style="max-width:420px;margin:40px auto;padding:24px"><h2>Nova senha CPVIDROS</h2><p id="passwordInfo">Digite e confirme sua nova senha.</p><label class="field">Nova senha<input class="input" id="newPassword" type="password" autocomplete="new-password" minlength="8" required></label><label class="field">Confirmar nova senha<input class="input" id="confirmPassword" type="password" autocomplete="new-password" minlength="8" required></label><button class="btn-accent" type="submit">Salvar nova senha</button> <button type="button" id="cancelPassword" class="pill">Cancelar</button><p id="passwordMessage" role="status"></p></form></section><header class="cp-header"><div class="cp-heading"><strong>CPVIDROS V3.5</strong><span id="cloudStatus" role="status" aria-live="polite">Desconectado</span><span id="cloudConnection" role="status">Desconectado</span><span id="cloudRoleLabel"></span></div><div class="cp-actions"><button id="cloudDashboard">Painel</button><button id="cloudCut">Plano de corte</button><button id="cloudStock">Estoque</button><button id="cloudSuppliers">Fornecedores</button><button id="cloudTempera">Têmpera</button><button id="cloudSectors">Setores</button><button id="cloudTeam" hidden>Equipe</button><button id="cloudSync">Sincronizar</button><button id="cloudExport">Exportar cópia</button><button id="cloudResolve" hidden>Resolver conflito</button><button id="cloudRecoverLocal" hidden>Recuperar dados deste aparelho</button><button id="cloudChange">Alterar senha</button><button id="cloudExit">Sair</button></div></header><main id="app"></main>
     <nav class="tabs" aria-label="Seções do aplicativo">
       <div class="inner">
         <button type="button" id="tab-quotes" class="on" aria-pressed="true">Orçamentos</button>
@@ -396,7 +396,7 @@
 
       function setTab(tab) {
         if(cloudRole==="member"&&tab!=="sectors")tab="sectors";
-        if(["team","dashboard","cut"].includes(tab)&&!teamAdmin())tab="sectors";
+        if(["team","dashboard","cut","stock","suppliers","tempera"].includes(tab)&&!teamAdmin())tab="sectors";
         ui.tab = tab;
         ["quotes", "receivable", "products", "cash", "projects", "mapping"].forEach(function (t) {
           var b = document.getElementById("tab-" + t);
@@ -419,6 +419,9 @@
         if(cloudRole==="member"&&ui.tab!=="sectors")ui.tab="sectors";
         if(ui.tab==="dashboard"&&teamAdmin())return cpDashboard();
         if(ui.tab==="cut"&&teamAdmin())return cpRenderCut();
+        if(ui.tab==="stock"&&teamAdmin())return cpStock();
+        if(ui.tab==="suppliers"&&teamAdmin())return cpSuppliers();
+        if(ui.tab==="tempera"&&teamAdmin())return cpTempera();
         if(ui.tab==="team")return teamPanel();
         if(ui.tab==="sectors")return sectorPanel();
         if (ui.tab === "quotes") renderQuotes();
@@ -2396,7 +2399,7 @@
         var income=cash.filter(e=>e.kind==='entrada').reduce((s,e)=>s+(Number(e.amountCents)||0),0);
         var expense=cash.filter(e=>e.kind==='saida').reduce((s,e)=>s+(Number(e.amountCents)||0),0);
         var metrics=[['Orçamentos · total',quotes.length],['Valor dos orçamentos',fmtBRL(sum(quotes))],['Aprovados',fmtBRL(sum(approved))],['Serviços aprovados pendentes',approved.filter(q=>!q.serviceDone).length],['Entradas neste mês',fmtBRL(income)],['Saídas neste mês',fmtBRL(expense)],['Saldo de caixa do mês',fmtBRL(income-expense)],['Projetos técnicos',DB.projects.length]];
-        app.innerHTML='<h2>Painel administrativo</h2><p class="dim">Resumo dos dados carregados. Orçamento não equivale a receita recebida.</p><div class="cp-dashboard-grid">'+metrics.map(m=>'<div class="card"><span class="dim">'+esc(m[0])+'</span><strong>'+esc(m[1])+'</strong></div>').join('')+'</div><h3>Atalhos</h3><div class="cp-actions">'+[['quotes','Orçamentos'],['cash','Caixa'],['receivable','A receber'],['projects','Projetos'],['sectors','Produção e setores'],['team','Equipe'],['cut','Plano de corte']].map(t=>'<button class="pill" data-cp-tab="'+t[0]+'">'+t[1]+'</button>').join('')+'</div>';
+        app.innerHTML='<h2>Painel administrativo</h2><p class="dim">Resumo dos dados carregados. Orçamento não equivale a receita recebida.</p><div class="cp-dashboard-grid">'+metrics.map(m=>'<div class="card"><span class="dim">'+esc(m[0])+'</span><strong>'+esc(m[1])+'</strong></div>').join('')+'</div><h3>Atalhos</h3><div class="cp-actions">'+[['quotes','Orçamentos'],['cash','Caixa'],['receivable','A receber'],['projects','Projetos'],['sectors','Produção e setores'],['team','Equipe'],['cut','Plano de corte'],['stock','Estoque'],['suppliers','Fornecedores'],['tempera','Têmpera']].map(t=>'<button class="pill" data-cp-tab="'+t[0]+'">'+t[1]+'</button>').join('')+'</div>';
         app.querySelectorAll('[data-cp-tab]').forEach(b=>b.onclick=()=>setTab(b.dataset.cpTab));
       }
       var cpCutDraft={profile:'',bar:'6000',kerf:'3.2',min:'300',pieces:''};
@@ -2418,7 +2421,69 @@
       document.getElementById('cloudDashboard').onclick=function(){if(cloudSession&&teamAdmin())setTab('dashboard');};
       document.getElementById('cloudCut').onclick=function(){if(cloudSession&&teamAdmin())setTab('cut');};
 
-      // CPVIDROS V3.4: equipe e setores
+
+      function cpQty(raw){const s=String(raw).trim().replace(',','.');if(!/^\d+(?:\.\d{1,3})?$/.test(s))throw Error('Quantidade inválida (até 3 casas decimais).');const n=Math.round(Number(s)*1000);if(!Number.isSafeInteger(n)||n>1000000000000)throw Error('Quantidade fora do limite.');return n;}
+      function cpStockNext(current,amount,kind,unit){if(!Number.isSafeInteger(current)||current<0||!Number.isSafeInteger(amount)||amount<=0||!['entrada','saida'].includes(kind))throw Error('Movimento inválido.');if(['barra','un'].includes(unit)&&amount%1000!==0)throw Error('Use quantidade inteira para barras e unidades.');const n=current+(kind==='entrada'?amount:-amount);if(n<0)throw Error('Estoque insuficiente.');if(!Number.isSafeInteger(n)||n>1000000000000)throw Error('Saldo fora do limite.');return n;}
+      function cpHoles(raw,w,h){if(!Number.isFinite(w)||!Number.isFinite(h)||w<=0||h<=0||w>10000||h>10000)throw Error('Dimensões inválidas.');const rows=String(raw).split(/\r?\n/).filter(s=>s.trim());if(rows.length>40)throw Error('Máximo de 40 furos por peça.');return rows.map((line,i)=>{const p=line.trim().split(/\s*;\s*/);if(p.length!==3||p.some(s=>!/^\d+(?:[.,]\d{1,2})?$/.test(s)))throw Error('Furo '+(i+1)+': use X;Y;diâmetro em mm.');const [x,y,d]=p.map(s=>Number(s.replace(',','.')));if(d<=0||x-d/2<0||y-d/2<0||x+d/2>w||y+d/2>h)throw Error('Furo '+(i+1)+' ultrapassa a peça.');return {x,y,d};});}
+      function cpBizReady(){return !!cloudSession&&teamAdmin();}
+      function cpBizWrite(){if(!cpBizReady())throw Error('Acesso não autorizado.');if(cloudConflict)throw Error('Resolva o conflito de sincronização antes de alterar.');if(!navigator.onLine)throw Error('Conecte-se à internet antes de registrar.');}
+      function cpBizFields(){['stockItems','stockMoves','suppliers','temperaOrders'].forEach(k=>{if(!Array.isArray(DB[k]))DB[k]=[];});}
+      function cpBizId(){return crypto.randomUUID();}
+      function cpBizText(id){return document.getElementById(id).value.trim();}
+      function cpBizNum(n){return Number(n).toLocaleString('pt-BR',{maximumFractionDigits:3});}
+      function cpBizField(id,label,attrs){return '<label class="field">'+label+'<input class="input" id="'+id+'" '+(attrs||'')+'></label>';}
+      function cpBizSelect(id,label,options){return '<label class="field">'+label+'<select class="input" id="'+id+'">'+options.map(o=>'<option value="'+esc(o[0])+'">'+esc(o[1])+'</option>').join('')+'</select></label>';}
+      function cpBizForm(id,body,button){return '<form id="'+id+'" class="card stack" style="padding:14px;margin:12px 0">'+body+'<button class="btn-accent">'+button+'</button><p class="err" role="status" id="'+id+'-error"></p></form>';}
+      function cpBizSubmit(id,fn){document.getElementById(id).onsubmit=function(e){e.preventDefault();try{cpBizWrite();fn();}catch(err){var el=document.getElementById(id+'-error');if(el)el.textContent=err.message;}};}
+      function cpStock(){
+        if(!cpBizReady())return;cpBizFields();
+        var items=DB.stockItems;
+        var html='<h2>Estoque de materiais</h2><p class="dim">Cadastro e movimentações por perfil, cor ou vidro. O saldo é manual; planos de corte e pedidos não dão baixa automaticamente.</p>';
+        html+=cpBizForm('stock-new','<h3>Novo material</h3>'+cpBizField('st-name','Descrição / código','required maxlength="120"')+cpBizSelect('st-type','Tipo',[['aluminio','Alumínio'],['vidro','Vidro'],['outro','Ferragem / outro']])+cpBizField('st-detail','Cor / linha / espessura','maxlength="120"')+cpBizSelect('st-unit','Unidade',[['barra','Barra'],['un','Unidade'],['m','Metro linear'],['m²','Metro quadrado']])+cpBizField('st-min','Estoque mínimo','required inputmode="decimal" value="0"'),'Cadastrar material');
+        if(items.length)html+=cpBizForm('stock-move','<h3>Entrada ou saída</h3>'+cpBizSelect('mv-item','Material',items.map(i=>[i.id,i.name+' · '+i.detail+' ('+i.unit+')']))+cpBizSelect('mv-kind','Movimento',[['entrada','Entrada'],['saida','Saída']])+cpBizField('mv-qty','Quantidade','required inputmode="decimal"')+cpBizField('mv-note','Motivo / referência','required maxlength="200"'),'Registrar movimento');
+        html+='<h3>Saldos</h3>'+(items.length?items.map(i=>'<div class="card" style="padding:12px;margin:8px 0"><b>'+esc(i.name)+'</b><p>'+esc(i.detail)+' · '+esc(i.type)+'</p><strong>'+cpBizNum(i.balance/1000)+' '+esc(i.unit)+'</strong><p class="'+(i.balance<=i.min?'bad':'dim')+'">Mínimo: '+cpBizNum(i.min/1000)+(i.balance<=i.min?' · Repor estoque':'')+'</p></div>').join(''):'<p>Nenhum material cadastrado.</p>');
+        html+='<h3>Últimas movimentações</h3>'+DB.stockMoves.slice(-50).reverse().map(m=>{var item=items.find(i=>i.id===m.item);return '<div class="card" style="padding:10px;margin:6px 0"><b>'+esc(item?item.name:'Material')+' · '+esc(m.kind)+'</b><p>'+cpBizNum(m.qty/1000)+' '+esc(item?item.unit:'')+' · '+esc(m.note)+'</p><span class="dim">'+esc(teamDate(m.date))+'</span></div>';}).join('');
+        app.innerHTML=html;
+        cpBizSubmit('stock-new',()=>{var name=cpBizText('st-name'),detail=cpBizText('st-detail'),unit=cpBizText('st-unit'),type=cpBizText('st-type'),min=cpQty(cpBizText('st-min'));if(!name)throw Error('Informe o nome.');if(!['barra','un','m','m²'].includes(unit)||!['aluminio','vidro','outro'].includes(type))throw Error('Tipo inválido.');if(['barra','un'].includes(unit)&&min%1000)throw Error('Mínimo deve ser inteiro.');if(items.some(i=>i.name.toLowerCase()===name.toLowerCase()&&i.detail.toLowerCase()===detail.toLowerCase()&&i.unit===unit))throw Error('Material já cadastrado.');items.push({id:cpBizId(),name,detail,unit,type,min,balance:0});save();cpStock();});
+        if(items.length)cpBizSubmit('stock-move',()=>{var item=items.find(i=>i.id===cpBizText('mv-item')),kind=cpBizText('mv-kind'),qty=cpQty(cpBizText('mv-qty')),note=cpBizText('mv-note');if(!item||!note)throw Error('Preencha material e motivo.');var balance=cpStockNext(item.balance,qty,kind,item.unit);var movement={id:cpBizId(),item:item.id,kind,qty,note,date:new Date().toISOString(),actor:cloudSession.user.id};item.balance=balance;DB.stockMoves.push(movement);save();cpStock();});
+      }
+      function cpSuppliers(){
+        if(!cpBizReady())return;cpBizFields();var suppliers=DB.suppliers;
+        app.innerHTML='<h2>Fornecedores</h2><p class="dim">Cadastre as empresas de alumínio, vidro, têmpera e ferragens.</p>'+cpBizForm('sup-form',cpBizField('sup-name','Empresa','required maxlength="120"')+cpBizSelect('sup-type','Categoria',[['tempera','Têmpera'],['aluminio','Alumínio'],['vidro','Vidro'],['ferragens','Ferragens'],['outro','Outro']])+cpBizField('sup-phone','WhatsApp com DDI e DDD','type="tel" maxlength="25" placeholder="55 85 ..."')+cpBizField('sup-email','E-mail','type="email" maxlength="150"')+cpBizField('sup-note','Cidade / observações','maxlength="200"'),'Salvar fornecedor')+'<h3>Empresas cadastradas</h3>'+suppliers.map((s,i)=>'<div class="card" style="padding:12px;margin:8px 0"><b>'+esc(s.name)+'</b><p>'+esc(s.type)+' · '+esc(s.phone||'Sem telefone')+'</p><p>'+esc(s.email)+' · '+esc(s.note)+'</p><button class="pill" data-sup-edit="'+i+'">Editar</button></div>').join('');
+        var editing=null;
+        app.querySelectorAll('[data-sup-edit]').forEach(b=>b.onclick=()=>{editing=suppliers[Number(b.dataset.supEdit)];['name','type','phone','email','note'].forEach(k=>document.getElementById('sup-'+k).value=editing[k]||'');document.getElementById('sup-form').scrollIntoView();});
+        cpBizSubmit('sup-form',()=>{var name=cpBizText('sup-name'),type=cpBizText('sup-type'),phone=cpBizText('sup-phone').replace(/\D/g,''),email=cpBizText('sup-email'),note=cpBizText('sup-note');if(!name||!['tempera','aluminio','vidro','ferragens','outro'].includes(type))throw Error('Empresa ou categoria inválida.');if(phone&&!/^\d{10,15}$/.test(phone))throw Error('Informe WhatsApp com código do país e DDD.');if(suppliers.some(s=>s!==editing&&s.name.toLowerCase()===name.toLowerCase()&&s.type===type))throw Error('Fornecedor já cadastrado.');var data={name,type,phone,email,note};if(editing)Object.assign(editing,data);else suppliers.push(Object.assign({id:cpBizId()},data));save();cpSuppliers();});
+      }
+      var cpTemperaStatus={rascunho:'Rascunho',enviado:'Enviado',producao:'Em produção',pronto:'Pronto',recebido:'Recebido',cancelado:'Cancelado'};
+      function cpTemperaDrawing(o){
+        var scale=Math.min(300/o.w,300/o.h),w=o.w*scale,h=o.h*scale,x=55+(300-w)/2,y=45+(300-h)/2;
+        return '<svg viewBox="0 0 410 400" role="img" aria-label="Desenho esquemático cotado" style="width:100%;max-width:410px;background:#fff;color:#15233c;border:1px solid #ccc"><g fill="#15233c" font-size="12"><text x="205" y="20" text-anchor="middle">'+esc(cpBizNum(o.w))+' mm (largura)</text><text x="205" y="388" text-anchor="middle">'+esc(cpBizNum(o.h))+' mm (altura)</text><rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="#dceefa" stroke="#15233c" stroke-width="1.5"/>'+o.holes.map((p,i)=>'<circle cx="'+(x+p.x*scale)+'" cy="'+(y+h-p.y*scale)+'" r="'+p.d*scale/2+'" stroke="#15233c" fill="#fff"/><text x="'+(x+p.x*scale+4)+'" y="'+(y+h-p.y*scale-4)+'">'+(i+1)+'</text>').join('')+'<circle cx="'+x+'" cy="'+(y+h)+'" r="3" fill="#b33131"/><text x="'+x+'" y="'+(y+h+15)+'">0,0</text></g></svg>';
+      }
+      function cpTemperaMessage(o){return ['CPVIDROS — Pedido de têmpera '+o.id.slice(0,8),'Referência: '+o.ref,'Peças: '+o.qty+' × '+o.w+' × '+o.h+' mm','Vidro: '+o.glass+' / '+o.thickness+' mm','Acabamento: '+o.finish,'Origem X/Y: canto inferior esquerdo, face indicada.',...o.holes.map((p,i)=>'Furo '+(i+1)+': X '+p.x+' / Y '+p.y+' / Ø '+p.d+' mm'),'Observações: '+o.note,'Conferir medidas, face, bordas, furação e viabilidade antes de fabricar.'].join('\n');}
+      var cpOrderOpen=null;
+      function cpTempera(){
+        if(!cpBizReady())return;cpBizFields();
+        var suppliers=DB.suppliers.filter(s=>s.type==='tempera'),orders=DB.temperaOrders,o=orders.find(x=>x.id===cpOrderOpen);
+        if(o){cpTemperaDetail(o);return;}
+        var html='<h2>Pedidos de têmpera</h2><p class="dim">Uma referência por pedido, com uma ou mais peças idênticas. Medidas finais em mm. As posições dos furos são medidas a partir do canto inferior esquerdo na face indicada.</p>';
+        if(!suppliers.length)html+='<div class="card" style="padding:12px">Cadastre primeiro uma empresa de têmpera. <button class="pill" id="tp-sup">Fornecedores</button></div>';
+        else html+=cpBizForm('tp-form',cpBizSelect('tp-sup-id','Empresa de têmpera',suppliers.map(s=>[s.id,s.name]))+cpBizField('tp-ref','Obra / referência da peça','required maxlength="120"')+cpBizField('tp-w','Largura (mm)','type="number" min="1" max="10000" step=".1" required')+cpBizField('tp-h','Altura (mm)','type="number" min="1" max="10000" step=".1" required')+cpBizField('tp-qty','Quantidade','type="number" min="1" max="1000" step="1" required value="1"')+cpBizSelect('tp-glass','Vidro',[['Incolor','Incolor'],['Fumê','Fumê'],['Verde','Verde'],['Bronze','Bronze'],['Outro','Outro']])+cpBizSelect('tp-thickness','Espessura (mm)',[4,5,6,8,10,12,15,19].map(n=>[String(n),String(n)]))+cpBizField('tp-finish','Acabamento / borda','required maxlength="120" placeholder="Ex.: lapidado"')+'<label class="field">Furos (X;Y;diâmetro, um por linha)<textarea class="input" id="tp-holes" rows="4" placeholder="50;100;12"></textarea></label><label class="field">Face, recortes e observações<textarea class="input" id="tp-note" maxlength="1000" required placeholder="Indique a face de referência e demais detalhes"></textarea></label>','Salvar rascunho');
+        html+='<h3>Pedidos registrados</h3>'+orders.slice().reverse().map(o=>'<div class="card" style="padding:12px;margin:8px 0"><b>'+esc(o.ref)+'</b><p>'+esc(o.supplierName)+' · '+esc(cpTemperaStatus[o.status]||o.status)+'</p><p>'+esc(o.qty)+' peça(s) · '+esc(o.w)+' × '+esc(o.h)+' mm</p><button class="pill" data-tp-open="'+esc(o.id)+'">Abrir pedido</button></div>').join('');
+        app.innerHTML=html;
+        if(!suppliers.length)document.getElementById('tp-sup').onclick=()=>setTab('suppliers');
+        else cpBizSubmit('tp-form',()=>{var s=suppliers.find(s=>s.id===cpBizText('tp-sup-id')),ref=cpBizText('tp-ref'),w=Number(cpBizText('tp-w')),h=Number(cpBizText('tp-h')),qty=Number(cpBizText('tp-qty')),glass=cpBizText('tp-glass'),thickness=Number(cpBizText('tp-thickness')),finish=cpBizText('tp-finish'),note=cpBizText('tp-note');if(!s||!ref||!finish||!note||!Number.isInteger(qty)||qty<1||qty>1000||![4,5,6,8,10,12,15,19].includes(thickness))throw Error('Preencha os dados da peça.');var holes=cpHoles(cpBizText('tp-holes'),w,h);var order={id:cpBizId(),supplier:s.id,supplierName:s.name,ref,w,h,qty,glass,thickness,finish,note,holes,status:'rascunho',history:[{status:'rascunho',date:new Date().toISOString()}],date:new Date().toISOString()};orders.push(order);save();cpOrderOpen=order.id;cpTempera();});
+        app.querySelectorAll('[data-tp-open]').forEach(b=>b.onclick=()=>{cpOrderOpen=b.dataset.tpOpen;cpTempera();});
+      }
+      function cpTemperaDetail(o){
+        var s=DB.suppliers.find(s=>s.id===o.supplier),msg=cpTemperaMessage(o);
+        app.innerHTML='<button class="pill cp-no-print" id="tp-back">Voltar aos pedidos</button><h2>CPVIDROS · Pedido de têmpera</h2><p> Nº '+esc(o.id.slice(0,8))+' · '+esc(o.supplierName)+'</p><h3>'+esc(o.ref)+'</h3><p>'+esc(o.qty)+' peça(s) de '+esc(o.w)+' × '+esc(o.h)+' mm · '+esc(o.glass)+' '+esc(o.thickness)+' mm</p><p>Acabamento: '+esc(o.finish)+'</p>'+cpTemperaDrawing(o)+'<h3>Furação (mm)</h3><p>Origem: canto inferior esquerdo, face de referência.</p>'+(o.holes.length?o.holes.map((p,i)=>'<p>Furo '+(i+1)+': X '+esc(p.x)+' · Y '+esc(p.y)+' · Ø '+esc(p.d)+'</p>').join(''):'<p>Sem furos registrados.</p>')+'<p style="white-space:pre-wrap">Observações: '+esc(o.note)+'</p><p class="dim">Desenho esquemático. Conferir tolerâncias, distâncias mínimas entre furos e bordas, face, recortes e viabilidade com a têmpera antes de produzir.</p><div class="cp-no-print stack">'+cpBizForm('tp-status',cpBizSelect('tp-state','Situação',Object.entries(cpTemperaStatus)),'Atualizar situação')+'<div class="cp-actions"><button id="tp-print" class="pill">Imprimir / salvar PDF</button><button id="tp-wa" class="pill">Abrir WhatsApp</button></div><p class="dim">WhatsApp abre uma mensagem de texto; anexe o PDF manualmente. O status Enviado deve ser confirmado por você.</p><h3>Histórico</h3>'+o.history.map(h=>'<p>'+esc(cpTemperaStatus[h.status])+' · '+esc(teamDate(h.date))+'</p>').join('')+'</div>';
+        document.getElementById('tp-back').onclick=()=>{cpOrderOpen=null;cpTempera();};document.getElementById('tp-state').value=o.status;document.getElementById('tp-print').onclick=()=>window.print();
+        document.getElementById('tp-wa').onclick=()=>{if(!s||!/^\d{10,15}$/.test(s.phone||'')){alert('Cadastre o WhatsApp com DDI e DDD no fornecedor.');return;}window.open('https://wa.me/'+s.phone+'?text='+encodeURIComponent(msg),'_blank','noopener,noreferrer');};
+        cpBizSubmit('tp-status',()=>{var next=cpBizText('tp-state');if(!Object.hasOwn(cpTemperaStatus,next))throw Error('Situação inválida.');if(next===o.status)return;o.status=next;o.history.push({status:next,date:new Date().toISOString()});save();cpTempera();});
+      }
+      ['Stock','Suppliers','Tempera'].forEach((name,i)=>{document.getElementById('cloud'+name).onclick=()=>{if(cpBizReady()){if(name==='Tempera')cpOrderOpen=null;setTab(['stock','suppliers','tempera'][i]);}};});
+
+      // CPVIDROS V3.5: equipe e setores
       var cloudRole=null, teamTimer=null, teamChecking=false, teamSerial=0, teamBusy=false;
       var sectorNames={comercial:'Comercial',producao:'Produção',instalacao:'Instalação'};
       var roleNames={owner:'Proprietário',admin:'Administrador',member:'Funcionário'};
@@ -2660,6 +2725,7 @@
         if(!Array.isArray(state.quotes)||!Array.isArray(state.cash))throw new Error('Formato de dados incompatível.');
         if(!Array.isArray(state.products))state.products=[];
         if(!Array.isArray(state.projects))state.projects=[];
+        ['stockItems','stockMoves','suppliers','temperaOrders'].forEach(k=>{if(!Array.isArray(state[k]))state[k]=[];});
         if(typeof state.pixKey!=='string')state.pixKey='';
         function nextId(list){return list.reduce(function(m,v){return Math.max(m,Number(v.id)||0);},0)+1;}
         ['Quote','Cash','Product','Project'].forEach(function(k){var field=k==='Cash'?'cash':k.toLowerCase()+'s';state['next'+k]=Math.max(Number(state['next'+k])||1,nextId(state[field]));});
