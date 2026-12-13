@@ -6,7 +6,7 @@
     <meta name="referrer" content="no-referrer" />
     <meta name="color-scheme" content="light dark" />
     <link rel="icon" href="data:," />
-    <title>CPVIDROS V3.2.1 Online</title>
+    <title>CPVIDROS V3.2.2 Online</title>
     <style>
       :root {
         color-scheme: light dark;
@@ -123,7 +123,7 @@
     </style>
   </head>
   <body>
-    <section id="cloudGate" style="position:fixed;inset:0;z-index:99999;background:var(--bg);padding:24px;overflow:auto"><form id="cloudLogin" class="card stack" style="max-width:420px;margin:40px auto;padding:24px"><h2>CPVIDROS V3.2.1 Online</h2><label class="field">E-mail<input class="input" id="cloudEmail" type="email" required></label><label class="field">Senha<input class="input" id="cloudPassword" type="password" required></label><button class="btn-accent" type="submit">Entrar</button><button type="button" id="cloudForgot" class="pill">Esqueci minha senha</button><p id="cloudMessage" role="status"></p></form><form id="passwordForm" class="card stack" hidden style="max-width:420px;margin:40px auto;padding:24px"><h2>Nova senha CPVIDROS</h2><p id="passwordInfo">Digite e confirme sua nova senha.</p><label class="field">Nova senha<input class="input" id="newPassword" type="password" autocomplete="new-password" minlength="8" required></label><label class="field">Confirmar nova senha<input class="input" id="confirmPassword" type="password" autocomplete="new-password" minlength="8" required></label><button class="btn-accent" type="submit">Salvar nova senha</button> <button type="button" id="cancelPassword" class="pill">Cancelar</button><p id="passwordMessage" role="status"></p></form></section><header style="padding:10px;text-align:center"><span id="cloudStatus">Desconectado</span> · <button id="cloudSync">Sincronizar</button> · <button id="cloudChange">Alterar senha</button> · <button id="cloudExit">Sair</button></header><main id="app"></main>
+    <section id="cloudGate" style="position:fixed;inset:0;z-index:99999;background:var(--bg);padding:24px;overflow:auto"><form id="cloudLogin" class="card stack" style="max-width:420px;margin:40px auto;padding:24px"><h2>CPVIDROS V3.2.2 Online</h2><label class="field">E-mail<input class="input" id="cloudEmail" type="email" required></label><label class="field">Senha<input class="input" id="cloudPassword" type="password" required></label><button class="btn-accent" type="submit">Entrar</button><button type="button" id="cloudForgot" class="pill">Esqueci minha senha</button><p id="cloudMessage" role="status"></p></form><form id="passwordForm" class="card stack" hidden style="max-width:420px;margin:40px auto;padding:24px"><h2>Nova senha CPVIDROS</h2><p id="passwordInfo">Digite e confirme sua nova senha.</p><label class="field">Nova senha<input class="input" id="newPassword" type="password" autocomplete="new-password" minlength="8" required></label><label class="field">Confirmar nova senha<input class="input" id="confirmPassword" type="password" autocomplete="new-password" minlength="8" required></label><button class="btn-accent" type="submit">Salvar nova senha</button> <button type="button" id="cancelPassword" class="pill">Cancelar</button><p id="passwordMessage" role="status"></p></form></section><header style="padding:10px;text-align:center"><strong>CPVIDROS V3.2.2</strong> · <span id="cloudStatus" role="status" aria-live="polite">Desconectado</span> · <button id="cloudSync">Sincronizar</button> · <button id="cloudRecoverLocal" hidden>Recuperar dados deste aparelho</button> · <button id="cloudChange">Alterar senha</button> · <button id="cloudExit">Sair</button></header><main id="app"></main>
     <nav class="tabs" aria-label="Seções do aplicativo">
       <div class="inner">
         <button type="button" id="tab-quotes" class="on" aria-pressed="true">Orçamentos</button>
@@ -143,8 +143,8 @@
       // concluídos com restante pendente, cobrança pelo WhatsApp só com
       // o restante, somatório e chave Pix), produtos com mais saída e
       // fluxo de caixa, tudo nesta página.
-      // Os dados ficam guardados neste aparelho (localStorage), então
-      // continuam lá ao fechar e reabrir o app.
+      // Os dados novos são salvos no Supabase após o login.
+      // A cópia antiga deste navegador só é lida para recuperação.
       // ------------------------------------------------------------------
 
       var STORE_KEY = "orcamentos-cp-vidros-sem-muse-v1";
@@ -2344,7 +2344,11 @@
         else if (ui.tab === "receivable" && ui.recvDetailId != null && ui.recvEditId == null) renderQuoteDetail(ui.recvDetailId);
       });
       setTab("quotes");
-      var cloudSession=null, cloudOrg=null, cloudVersion=null, cloudDirty=false, cloudBusy=false;
+      var cloudSession=null, cloudOrg=null, cloudVersion=null, cloudDirty=false, cloudBusy=false, cloudEmpty=false;
+      window.addEventListener('beforeunload',function(e){if(cloudDirty||cloudBusy){e.preventDefault();e.returnValue='';}});
+      var cloudRecoverLocal=document.getElementById('cloudRecoverLocal');
+      function cloudLegacy(){try{var raw=localStorage.getItem(STORE_KEY);if(!raw)return null;var data=JSON.parse(raw);if(!data||!Array.isArray(data.quotes)||!Array.isArray(data.cash))return null;var state=cloudNormalize(data);return state.quotes.length||state.cash.length||state.products.length||state.projects.length||state.pixKey?state:null;}catch(e){return null;}}
+      function cloudRecoveryVisibility(){cloudRecoverLocal.hidden=!(cloudSession&&cloudEmpty&&cloudLegacy());}
       var cloudURL='https://zkpjnqfdnsnsmwydnjem.supabase.co', cloudKey='sb_publishable_Chovax_sMPgXs6Eo6I0zEw_O6502Bhj';
       var cloudStatus=document.getElementById('cloudStatus'), cloudMessage=document.getElementById('cloudMessage');
       var cloudRefresh=null;
@@ -2379,15 +2383,13 @@
         var empty=!row||(remote&&typeof remote==='object'&&!Array.isArray(remote)&&Object.keys(remote).length===0);
         if(!empty&&(!remote||!Array.isArray(remote.quotes)||!Array.isArray(remote.cash)))throw new Error('Formato de dados online incompatível. Nenhum dado foi substituído.');
         cloudVersion=row?row.updated_at:null;
-        var migrate=false;
-        if(empty){
-          var local=cloudNormalize(DB);
-          var hasLocal=local.quotes.length||local.cash.length||local.products.length||local.projects.length||local.pixKey;
-          if(allowLocalImport&&hasLocal)migrate=confirm('O banco online está vazio. Importar os dados deste navegador para a empresa CPVIDROS? A cópia local original será preservada.');
-          DB=migrate?local:cloudNormalize({});
-        }else{DB=cloudNormalize(remote);}
+        cloudEmpty=empty;
+        var local=empty?cloudLegacy():null;
+        var migrate=!!(allowLocalImport&&local&&confirm('O banco online está vazio. Importar os dados deste navegador para a empresa CPVIDROS? A cópia local original será preservada.'));
+        if(empty){DB=migrate?local:cloudNormalize({});}else{DB=cloudNormalize(remote);}
         ensureProducts(true);
-        render();cloudStatus.textContent=empty?'Online — banco vazio':'Online';
+        render();cloudStatus.textContent=empty?(local?'Online — dados antigos disponíveis para recuperação':'Online — banco vazio; importe uma cópia se necessário'):'Online — dados carregados';
+        cloudRecoveryVisibility();
         if(migrate){cloudDirty=true;await cloudWrite();}
       }
       async function cloudWrite(){
@@ -2397,7 +2399,7 @@
           var stamp=new Date().toISOString(), data={payload:JSON.parse(JSON.stringify(DB)),updated_at:stamp,updated_by:cloudSession.user.id};
           var rows=cloudVersion?await cloudRequest(cloudPath()+'&updated_at=eq.'+encodeURIComponent(cloudVersion),'PATCH',data,{'Prefer':'return=representation'}):await cloudRequest('/rest/v1/cpvidros_app_state','POST',Object.assign({organization_id:cloudOrg},data),{'Prefer':'return=representation'});
           if(!rows||rows.length!==1)throw new Error('Conflito de edição. Exporte um backup antes de recarregar.');
-          cloudVersion=rows[0].updated_at; cloudStatus.textContent='Salvo online';
+          cloudVersion=rows[0].updated_at; cloudEmpty=false; cloudRecoveryVisibility(); cloudStatus.textContent='Salvo online — '+new Date().toLocaleTimeString('pt-BR');
         }catch(e){cloudDirty=true;cloudStatus.textContent=e.message+' Dados ainda não enviados.';cloudBusy=false;return;}
         cloudBusy=false;if(cloudDirty)cloudWrite();
       }
@@ -2406,6 +2408,22 @@
         var members=await cloudRequest('/rest/v1/cpvidros_members?select=organization_id&user_id=eq.'+cloudSession.user.id);
         if(members.length!==1)throw new Error('Acesso à empresa não identificado.');cloudOrg=members[0].organization_id;await cloudRead(true);document.getElementById('cloudPassword').value='';document.getElementById('cloudGate').hidden=true;document.body.classList.add('cloud-ready');
       }catch(e){cloudSession=null;cloudMessage.textContent=e.message;}finally{b.disabled=false;}});
+      cloudRecoverLocal.onclick=async function(){
+        if(!cloudSession||cloudBusy||cloudDirty||!cloudEmpty)return;
+        var local=cloudLegacy();if(!local){cloudRecoveryVisibility();return;}
+        if(!confirm('Recuperar '+local.quotes.length+' orçamento(s) deste aparelho para o banco online vazio? A cópia original será preservada.'))return;
+        cloudBusy=true;
+        try{
+          var rows=await cloudRequest(cloudPath()+'&select=payload,updated_at');
+          if(!Array.isArray(rows)||rows.length>1)throw new Error('Resposta inesperada do banco.');
+          var row=rows[0];
+          if(row&&(!row.payload||typeof row.payload!=='object'||Array.isArray(row.payload)||Object.keys(row.payload).length)){cloudEmpty=false;cloudRecoveryVisibility();throw new Error('O banco já contém dados. Sincronize antes de continuar; nada foi substituído.');}
+          if(cloudDirty)throw new Error('Há alterações em andamento. Sincronize antes de recuperar.');
+          if(DB.quotes.length||DB.cash.length||DB.products.length||DB.projects.length||DB.pixKey)throw new Error('Existem dados na tela. Exporte uma cópia antes de recuperar.');
+          cloudVersion=row?row.updated_at:null;DB=local;ensureProducts(true);render();cloudDirty=true;
+        }catch(e){cloudStatus.textContent=e.message;return;}finally{cloudBusy=false;}
+        await cloudWrite();
+      };
       document.getElementById('cloudSync').onclick=async function(){if(!cloudSession)return;if(cloudBusy)return;if(cloudDirty){await cloudWrite();return;}if(!confirm('Atualizar dados online? Alterações em formulários ainda não salvos podem ser perdidas.'))return;try{await cloudRead();}catch(e){cloudStatus.textContent=e.message;}};
       document.getElementById('cloudExit').onclick=async function(){if(cloudBusy||cloudDirty){alert('Sincronize os dados antes de sair.');return;}try{await cloudRequest('/auth/v1/logout','POST');}catch(e){}location.reload();};
 
