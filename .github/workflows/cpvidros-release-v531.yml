@@ -1,0 +1,37 @@
+name: CPVIDROS - candidata V5.3.1 isolada
+on:
+  push:
+    branches: [release-v531-candidata]
+permissions:
+  contents: read
+jobs:
+  candidate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 974a6e3ccbdf0e6e49dcb56abc25f9c4f18ef9c8
+          path: pinned-lab
+          persist-credentials: false
+      - name: Verificar candidata e homologacao sem rede
+        run: |
+          node - <<'NODE'
+          const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
+          const html=fs.readFileSync('index.html','utf8');
+          const base=fs.readFileSync('pinned-lab/index.html','utf8');
+          assert.equal(html,base.replaceAll('CPVIDROS V5.3 prévia','CPVIDROS V5.3.1 candidata'));
+          for(const s of html.matchAll(/<script>([\s\S]*?)<\/script>/g))new vm.Script(s[1]);
+          const h=fs.readFileSync('homologacao.html','utf8');
+          assert(h.includes("connect-src 'none'"));
+          const ctx={document:{getElementById:()=>({})},console};vm.createContext(ctx);
+          for(const s of h.matchAll(/<script>([\s\S]*?)<\/script>/g))vm.runInContext(s[1],ctx);
+          const r=ctx.cpLabRun();assert.equal(r.length,62);assert(r.every(x=>x.ok),JSON.stringify(r.filter(x=>!x.ok)));
+          console.log('HOMOLOGACAO OFFLINE: 62/62');
+          for(const name of ['v531_conflict_http409.sql','v531_conflict_http409_rollback.sql'])assert.equal(fs.readFileSync('database/releases/'+name,'utf8'),fs.readFileSync('pinned-lab/database/releases/'+name,'utf8'));
+          assert.equal(JSON.parse(fs.readFileSync('vercel.json')).git.deploymentEnabled['release-v531-candidata'],false);
+          NODE
+          node pinned-lab/database/lab/v531_client_sync_test.js
