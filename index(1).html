@@ -1,0 +1,2381 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>CPVIDROS V3.1 Online</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #f4f6fa;
+        --surface: #ffffff;
+        --text: #16233c;
+        --dim: #5b6b84;
+        --border: #d7dee9;
+        --accent: #0b2a6b;
+        --accent-2: #29abe2;
+        --good: #1e9e62;
+        --bad: #c93a3a;
+        --radius: 12px;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0d1524;
+          --surface: #16233c;
+          --text: #eef3fb;
+          --dim: #93a5c0;
+          --border: #2a3c5c;
+          --accent: #29abe2;
+          --accent-2: #29abe2;
+          --good: #3ecf8e;
+          --bad: #ff7a7a;
+        }
+      }
+      * { box-sizing: border-box; }
+      html, body { margin: 0; padding: 0; }
+      body {
+        background: var(--bg);
+        color: var(--text);
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        font-size: 16px;
+        line-height: 1.5;
+        -webkit-font-smoothing: antialiased;
+      }
+      button, input, textarea, select { font: inherit; color: inherit; }
+      button { cursor: pointer; background: none; border: none; padding: 0; }
+      /* Alvos de toque: pelo menos 36px de altura efetiva. */
+      button, [role="button"], select, summary { min-height: 36px; }
+      input:not([type="checkbox"], [type="radio"]) { min-height: 40px; }
+      .num { font-variant-numeric: tabular-nums; }
+      main { max-width: 42rem; margin: 0 auto; padding: 16px 16px 112px; }
+      h2 { font-size: 20px; font-weight: 800; margin: 0; }
+      .field { display: block; }
+      .field > span { display: block; margin-bottom: 4px; font-size: 14px; font-weight: 600; }
+      .input {
+        width: 100%; border: 1px solid var(--border); border-radius: var(--radius);
+        background: var(--surface); padding: 10px 12px; font-size: 16px; outline: none;
+      }
+      .input:focus { border-color: var(--accent-2); }
+      textarea.input { min-height: 0; resize: vertical; }
+      .card { border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); }
+      .err { margin-top: 4px; font-size: 14px; font-weight: 500; color: var(--bad); }
+      .seg { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+      .seg button {
+        border-radius: var(--radius); padding: 10px 12px; font-size: 14px; font-weight: 700;
+        border: 1px solid var(--border); color: var(--dim); background: var(--surface);
+      }
+      .seg button.on { background: var(--accent); color: #fff; border-color: var(--accent); }
+      .seg button.on.good { background: var(--good); border-color: var(--good); }
+      .seg button.on.bad { background: var(--bad); border-color: var(--bad); }
+      .seg button.big { font-size: 16px; font-weight: 800; }
+      .btn-accent {
+        border-radius: var(--radius); background: var(--accent); color: #fff;
+        padding: 12px 24px; font-size: 16px; font-weight: 700;
+      }
+      .btn-accent:disabled { opacity: .6; }
+      .pill {
+        border-radius: 999px; padding: 8px 16px; font-size: 14px; font-weight: 700;
+        border: 1px solid var(--border); background: var(--surface); color: var(--text);
+      }
+      .pill.on { background: var(--accent); color: #fff; border-color: var(--accent); }
+      .badge { border-radius: 999px; padding: 2px 10px; font-size: 12px; font-weight: 700; white-space: nowrap; }
+      .badge.rascunho { background: color-mix(in srgb, var(--dim) 15%, transparent); color: var(--dim); }
+      .badge.enviado { background: color-mix(in srgb, var(--accent-2) 15%, transparent); color: var(--accent-2); }
+      .badge.aprovado { background: color-mix(in srgb, var(--good) 15%, transparent); color: var(--good); }
+      .badge.recusado { background: color-mix(in srgb, var(--bad) 15%, transparent); color: var(--bad); }
+      nav.tabs {
+        position: fixed; left: 0; right: 0; bottom: 0; z-index: 20;
+        border-top: 1px solid var(--border); background: var(--surface);
+        padding-bottom: env(safe-area-inset-bottom);
+      }
+      nav.tabs .inner { max-width: 42rem; margin: 0 auto; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); }
+      nav.tabs button { padding: 14px 1px; font-size: 12.5px; line-height: 1.2; font-weight: 800; color: var(--dim); }
+      nav.tabs button.on { color: var(--accent); }
+      .stickybar {
+        position: sticky; bottom: 84px; margin-top: 20px;
+        display: flex; align-items: center; gap: 12px;
+        border: 1px solid var(--border); border-radius: var(--radius);
+        background: var(--surface); padding: 12px; box-shadow: 0 8px 24px rgba(10, 25, 60, .18);
+      }
+      .quote-card {
+        display: block; width: 100%; text-align: left;
+        border: 1px solid var(--border); border-radius: var(--radius);
+        background: var(--surface); padding: 12px 14px;
+      }
+      .bar-track { height: 8px; border-radius: 999px; background: color-mix(in srgb, var(--border) 50%, transparent); overflow: hidden; }
+      .bar-fill { height: 100%; border-radius: 999px; background: var(--accent-2); }
+      .row { display: flex; align-items: center; gap: 12px; }
+      .grow { flex: 1; min-width: 0; }
+      .truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      .dim { color: var(--dim); }
+      .good { color: var(--good); }
+      .bad { color: var(--bad); }
+      .stack > * + * { margin-top: 12px; }
+      .stack-sm > * + * { margin-top: 8px; }
+      @media (min-width: 640px) {
+        #f-row2 { grid-template-columns: 1fr 1fr !important; }
+      }
+    </style>
+  </head>
+  <body>
+    <section id="cloudGate" style="position:fixed;inset:0;z-index:99999;background:var(--bg);padding:24px;overflow:auto"><form id="cloudLogin" class="card stack" style="max-width:420px;margin:40px auto;padding:24px"><h2>CPVIDROS V3.1 Online</h2><label class="field">E-mail<input class="input" id="cloudEmail" type="email" required></label><label class="field">Senha<input class="input" id="cloudPassword" type="password" required></label><button class="btn-accent" type="submit">Entrar</button><p id="cloudMessage" role="status"></p></form></section><header style="padding:10px;text-align:center"><span id="cloudStatus">Desconectado</span> · <button id="cloudSync">Sincronizar</button> · <button id="cloudExit">Sair</button></header><main id="app"></main>
+    <nav class="tabs" aria-label="Seções do aplicativo">
+      <div class="inner">
+        <button type="button" id="tab-quotes" class="on" aria-pressed="true">Orçamentos</button>
+        <button type="button" id="tab-receivable" aria-pressed="false">A receber</button>
+        <button type="button" id="tab-products" aria-pressed="false">Produtos</button>
+        <button type="button" id="tab-cash" aria-pressed="false">Caixa</button>
+        <button type="button" id="tab-projects" aria-pressed="false">Projetos</button>
+        <button type="button" id="tab-mapping" aria-pressed="false">Mapeamento</button>
+      </div>
+    </nav>
+
+    <script>
+      "use strict";
+      // ------------------------------------------------------------------
+      // CPVIDROS — gestão comercial e projetos técnicos: orçamentos
+      // (com desconto no valor total em % ou R$), "A receber" (serviços
+      // concluídos com restante pendente, cobrança pelo WhatsApp só com
+      // o restante, somatório e chave Pix), produtos com mais saída e
+      // fluxo de caixa, tudo nesta página.
+      // Os dados ficam guardados neste aparelho (localStorage), então
+      // continuam lá ao fechar e reabrir o app.
+      // ------------------------------------------------------------------
+
+      var STORE_KEY = "orcamentos-cp-vidros-sem-muse-v1";
+      var DB = { quotes: [], cash: [], products: [], projects: [], nextProject: 1, pixKey: "", nextQuote: 1, nextItem: 1, nextCash: 1, nextProduct: 1 };
+      try {
+        var raw = localStorage.getItem(STORE_KEY);
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && Array.isArray(parsed.quotes) && Array.isArray(parsed.cash)) DB = parsed;
+        }
+      } catch (e) { /* começa vazio */ }
+      // Cópias antigas (sem chave Pix e sem desconto) ganham os padrões.
+      if (typeof DB.pixKey !== "string") DB.pixKey = "";
+      if (!Array.isArray(DB.projects)) DB.projects = [];
+      if (!DB.nextProject) DB.nextProject = DB.projects.reduce(function(m,p){ return Math.max(m,p.id||0); },0)+1;
+
+      function save() {
+        if (cloudSession) { cloudDirty = true; cloudWrite(); }
+      }
+
+      // --------------------- produtos salvos ---------------------
+      // Todo item de orçamento fica salvo como produto (nome, último
+      // preço e últimas medidas), para reaproveitar em orçamentos novos.
+      function productKey(name) {
+        return String(name == null ? "" : name).trim().replace(/\s+/g, " ").toLowerCase();
+      }
+      function findProduct(id) {
+        for (var i = 0; i < DB.products.length; i++) if (DB.products[i].id === id) return DB.products[i];
+        return null;
+      }
+      function registerProduct(it, when) {
+        var display = String(it.description == null ? "" : it.description).trim().replace(/\s+/g, " ");
+        if (!display) return;
+        var key = display.toLowerCase();
+        var found = null;
+        for (var i = 0; i < DB.products.length; i++) {
+          if (DB.products[i].key === key) { found = DB.products[i]; break; }
+        }
+        if (!found) {
+          found = { id: DB.nextProduct++, key: key, name: display };
+          DB.products.push(found);
+        }
+        found.name = display;
+        found.priceCents = it.unitPriceCents;
+        found.priceMode = it.priceMode;
+        found.widthMm = it.widthMm;
+        found.heightMm = it.heightMm;
+        found.updatedAt = when || Date.now();
+      }
+      // Cópias antigas (sem o cadastro) ganham os produtos a partir dos
+      // itens dos orçamentos já existentes.
+      function ensureProducts() {
+        if (!Array.isArray(DB.products)) DB.products = [];
+        if (!DB.nextProduct) {
+          var maxId = 0;
+          DB.products.forEach(function (p) { if (p.id > maxId) maxId = p.id; });
+          DB.nextProduct = maxId + 1;
+        }
+        if (DB.products.length === 0 && !DB.productsSeeded) {
+          DB.quotes.forEach(function (q) {
+            q.items.forEach(function (it) { registerProduct(it, q.updatedAt); });
+          });
+          DB.productsSeeded = true;
+          save();
+        }
+      }
+      ensureProducts();
+
+      var ui = {
+        tab: "quotes",
+        view: { kind: "list" },
+        search: "",
+        cashMonth: null,
+        cashBalancePeriod: "month",
+        prodApproved: true,
+        prodSort: "qty",
+        prodDeleteId: null,
+        recvDetailId: null,
+        recvEditId: null,
+      };
+
+      // --------------------------- utilidades ---------------------------
+      function esc(s) {
+        return String(s == null ? "" : s)
+          .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+      function fmtBRL(cents) {
+        return (cents / 100).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+      }
+      function parseMoneyToCents(raw) {
+        var cleaned = String(raw || "").replace(/[R$\s]/g, "");
+        if (!cleaned) return null;
+        var normalized;
+        if (cleaned.indexOf(",") >= 0) normalized = cleaned.replace(/\./g, "").replace(",", ".");
+        else normalized = cleaned;
+        if (!/^\d+(\.\d{1,2})?$/.test(normalized)) return null;
+        return Math.round(Number(normalized) * 100);
+      }
+      function centsToInput(cents) {
+        if (!cents) return "";
+        return (cents / 100).toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      }
+      function pad2(n) { return String(n).padStart(2, "0"); }
+      function todayISO() {
+        var now = new Date();
+        return now.getFullYear() + "-" + pad2(now.getMonth() + 1) + "-" + pad2(now.getDate());
+      }
+      function currentMonth() { return todayISO().slice(0, 7); }
+      function shiftMonth(month, delta) {
+        var p = month.split("-").map(Number);
+        var d = new Date(p[0], p[1] - 1 + delta, 1);
+        return d.getFullYear() + "-" + pad2(d.getMonth() + 1);
+      }
+      function monthLabel(month) {
+        var p = month.split("-").map(Number);
+        var label = new Date(p[0], p[1] - 1, 1).toLocaleDateString("pt-BR", { month: "long", year: "numeric" });
+        return label.charAt(0).toUpperCase() + label.slice(1);
+      }
+      function dateLabel(iso) {
+        var p = iso.split("-").map(Number);
+        return new Date(p[0], p[1] - 1, p[2]).toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit" });
+      }
+      function areaM2(w, h) {
+        if (w == null || h == null) return null;
+        return (w * h) / 1000000;
+      }
+      function fmtM2(a) {
+        return a.toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      }
+      function itemLineTotal(it) {
+        if (it.priceMode === "m2") {
+          var area = areaM2(it.widthMm, it.heightMm);
+          if (area == null) return 0;
+          return Math.round(area * it.unitPriceCents) * it.quantity;
+        }
+        return it.quantity * it.unitPriceCents;
+      }
+      function quoteTotalOf(items) {
+        return items.reduce(function (s, it) { return s + itemLineTotal(it); }, 0);
+      }
+      function split5050(total) {
+        var sinal = Math.ceil(total / 2);
+        return { sinal: sinal, entrega: total - sinal };
+      }
+      function paymentSplit(total, down) {
+        if (down != null) return { sinal: down, entrega: total - down, custom: true };
+        var s = split5050(total);
+        return { sinal: s.sinal, entrega: s.entrega, custom: false };
+      }
+      function checkedDownPayment(terms, down, total) {
+        if (terms !== "sinal50" || down == null) return null;
+        if (down <= 0 || down >= total) return null; // inválido: tratado na validação da tela
+        return down;
+      }
+      function cardInstallmentsOf(source) {
+        var n = parseInt(source && source.creditInstallments, 10);
+        if (!isFinite(n) || n < 1) return 1;
+        if (n > 12) return 12;
+        return n;
+      }
+      function installmentCents(total, n) {
+        if (!n || n < 1) return total;
+        return Math.round(total / n);
+      }
+      function cardPaymentLabel(total, n) {
+        if (n <= 1) return "Cartão de crédito — à vista";
+        return "Cartão de crédito — " + n + "x de " + fmtBRL(installmentCents(total, n));
+      }
+      // --------------------------- desconto ---------------------------
+      // Desconto no valor total do orçamento: sem desconto, porcentagem
+      // (%) ou valor fixo (R$). A porcentagem é guardada em centésimos
+      // (10% = 1000), igual ao app principal.
+      function parsePercentToHundredths(raw) {
+        var cleaned = String(raw || "").replace(/%/g, "").replace(/\s/g, "").trim();
+        if (!cleaned) return null;
+        var normalized = cleaned.indexOf(",") >= 0
+          ? cleaned.replace(/\./g, "").replace(",", ".")
+          : cleaned;
+        if (!/^\d+(\.\d{1,2})?$/.test(normalized)) return null;
+        return Math.round(Number(normalized) * 100);
+      }
+      function percentHundredthsToInput(value) {
+        if (!value) return "";
+        return (value / 100).toLocaleString("pt-BR", { minimumFractionDigits: 0, maximumFractionDigits: 2 });
+      }
+      function percentLabel(value) {
+        return percentHundredthsToInput(value) + "%";
+      }
+      function discountCentsFor(subtotalCents, type, value) {
+        if (type === "none" || value == null || subtotalCents <= 0) return 0;
+        if (type === "percent") {
+          if (value <= 0 || value > 10000) return 0;
+          return Math.round((subtotalCents * value) / 10000);
+        }
+        if (value <= 0) return 0;
+        return value;
+      }
+      // Subtotal (soma dos itens) de um orçamento salvo; orçamentos
+      // antigos, sem os campos de desconto, valem pelo total.
+      function quoteSubtotal(q) {
+        if (q.subtotalCents != null) return q.subtotalCents;
+        return quoteTotalOf(q.items);
+      }
+      function quoteDiscountCents(q) {
+        return q.discountCents > 0 ? q.discountCents : 0;
+      }
+      function discountLabel(q) {
+        if (!q.discountType || q.discountType === "none" || quoteDiscountCents(q) <= 0) return null;
+        if (q.discountType === "percent" && q.discountValue != null) return percentLabel(q.discountValue);
+        return fmtBRL(quoteDiscountCents(q));
+      }
+      // Valor restante a receber: no sinal50 é a parte da entrega; à
+      // vista ou no cartão é o total (já com desconto) inteiro.
+      function remainderOf(q) {
+        if (q.paymentTerms === "sinal50") return paymentSplit(q.totalCents, q.downPaymentCents).entrega;
+        return q.totalCents;
+      }
+      function waNumberOf(phone) {
+        var digits = String(phone || "").replace(/\D/g, "");
+        if (digits.length < 10) return null;
+        return digits.indexOf("55") === 0 ? digits : "55" + digits;
+      }
+      function findQuote(id) {
+        for (var i = 0; i < DB.quotes.length; i++) if (DB.quotes[i].id === id) return DB.quotes[i];
+        return null;
+      }
+
+      var STATUS_LABEL = { rascunho: "Rascunho", enviado: "Enviado", aprovado: "Aprovado", recusado: "Recusado" };
+      var STATUS_ORDER = ["rascunho", "enviado", "aprovado", "recusado"];
+
+      var app = document.getElementById("app");
+
+      function setTab(tab) {
+        ui.tab = tab;
+        ["quotes", "receivable", "products", "cash", "projects", "mapping"].forEach(function (t) {
+          var b = document.getElementById("tab-" + t);
+          var on = t === tab;
+          b.classList.toggle("on", on);
+          b.setAttribute("aria-pressed", on ? "true" : "false");
+        });
+        render();
+      }
+      document.getElementById("tab-quotes").addEventListener("click", function () { setTab("quotes"); });
+      document.getElementById("tab-receivable").addEventListener("click", function () {
+        ui.recvDetailId = null; ui.recvEditId = null; setTab("receivable");
+      });
+      document.getElementById("tab-products").addEventListener("click", function () { setTab("products"); });
+      document.getElementById("tab-cash").addEventListener("click", function () { setTab("cash"); });
+      document.getElementById("tab-projects").addEventListener("click", function () { setTab("projects"); });
+      document.getElementById("tab-mapping").addEventListener("click", function () { setTab("mapping"); });
+
+      function render() {
+        if (ui.tab === "quotes") renderQuotes();
+        else if (ui.tab === "receivable") renderReceivable();
+        else if (ui.tab === "products") renderProducts();
+        else if (ui.tab === "mapping") renderMapping();
+        else if (ui.tab === "projects") renderProjects();
+        else renderCash();
+      }
+
+      // ============================ ORÇAMENTOS ============================
+      function renderQuotes() {
+        if (ui.view.kind === "new") return renderQuoteForm(null);
+        if (ui.view.kind === "edit") return renderQuoteForm(findQuote(ui.view.id));
+        if (ui.view.kind === "detail") return renderQuoteDetail(ui.view.id);
+        renderQuoteList();
+      }
+
+      function renderQuoteList() {
+        var all = DB.quotes.slice().sort(function (a, b) { return b.updatedAt - a.updatedAt; });
+        var term = ui.search.trim().toLowerCase();
+        var filtered = term
+          ? all.filter(function (q) {
+              return q.clientName.toLowerCase().indexOf(term) >= 0 || q.title.toLowerCase().indexOf(term) >= 0;
+            })
+          : all;
+
+        var html = '<button type="button" id="q-new" style="width:100%;border-radius:var(--radius);background:var(--accent);color:#fff;padding:16px;font-size:18px;font-weight:800">+ Novo orçamento</button>';
+
+        if (all.length > 0) {
+          html += '<div style="margin-top:12px"><label class="field"><span>Buscar orçamento</span>' +
+            '<input class="input" id="q-search" placeholder="Nome do cliente ou serviço" value="' + esc(ui.search) + '"></label></div>';
+        }
+
+        html += '<div class="stack" style="margin-top:16px">';
+        if (all.length === 0) {
+          html += '<p style="padding:40px 0;text-align:center" class="dim">Nenhum orçamento ainda.<br>Toque em “Novo orçamento” para criar o primeiro.</p>';
+        } else if (filtered.length === 0) {
+          html += '<p style="padding:32px 0;text-align:center" class="dim">Nada encontrado para “' + esc(ui.search) + '”.</p>';
+        }
+        filtered.forEach(function (q) {
+          html += '<button type="button" class="quote-card" data-open="' + q.id + '">' +
+            '<span style="display:flex;align-items:flex-start;justify-content:space-between;gap:8px">' +
+              '<span style="min-width:0"><span class="truncate" style="display:block;font-size:16px;font-weight:700">' + esc(q.clientName) + '</span>' +
+              (q.title ? '<span class="truncate dim" style="display:block;font-size:14px">' + esc(q.title) + '</span>' : '') +
+              '</span>' +
+              '<span class="badge ' + q.status + '">' + STATUS_LABEL[q.status] + '</span>' +
+            '</span>' +
+            '<span style="display:flex;align-items:baseline;justify-content:space-between;margin-top:6px">' +
+              '<span style="font-size:12px" class="dim">' + new Date(q.updatedAt).toLocaleDateString("pt-BR") +
+              (q.paymentTerms === "cartao" ? " · Cartão " + cardInstallmentsOf(q) + "x" : q.paymentTerms === "sinal50" ? " · Sinal + entrega" : " · À vista") +
+              (quoteDiscountCents(q) > 0 ? " · Desconto −" + fmtBRL(quoteDiscountCents(q)) + (discountLabel(q) ? " (" + discountLabel(q) + ")" : "") : "") +
+              (q.serviceDone ? '<span class="good" style="font-weight:700"> · ✓ Concluído' + (q.remainderPaid === false ? " · restante pendente" : "") + '</span>' : '') +
+              '</span>' +
+              '<span class="num" style="font-size:18px;font-weight:800">' + fmtBRL(q.totalCents) + '</span>' +
+            '</span></button>';
+        });
+        html += "</div>";
+
+        // Backup em arquivo JSON (exportar / importar)
+        html += '<div class="card" style="margin-top:24px;padding:12px">' +
+          '<p style="margin:0;font-size:14px;font-weight:700">Cópia de segurança</p>' +
+          '<p style="margin:4px 0 0;font-size:14px" class="dim">Guarde uma cópia dos orçamentos e do caixa num arquivo, ou recupere uma cópia salva.</p>' +
+          '<div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">' +
+            '<button type="button" id="bk-export" class="pill">Exportar cópia</button>' +
+            '<button type="button" id="bk-import" class="pill">Importar cópia</button>' +
+            '<input type="file" id="bk-file" accept="application/json,.json" style="display:none">' +
+          '</div><p id="bk-msg" style="margin:8px 0 0;font-size:14px" class="dim"></p></div>';
+
+        app.innerHTML = html;
+
+        document.getElementById("q-new").addEventListener("click", function () {
+          ui.view = { kind: "new" }; render(); window.scrollTo(0, 0);
+        });
+        var searchEl = document.getElementById("q-search");
+        if (searchEl) {
+          searchEl.addEventListener("input", function () {
+            ui.search = searchEl.value;
+            var pos = searchEl.selectionStart;
+            renderQuoteList();
+            var again = document.getElementById("q-search");
+            again.focus();
+            try { again.setSelectionRange(pos, pos); } catch (e) {}
+          });
+        }
+        app.querySelectorAll("[data-open]").forEach(function (b) {
+          b.addEventListener("click", function () {
+            ui.view = { kind: "detail", id: Number(b.getAttribute("data-open")) };
+            render(); window.scrollTo(0, 0);
+          });
+        });
+        document.getElementById("bk-export").addEventListener("click", exportBackup);
+        var fileEl = document.getElementById("bk-file");
+        document.getElementById("bk-import").addEventListener("click", function () { fileEl.click(); });
+        fileEl.addEventListener("change", function () {
+          if (fileEl.files && fileEl.files[0]) importBackup(fileEl.files[0]);
+        });
+      }
+
+      function exportBackup() {
+        var blob = new Blob([JSON.stringify(DB, null, 2)], { type: "application/json" });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement("a");
+        a.href = url;
+        a.download = "orcamentos-cp-vidros-copia.json";
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
+        var msg = document.getElementById("bk-msg");
+        if (msg) msg.textContent = "Cópia exportada. Guarde o arquivo num lugar seguro.";
+      }
+
+      function importBackup(file) {
+        var reader = new FileReader();
+        reader.onload = function () {
+          var msg = document.getElementById("bk-msg");
+          try {
+            var data = JSON.parse(String(reader.result));
+            if (!data || !Array.isArray(data.quotes) || !Array.isArray(data.cash)) throw new Error("formato");
+            DB = data;
+            ensureProducts();
+            save();
+            ui.view = { kind: "list" };
+            render();
+          } catch (e) {
+            if (msg) { msg.textContent = "Não foi possível importar: o arquivo não é uma cópia válida."; msg.style.color = "var(--bad)"; }
+          }
+        };
+        reader.readAsText(file);
+      }
+
+      // ------------------------- formulário -------------------------
+      var draft = null; // estado do formulário em edição
+      var draftKey = 1;
+
+      function newDraftItem(from) {
+        return {
+          key: draftKey++,
+          description: from ? from.description : "",
+          width: from && from.widthMm != null ? String(from.widthMm) : "",
+          height: from && from.heightMm != null ? String(from.heightMm) : "",
+          quantity: from ? String(from.quantity) : "1",
+          priceMode: from ? from.priceMode : "unit",
+          price: from ? centsToInput(from.unitPriceCents) : "",
+        };
+      }
+
+      function draftItemSubtotal(it) {
+        var qty = parseInt(it.quantity, 10);
+        var price = parseMoneyToCents(it.price);
+        if (!isFinite(qty) || qty < 1 || price == null) return null;
+        if (it.priceMode === "m2") {
+          var w = parseInt(it.width, 10), h = parseInt(it.height, 10);
+          var area = areaM2(isFinite(w) ? w : null, isFinite(h) ? h : null);
+          if (area == null) return null;
+          return Math.round(area * price) * qty;
+        }
+        return qty * price;
+      }
+      function draftSubtotal() {
+        return draft.items.reduce(function (s, it) { return s + (draftItemSubtotal(it) || 0); }, 0);
+      }
+      function draftParsedDiscount() {
+        if (draft.discountType === "percent") return parsePercentToHundredths(draft.discountInput);
+        if (draft.discountType === "fixed") return parseMoneyToCents(draft.discountInput);
+        return null;
+      }
+      function draftDiscountCents() {
+        return discountCentsFor(draftSubtotal(), draft.discountType, draftParsedDiscount());
+      }
+      function draftTotal() {
+        return draftSubtotal() - draftDiscountCents();
+      }
+
+      function renderQuoteForm(existing) {
+        if (!draft || draft.forId !== (existing ? existing.id : 0)) {
+          draft = {
+            forId: existing ? existing.id : 0,
+            clientName: existing ? existing.clientName : "",
+            clientPhone: existing ? existing.clientPhone : "",
+            title: existing ? existing.title : "",
+            notes: existing ? existing.notes : "",
+            paymentTerms: existing ? existing.paymentTerms : "avista",
+            discountType: existing && existing.discountType ? existing.discountType : "none",
+            discountInput: existing
+              ? (existing.discountType === "percent" && existing.discountValue != null
+                  ? percentHundredthsToInput(existing.discountValue)
+                  : existing.discountType === "fixed" && existing.discountValue != null
+                    ? centsToInput(existing.discountValue)
+                    : "")
+              : "",
+            creditInstallments: existing && existing.creditInstallments != null ? String(existing.creditInstallments) : "1",
+            downPayment: existing && existing.downPaymentCents != null ? centsToInput(existing.downPaymentCents) : "",
+            downTouched: !!(existing && existing.downPaymentCents != null),
+            items: existing ? existing.items.map(newDraftItem) : [newDraftItem(null)],
+            error: null,
+          };
+        }
+        paintQuoteForm(existing);
+      }
+
+      function discountPreviewHtml(subtotal, discountCents, type, parsed) {
+        if (type === "none" || subtotal <= 0) return "";
+        return '<div class="num" style="margin-top:12px;border-top:1px solid var(--border);padding-top:10px;font-size:14px">' +
+          '<div style="display:flex;justify-content:space-between"><span class="dim">Subtotal dos itens</span><span style="font-weight:600">' + fmtBRL(subtotal) + "</span></div>" +
+          '<div style="display:flex;justify-content:space-between;margin-top:2px"><span class="dim">Desconto' + (type === "percent" && parsed != null ? " (" + percentLabel(parsed) + ")" : "") + '</span><span style="font-weight:700" class="good">− ' + fmtBRL(discountCents) + "</span></div>" +
+          '<div style="display:flex;justify-content:space-between;margin-top:4px"><span style="font-weight:700">Total com desconto</span><span style="font-weight:800;font-size:16px">' + fmtBRL(subtotal - discountCents) + "</span></div></div>";
+      }
+
+      function paintQuoteForm(existing) {
+        var subtotal = draftSubtotal();
+        var parsedDiscount = draftParsedDiscount();
+        var discountCents = draftDiscountCents();
+        var total = subtotal - discountCents;
+        var defaultSinal = split5050(total).sinal;
+        var typedSinal = parseMoneyToCents(draft.downPayment);
+        var effSinal = draft.paymentTerms === "sinal50" ? (draft.downTouched ? typedSinal : defaultSinal) : null;
+        var effEntrega = effSinal != null ? total - effSinal : null;
+
+        var html = "<h2>" + (existing ? "Editar orçamento" : "Novo orçamento") + "</h2>";
+        html += '<div class="stack" style="margin-top:16px">';
+        html += '<label class="field"><span>Cliente *</span><input class="input" id="f-client" placeholder="Nome do cliente" autocomplete="name" value="' + esc(draft.clientName) + '"></label>';
+        html += '<div style="display:grid;grid-template-columns:1fr;gap:12px" id="f-row2">' +
+          '<label class="field"><span>WhatsApp do cliente</span><input class="input" id="f-phone" placeholder="(85) 99999-9999" inputmode="tel" autocomplete="tel" value="' + esc(draft.clientPhone) + '"></label>' +
+          '<label class="field"><span>Serviço / obra</span><input class="input" id="f-title" placeholder="Ex.: Portão de alumínio" value="' + esc(draft.title) + '"></label></div>';
+        html += "</div>";
+
+        html += '<h3 style="margin:24px 0 0;font-size:16px;font-weight:700">Itens</h3>';
+        html += '<div class="stack" style="margin-top:8px">';
+        draft.items.forEach(function (it, idx) {
+          var subtotal = draftItemSubtotal(it);
+          var w = parseInt(it.width, 10), h = parseInt(it.height, 10);
+          var area = areaM2(isFinite(w) ? w : null, isFinite(h) ? h : null);
+          html += '<div class="card" style="padding:12px" data-item="' + it.key + '">' +
+            '<div class="row" style="justify-content:space-between"><span style="font-size:14px;font-weight:700" class="dim">Item ' + (idx + 1) + "</span>" +
+            (draft.items.length > 1 ? '<button type="button" data-remove="' + it.key + '" style="padding:4px 8px;font-size:14px;font-weight:600" class="bad">Remover</button>' : "") +
+            "</div>" +
+            '<label class="field" style="margin-top:8px"><span>Descrição</span><input class="input" data-f="description" placeholder="Ex.: Folha de vidro temperado 8 mm" value="' + esc(it.description) + '"></label>' +
+            '<div id="sugg-' + it.key + '"></div>' +
+            '<div class="seg" style="margin-top:12px" role="group" aria-label="Como calcular o preço do item ' + (idx + 1) + '">' +
+              '<button type="button" data-mode="unit" class="' + (it.priceMode === "unit" ? "on" : "") + '" aria-pressed="' + (it.priceMode === "unit") + '">Por unidade</button>' +
+              '<button type="button" data-mode="m2" class="' + (it.priceMode === "m2" ? "on" : "") + '" aria-pressed="' + (it.priceMode === "m2") + '">Por m²</button>' +
+            "</div>" +
+            '<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px">' +
+              '<label class="field"><span>Largura (mm)</span><input class="input" data-f="width" inputmode="numeric" placeholder="—" value="' + esc(it.width) + '" aria-label="Largura do item ' + (idx + 1) + ' em milímetros"></label>' +
+              '<label class="field"><span>Altura (mm)</span><input class="input" data-f="height" inputmode="numeric" placeholder="—" value="' + esc(it.height) + '" aria-label="Altura do item ' + (idx + 1) + ' em milímetros"></label>' +
+              '<label class="field"><span>Quantidade</span><input class="input" data-f="quantity" inputmode="numeric" value="' + esc(it.quantity) + '" aria-label="Quantidade do item ' + (idx + 1) + '"></label>' +
+              '<label class="field"><span>' + (it.priceMode === "m2" ? "Preço por m² (R$)" : "Preço unitário (R$)") + '</span><input class="input" data-f="price" inputmode="decimal" placeholder="0,00" value="' + esc(it.price) + '" aria-label="Preço do item ' + (idx + 1) + ' em reais"></label>' +
+            "</div>" +
+            '<p id="area-' + it.key + '" style="margin:8px 0 0;font-size:14px" class="dim num">' +
+            (area != null ? "Área: " + fmtM2(area) + " m²" + (it.priceMode === "m2" ? " · preço calculado pela área" : "") : "") + "</p>" +
+            '<p id="sub-' + it.key + '" style="margin:8px 0 0;text-align:right;font-size:14px;font-weight:600" class="dim">' +
+            (subtotal != null ? 'Subtotal: <span style="color:var(--text)" class="num">' + fmtBRL(subtotal) + "</span>" : "") + "</p>" +
+            "</div>";
+        });
+        html += "</div>";
+        html += '<button type="button" id="f-add-item" style="width:100%;margin-top:12px;border:2px dashed var(--border);border-radius:var(--radius);padding:12px;font-size:16px;font-weight:700;color:var(--accent)">+ Adicionar item</button>';
+
+        // Desconto no valor total
+        html += '<div class="card" style="margin-top:20px;padding:12px">' +
+          '<span style="display:block;margin-bottom:4px;font-size:14px;font-weight:600">Desconto no valor total</span>' +
+          '<div class="seg" style="grid-template-columns:1fr 1fr 1fr" role="group" aria-label="Tipo de desconto no valor total">' +
+            '<button type="button" id="disc-none" class="' + (draft.discountType === "none" ? "on" : "") + '" aria-pressed="' + (draft.discountType === "none") + '">Sem desconto</button>' +
+            '<button type="button" id="disc-percent" class="' + (draft.discountType === "percent" ? "on" : "") + '" aria-pressed="' + (draft.discountType === "percent") + '">% Porcentagem</button>' +
+            '<button type="button" id="disc-fixed" class="' + (draft.discountType === "fixed" ? "on" : "") + '" aria-pressed="' + (draft.discountType === "fixed") + '">R$ Valor</button>' +
+          "</div>";
+        if (draft.discountType === "percent") {
+          html += '<div style="margin-top:12px"><label class="field"><span>Desconto (%)</span>' +
+            '<input class="input" id="f-disc-input" inputmode="decimal" placeholder="Ex.: 10" aria-label="Desconto em porcentagem no valor total" value="' + esc(draft.discountInput) + '"></label>' +
+            '<p style="margin:6px 0 0;font-size:14px" class="dim">Ex.: 10 para 10% de desconto, 10,5 para 10,5%.</p></div>';
+        }
+        if (draft.discountType === "fixed") {
+          html += '<div style="margin-top:12px"><label class="field"><span>Valor do desconto (R$)</span>' +
+            '<input class="input" id="f-disc-input" inputmode="decimal" placeholder="0,00" aria-label="Valor do desconto em reais no valor total" value="' + esc(draft.discountInput) + '"></label></div>';
+        }
+        html += '<div id="f-disc-preview">' + discountPreviewHtml(subtotal, discountCents, draft.discountType, parsedDiscount) + "</div>";
+        html += "</div>";
+
+        // Forma de pagamento
+        var draftCardN = cardInstallmentsOf(draft);
+        html += '<div style="margin-top:20px"><span style="display:block;margin-bottom:4px;font-size:14px;font-weight:600">Forma de pagamento</span>' +
+          '<div class="seg" style="grid-template-columns:1fr 1fr 1fr" role="group" aria-label="Forma de pagamento do orçamento">' +
+            '<button type="button" id="pay-avista" class="' + (draft.paymentTerms === "avista" ? "on" : "") + '" aria-pressed="' + (draft.paymentTerms === "avista") + '">À vista</button>' +
+            '<button type="button" id="pay-sinal" class="' + (draft.paymentTerms === "sinal50" ? "on" : "") + '" aria-pressed="' + (draft.paymentTerms === "sinal50") + '">Sinal 50% + entrega</button>' +
+            '<button type="button" id="pay-cartao" class="' + (draft.paymentTerms === "cartao" ? "on" : "") + '" aria-pressed="' + (draft.paymentTerms === "cartao") + '">Cartão de crédito</button>' +
+          "</div>";
+        if (draft.paymentTerms === "cartao") {
+          var cardOpts = "";
+          for (var ci = 1; ci <= 12; ci++) {
+            cardOpts += '<option value="' + ci + '"' + (draftCardN === ci ? " selected" : "") + ">" + ci + "x" + (ci === 1 ? " — à vista no cartão" : "") + "</option>";
+          }
+          html += '<div style="margin-top:12px"><label class="field"><span>Parcelas no cartão</span>' +
+            '<select class="input" id="f-card-inst" aria-label="Número de parcelas no cartão de crédito">' + cardOpts + "</select></label>" +
+            '<p id="f-card-info" style="margin:6px 0 0;font-size:14px" class="dim num">' +
+            (total > 0
+              ? (draftCardN <= 1
+                  ? "Total no cartão: " + '<span style="font-weight:700;color:var(--text)">' + fmtBRL(total) + "</span> em 1x."
+                  : draftCardN + "x de " + '<span style="font-weight:700;color:var(--text)">' + fmtBRL(installmentCents(total, draftCardN)) + "</span> no cartão de crédito.")
+              : "Informe os itens para ver o valor das parcelas.") +
+            "</p></div>";
+        }
+        if (draft.paymentTerms === "sinal50") {
+          html += '<div style="margin-top:12px"><label class="field"><span>Valor de entrada / sinal (R$)</span>' +
+            '<input class="input" id="f-down" inputmode="decimal" placeholder="0,00" aria-label="Valor de entrada do orçamento em reais" value="' +
+            esc(draft.downTouched ? draft.downPayment : (total > 0 ? centsToInput(defaultSinal) : "")) + '"></label>' +
+            '<p id="f-down-info" style="margin:6px 0 0;font-size:14px" class="dim num">' +
+            (draft.downTouched ? "Valor combinado com o cliente." : "Padrão: 50% do total. Toque no valor para mudar, se o cliente pagar outro valor.") +
+            (effEntrega != null && total > 0 ? ' Restante na entrega: <span style="font-weight:700;color:var(--text)">' + fmtBRL(effEntrega) + "</span>" : "") +
+            "</p>" +
+            (draft.downTouched ? '<button type="button" id="f-down-reset" style="margin-top:4px;padding:4px 0;font-size:14px;font-weight:600;color:var(--accent);text-decoration:underline">Voltar para 50% do total</button>' : "") +
+            "</div>";
+        }
+        html += "</div>";
+
+        html += '<label class="field" style="margin-top:16px"><span>Observações</span><textarea class="input" id="f-notes" rows="3" placeholder="Prazo, forma de pagamento, garantia…">' + esc(draft.notes) + "</textarea></label>";
+
+        if (draft.error) html += '<p class="err" role="alert">' + esc(draft.error) + "</p>";
+
+        html += '<div class="stickybar"><div class="grow"><p style="margin:0;font-size:12px;font-weight:600" class="dim" id="f-total-label">' + (discountCents > 0 ? "TOTAL COM DESCONTO" : "TOTAL") + "</p>" +
+          '<p class="num dim" style="margin:0;font-size:12px" id="f-total-sub">' + (discountCents > 0 ? '<span style="text-decoration:line-through">' + fmtBRL(subtotal) + "</span> · desconto −" + fmtBRL(discountCents) : "") + "</p>" +
+          '<p class="num" style="margin:0;font-size:24px;font-weight:800" id="f-total">' + fmtBRL(total) + "</p></div>" +
+          '<button type="button" id="f-cancel" style="padding:12px 16px;font-size:16px;font-weight:700" class="dim">Cancelar</button>' +
+          '<button type="button" id="f-save" class="btn-accent">Salvar</button></div>';
+
+        app.innerHTML = html;
+        bindQuoteForm(existing);
+      }
+
+      function bindQuoteForm(existing) {
+        function bind(id, prop) {
+          var el = document.getElementById(id);
+          if (el) el.addEventListener("input", function () { draft[prop] = el.value; });
+        }
+        bind("f-client", "clientName");
+        bind("f-phone", "clientPhone");
+        bind("f-title", "title");
+        bind("f-notes", "notes");
+
+        // Sugestões de produtos salvos sob a descrição do item: um toque
+        // reaproveita nome, preço, modo de preço e medidas do produto.
+        function renderSuggestions(item) {
+          var box = document.getElementById("sugg-" + item.key);
+          if (!box) return;
+          var typed = productKey(item.description);
+          var matches = (DB.products || []).filter(function (p) {
+            if (!typed) return true;
+            if (p.key === typed) return false;
+            return p.key.indexOf(typed) >= 0;
+          }).slice().sort(function (a, b) { return (b.updatedAt || 0) - (a.updatedAt || 0); }).slice(0, 5);
+          if (!matches.length) { box.innerHTML = ""; return; }
+          var html = '<p style="margin:8px 0 6px;font-size:12px;font-weight:700" class="dim">PRODUTOS SALVOS — TOQUE PARA USAR</p><div style="display:flex;flex-wrap:wrap;gap:8px">';
+          matches.forEach(function (p) {
+            html += '<button type="button" class="pill" data-sugg="' + p.id + '" style="font-size:14px">' + esc(p.name) +
+              ' · <span class="num">' + fmtBRL(p.priceCents) + (p.priceMode === "m2" ? "/m²" : "") + "</span>" +
+              (p.widthMm != null && p.heightMm != null ? ' <span class="dim num">' + p.widthMm + "×" + p.heightMm + "</span>" : "") +
+              "</button>";
+          });
+          html += "</div>";
+          box.innerHTML = html;
+          box.querySelectorAll("[data-sugg]").forEach(function (b) {
+            b.addEventListener("click", function () {
+              var p = findProduct(Number(b.getAttribute("data-sugg")));
+              if (!p) return;
+              item.description = p.name;
+              item.priceMode = p.priceMode;
+              item.price = centsToInput(p.priceCents);
+              item.width = p.widthMm != null ? String(p.widthMm) : "";
+              item.height = p.heightMm != null ? String(p.heightMm) : "";
+              paintQuoteForm(existing);
+            });
+          });
+        }
+
+        app.querySelectorAll("[data-item]").forEach(function (card) {
+          var key = Number(card.getAttribute("data-item"));
+          var item = draft.items.filter(function (x) { return x.key === key; })[0];
+          card.querySelectorAll("[data-f]").forEach(function (input) {
+            input.addEventListener("input", function () {
+              item[input.getAttribute("data-f")] = input.value;
+              refreshFormTotals();
+              if (input.getAttribute("data-f") === "description") renderSuggestions(item);
+            });
+            if (input.getAttribute("data-f") === "description") {
+              input.addEventListener("focus", function () { renderSuggestions(item); });
+            }
+          });
+          renderSuggestions(item);
+          card.querySelectorAll("[data-mode]").forEach(function (b) {
+            b.addEventListener("click", function () {
+              item.priceMode = b.getAttribute("data-mode");
+              paintQuoteForm(existing);
+            });
+          });
+          var rm = card.querySelector("[data-remove]");
+          if (rm) rm.addEventListener("click", function () {
+            draft.items = draft.items.filter(function (x) { return x.key !== key; });
+            paintQuoteForm(existing);
+          });
+        });
+
+        document.getElementById("f-add-item").addEventListener("click", function () {
+          draft.items.push(newDraftItem(null));
+          paintQuoteForm(existing);
+        });
+        document.getElementById("disc-none").addEventListener("click", function () {
+          draft.discountType = "none"; paintQuoteForm(existing);
+        });
+        document.getElementById("disc-percent").addEventListener("click", function () {
+          draft.discountType = "percent"; paintQuoteForm(existing);
+        });
+        document.getElementById("disc-fixed").addEventListener("click", function () {
+          draft.discountType = "fixed"; paintQuoteForm(existing);
+        });
+        var discInput = document.getElementById("f-disc-input");
+        if (discInput) discInput.addEventListener("input", function () {
+          draft.discountInput = discInput.value;
+          refreshFormTotals();
+        });
+        document.getElementById("pay-avista").addEventListener("click", function () {
+          draft.paymentTerms = "avista"; paintQuoteForm(existing);
+        });
+        document.getElementById("pay-sinal").addEventListener("click", function () {
+          draft.paymentTerms = "sinal50"; paintQuoteForm(existing);
+        });
+        document.getElementById("pay-cartao").addEventListener("click", function () {
+          draft.paymentTerms = "cartao"; paintQuoteForm(existing);
+        });
+        var cardSel = document.getElementById("f-card-inst");
+        if (cardSel) cardSel.addEventListener("change", function () {
+          draft.creditInstallments = cardSel.value;
+          paintQuoteForm(existing);
+        });
+        var down = document.getElementById("f-down");
+        if (down) down.addEventListener("input", function () {
+          draft.downTouched = true;
+          draft.downPayment = down.value;
+          refreshFormTotals();
+        });
+        var reset = document.getElementById("f-down-reset");
+        if (reset) reset.addEventListener("click", function () {
+          draft.downTouched = false; draft.downPayment = ""; paintQuoteForm(existing);
+        });
+
+        document.getElementById("f-cancel").addEventListener("click", function () {
+          draft = null;
+          if (ui.recvEditId != null) { ui.recvEditId = null; render(); window.scrollTo(0, 0); return; }
+          ui.view = existing ? { kind: "detail", id: existing.id } : { kind: "list" };
+          render(); window.scrollTo(0, 0);
+        });
+        document.getElementById("f-save").addEventListener("click", function () { saveQuoteForm(existing); });
+      }
+
+      // Atualiza total, áreas, subtotais e restante direto nos nós da tela,
+      // sem redesenhar o formulário (para não perder o foco ao digitar).
+      function refreshFormTotals() {
+        var subtotal = draftSubtotal();
+        var discountCents = draftDiscountCents();
+        var total = subtotal - discountCents;
+        var t = document.getElementById("f-total");
+        if (t) t.textContent = fmtBRL(total);
+        var tLabel = document.getElementById("f-total-label");
+        if (tLabel) tLabel.textContent = discountCents > 0 ? "TOTAL COM DESCONTO" : "TOTAL";
+        var tSub = document.getElementById("f-total-sub");
+        if (tSub) tSub.innerHTML = discountCents > 0
+          ? '<span style="text-decoration:line-through">' + fmtBRL(subtotal) + "</span> · desconto −" + fmtBRL(discountCents)
+          : "";
+        var discPreview = document.getElementById("f-disc-preview");
+        if (discPreview) discPreview.innerHTML = discountPreviewHtml(subtotal, discountCents, draft.discountType, draftParsedDiscount());
+        draft.items.forEach(function (it) {
+          var w = parseInt(it.width, 10), h = parseInt(it.height, 10);
+          var area = areaM2(isFinite(w) ? w : null, isFinite(h) ? h : null);
+          var areaEl = document.getElementById("area-" + it.key);
+          if (areaEl) areaEl.textContent = area != null
+            ? "Área: " + fmtM2(area) + " m²" + (it.priceMode === "m2" ? " · preço calculado pela área" : "")
+            : "";
+          var subEl = document.getElementById("sub-" + it.key);
+          var subtotal = draftItemSubtotal(it);
+          if (subEl) subEl.innerHTML = subtotal != null
+            ? 'Subtotal: <span style="color:var(--text)" class="num">' + fmtBRL(subtotal) + "</span>"
+            : "";
+        });
+        if (draft.paymentTerms === "sinal50") {
+          var defaultSinal = split5050(total).sinal;
+          var typedSinal = parseMoneyToCents(draft.downPayment);
+          var effSinal = draft.downTouched ? typedSinal : defaultSinal;
+          var effEntrega = effSinal != null ? total - effSinal : null;
+          var down = document.getElementById("f-down");
+          if (down && !draft.downTouched && document.activeElement !== down) {
+            down.value = total > 0 ? centsToInput(defaultSinal) : "";
+          }
+          var info = document.getElementById("f-down-info");
+          if (info) {
+            info.innerHTML =
+              (draft.downTouched ? "Valor combinado com o cliente." : "Padrão: 50% do total. Toque no valor para mudar, se o cliente pagar outro valor.") +
+              (effEntrega != null && total > 0 ? ' Restante na entrega: <span style="font-weight:700;color:var(--text)">' + fmtBRL(effEntrega) + "</span>" : "");
+          }
+        }
+        if (draft.paymentTerms === "cartao") {
+          var cn = cardInstallmentsOf(draft);
+          var cInfo = document.getElementById("f-card-info");
+          if (cInfo) {
+            cInfo.innerHTML = total > 0
+              ? (cn <= 1
+                  ? 'Total no cartão: <span style="font-weight:700;color:var(--text)">' + fmtBRL(total) + "</span> em 1x."
+                  : cn + 'x de <span style="font-weight:700;color:var(--text)">' + fmtBRL(installmentCents(total, cn)) + "</span> no cartão de crédito.")
+              : "Informe os itens para ver o valor das parcelas.";
+          }
+        }
+      }
+
+      function saveQuoteForm(existing) {
+        if (!draft.clientName.trim()) { draft.error = "Informe o nome do cliente."; paintQuoteForm(existing); return; }
+        var payloadItems = [];
+        for (var i = 0; i < draft.items.length; i++) {
+          var it = draft.items[i];
+          if (!it.description.trim()) { draft.error = "Descreva todos os itens do orçamento."; paintQuoteForm(existing); return; }
+          var qty = parseInt(it.quantity, 10);
+          if (!isFinite(qty) || qty < 1) { draft.error = "A quantidade de cada item precisa ser pelo menos 1."; paintQuoteForm(existing); return; }
+          if (parseMoneyToCents(it.price) == null) { draft.error = "Informe o preço de cada item (ex.: 850,00)."; paintQuoteForm(existing); return; }
+          if (it.priceMode === "m2" && (!it.width.trim() || !it.height.trim())) {
+            draft.error = "Para o preço por m², informe a largura e a altura de cada item."; paintQuoteForm(existing); return;
+          }
+          if ((it.width.trim() && !/^\d+$/.test(it.width.trim())) || (it.height.trim() && !/^\d+$/.test(it.height.trim()))) {
+            draft.error = "As medidas são em milímetros, só números (ex.: 1200)."; paintQuoteForm(existing); return;
+          }
+          payloadItems.push({
+            id: DB.nextItem++,
+            description: it.description.trim(),
+            widthMm: it.width.trim() ? parseInt(it.width, 10) : null,
+            heightMm: it.height.trim() ? parseInt(it.height, 10) : null,
+            quantity: qty,
+            priceMode: it.priceMode,
+            unitPriceCents: parseMoneyToCents(it.price) || 0,
+          });
+        }
+        var subtotal = quoteTotalOf(payloadItems);
+        var parsedDiscount = draftParsedDiscount();
+        if (draft.discountType !== "none") {
+          if (parsedDiscount == null) {
+            draft.error = draft.discountType === "percent"
+              ? "Informe o desconto em porcentagem (ex.: 10 ou 10,5) ou escolha “Sem desconto”."
+              : "Informe o valor do desconto (ex.: 100,00) ou escolha “Sem desconto”.";
+            paintQuoteForm(existing); return;
+          }
+          if (parsedDiscount <= 0) { draft.error = "O desconto precisa ser maior que zero."; paintQuoteForm(existing); return; }
+          if (draft.discountType === "percent" && parsedDiscount > 10000) {
+            draft.error = "O desconto em porcentagem não pode passar de 100%."; paintQuoteForm(existing); return;
+          }
+          if (subtotal <= 0) { draft.error = "Adicione itens com valor para aplicar o desconto."; paintQuoteForm(existing); return; }
+          var dcCheck = discountCentsFor(subtotal, draft.discountType, parsedDiscount);
+          if (dcCheck <= 0 || dcCheck >= subtotal) {
+            draft.error = "O desconto não pode ser igual ou maior que o valor total dos itens."; paintQuoteForm(existing); return;
+          }
+        }
+        var discountCents = discountCentsFor(subtotal, draft.discountType, parsedDiscount);
+        var total = subtotal - discountCents;
+        var cardCents = null;
+        if (draft.paymentTerms === "cartao") {
+          cardCents = cardInstallmentsOf(draft);
+        }
+        var downCents = null;
+        if (draft.paymentTerms === "sinal50" && draft.downTouched) {
+          var typed = parseMoneyToCents(draft.downPayment);
+          if (typed == null) { draft.error = "Informe o valor de entrada (ex.: 300,00) ou volte para os 50%."; paintQuoteForm(existing); return; }
+          if (total > 0 && (typed <= 0 || typed >= total)) {
+            draft.error = "O valor de entrada precisa ser maior que zero e menor que o total do orçamento."; paintQuoteForm(existing); return;
+          }
+          downCents = typed;
+        }
+
+        // Cada item salvo no orçamento entra (ou se atualiza) em Produtos salvos.
+        payloadItems.forEach(function (pit) { registerProduct(pit, Date.now()); });
+
+        if (existing) {
+          existing.clientName = draft.clientName.trim();
+          existing.clientPhone = draft.clientPhone.trim();
+          existing.title = draft.title.trim();
+          existing.notes = draft.notes.trim();
+          existing.paymentTerms = draft.paymentTerms;
+          existing.creditInstallments = cardCents;
+          existing.downPaymentCents = downCents;
+          existing.discountType = draft.discountType;
+          existing.discountValue = draft.discountType === "none" ? null : parsedDiscount;
+          existing.discountCents = discountCents;
+          existing.subtotalCents = subtotal;
+          existing.items = payloadItems;
+          existing.totalCents = total;
+          existing.updatedAt = Date.now();
+          draft = null;
+          save();
+          if (ui.recvEditId === existing.id) { ui.recvEditId = null; }
+          else ui.view = { kind: "detail", id: existing.id };
+        } else {
+          var q = {
+            id: DB.nextQuote++,
+            clientName: draft.clientName.trim(),
+            clientPhone: draft.clientPhone.trim(),
+            title: draft.title.trim(),
+            notes: draft.notes.trim(),
+            status: "rascunho",
+            paymentTerms: draft.paymentTerms,
+            creditInstallments: cardCents,
+            downPaymentCents: downCents,
+            discountType: draft.discountType,
+            discountValue: draft.discountType === "none" ? null : parsedDiscount,
+            discountCents: discountCents,
+            subtotalCents: subtotal,
+            serviceDone: false,
+            remainderPaid: null,
+            totalCents: total,
+            items: payloadItems,
+            createdAt: Date.now(),
+            updatedAt: Date.now(),
+          };
+          DB.quotes.push(q);
+          draft = null;
+          save();
+          ui.view = { kind: "list" };
+        }
+        render(); window.scrollTo(0, 0);
+      }
+
+      // --------------------------- detalhe ---------------------------
+      var detailUi = { confirmDelete: false, received: false, askRemainder: false, editDown: false, editCard: false, downError: null, editDiscount: false, discType: "none", discInput: "", discError: null, forId: null };
+
+      function buildWhatsAppText(q) {
+        var lines = ["*ORÇAMENTO — CP VIDROS E ALUMÍNIO*", ""];
+        lines.push("Cliente: " + q.clientName);
+        if (q.title) lines.push("Serviço: " + q.title);
+        lines.push("", "*Itens:*");
+        q.items.forEach(function (it) {
+          var measures = it.widthMm != null && it.heightMm != null ? " (" + it.widthMm + " × " + it.heightMm + " mm)" : "";
+          var area = areaM2(it.widthMm, it.heightMm);
+          var priceNote = it.priceMode === "m2" && area != null ? " — " + fmtM2(area) + " m² × " + fmtBRL(it.unitPriceCents) + "/m²" : "";
+          lines.push("• " + it.quantity + "× " + it.description + measures + priceNote + " — " + fmtBRL(itemLineTotal(it)));
+        });
+        if (quoteDiscountCents(q) > 0) {
+          var dLabel = discountLabel(q);
+          lines.push("",
+            "Subtotal: " + fmtBRL(quoteSubtotal(q)),
+            "Desconto" + (dLabel ? " (" + dLabel + ")" : "") + ": −" + fmtBRL(quoteDiscountCents(q)),
+            "*Total com desconto: " + fmtBRL(q.totalCents) + "*");
+        } else {
+          lines.push("", "*Total: " + fmtBRL(q.totalCents) + "*");
+        }
+        if (q.paymentTerms === "sinal50") {
+          var sp = paymentSplit(q.totalCents, q.downPaymentCents);
+          lines.push("", "*Forma de pagamento:*",
+            sp.custom ? "Sinal (entrada): " + fmtBRL(sp.sinal) : "Sinal (50%): " + fmtBRL(sp.sinal),
+            sp.custom ? "Na entrega (restante): " + fmtBRL(sp.entrega) : "Na entrega (50%): " + fmtBRL(sp.entrega));
+        }
+        if (q.paymentTerms === "cartao") {
+          var cn2 = cardInstallmentsOf(q);
+          lines.push("", "*Forma de pagamento:*",
+            cn2 <= 1
+              ? "Cartão de crédito — à vista: " + fmtBRL(q.totalCents)
+              : "Cartão de crédito — " + cn2 + "x de " + fmtBRL(installmentCents(q.totalCents, cn2)));
+        }
+        if (q.paymentTerms === "avista") {
+          lines.push("", "*Forma de pagamento:*", "À vista: " + fmtBRL(q.totalCents));
+        }
+        if (q.notes) lines.push("", q.notes);
+        return lines.join("\n");
+      }
+
+      function renderQuoteDetail(id) {
+        var q = findQuote(id);
+        if (!q) { ui.view = { kind: "list" }; renderQuoteList(); return; }
+        if (detailUi.forId !== id) {
+          detailUi = { confirmDelete: false, received: false, askRemainder: false, editDown: false, editCard: false, downError: null, editDiscount: false, discType: "none", discInput: "", discError: null, forId: id };
+        }
+        var fromReceivable = ui.tab === "receivable";
+        var split = paymentSplit(q.totalCents, q.downPaymentCents);
+        var remainder = remainderOf(q);
+        var qSubtotal = quoteSubtotal(q);
+        var qDiscount = quoteDiscountCents(q);
+        var digits = q.clientPhone.replace(/\D/g, "");
+        var waNumber = digits.length >= 10 ? (digits.indexOf("55") === 0 ? digits : "55" + digits) : null;
+        var waText = encodeURIComponent(buildWhatsAppText(q));
+        var waHref = waNumber ? "https://wa.me/" + waNumber + "?text=" + waText : "https://wa.me/?text=" + waText;
+        var alreadyReceived = DB.cash.some(function (e) { return e.quoteId === q.id; });
+
+        var html = '<button type="button" id="d-back" style="padding:4px 0;font-size:16px;font-weight:700;color:var(--accent)">← ' + (fromReceivable ? "A receber" : "Orçamentos") + "</button>";
+        html += '<div style="display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:8px;margin-top:8px">' +
+          '<div style="min-width:0"><h2 style="font-size:24px">' + esc(q.clientName) + "</h2>" +
+          (q.title ? '<p style="margin:0;font-size:16px" class="dim">' + esc(q.title) + "</p>" : "") +
+          (q.clientPhone ? '<p style="margin:0;font-size:14px" class="dim">' + esc(q.clientPhone) + "</p>" : "") +
+          "</div>" +
+          '<span class="badge ' + q.status + '" style="font-size:14px;padding:4px 12px">' + STATUS_LABEL[q.status] + "</span></div>";
+
+        // Itens + total + pagamento
+        html += '<div class="card" style="margin-top:16px;overflow:hidden">';
+        q.items.forEach(function (it) {
+          var area = areaM2(it.widthMm, it.heightMm);
+          html += '<div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px;border-bottom:1px solid var(--border);padding:10px 12px">' +
+            '<div style="min-width:0"><p style="margin:0;font-weight:600">' + it.quantity + "× " + esc(it.description) + "</p>" +
+            (it.widthMm != null && it.heightMm != null ? '<p style="margin:0;font-size:14px" class="dim num">' + it.widthMm + " × " + it.heightMm + " mm · " + fmtM2(area || 0) + " m²</p>" : "") +
+            '<p style="margin:0;font-size:14px" class="dim num">' + (it.priceMode === "m2" ? fmtBRL(it.unitPriceCents) + " por m²" : fmtBRL(it.unitPriceCents) + " cada") + "</p></div>" +
+            '<p class="num" style="margin:0;font-weight:700;white-space:nowrap">' + fmtBRL(itemLineTotal(it)) + "</p></div>";
+        });
+        if (qDiscount > 0) {
+          html += '<div style="padding:12px;background:color-mix(in srgb, var(--accent) 5%, transparent)">' +
+            '<div class="num" style="display:flex;justify-content:space-between;font-size:14px"><span class="dim">Subtotal</span><span style="font-weight:600">' + fmtBRL(qSubtotal) + "</span></div>" +
+            '<div class="num" style="display:flex;justify-content:space-between;font-size:14px;margin-top:2px"><span class="dim">Desconto' + (discountLabel(q) ? " (" + discountLabel(q) + ")" : "") + '</span><span style="font-weight:700" class="good">− ' + fmtBRL(qDiscount) + "</span></div>" +
+            '<div style="display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--border);margin-top:8px;padding-top:8px">' +
+              '<span style="font-size:14px;font-weight:700" class="dim">TOTAL COM DESCONTO</span>' +
+              '<span class="num" style="font-size:24px;font-weight:800">' + fmtBRL(q.totalCents) + "</span></div></div>";
+        } else {
+          html += '<div style="display:flex;align-items:center;justify-content:space-between;padding:12px;background:color-mix(in srgb, var(--accent) 5%, transparent)">' +
+            '<span style="font-size:14px;font-weight:700" class="dim">TOTAL</span>' +
+            '<span class="num" style="font-size:24px;font-weight:800">' + fmtBRL(q.totalCents) + "</span></div>";
+        }
+
+        // Desconto: adicionar ou alterar direto no detalhe
+        html += '<div style="border-top:1px solid var(--border);padding:10px 12px">' +
+          '<div class="row" style="justify-content:space-between"><p style="margin:0;font-size:14px;font-weight:700" class="dim">Desconto</p>' +
+          (!detailUi.editDiscount ? '<button type="button" id="d-disc-edit" style="padding:4px 8px;font-size:14px;font-weight:700;color:var(--accent)">' + (qDiscount > 0 ? "Alterar desconto" : "Adicionar desconto") + "</button>" : "") +
+          "</div>" +
+          (!detailUi.editDiscount
+            ? '<p class="num dim" style="margin:4px 0 0;font-size:14px">' + (qDiscount > 0
+                ? "Desconto de " + fmtBRL(qDiscount) + (discountLabel(q) ? " (" + discountLabel(q) + ")" : "") + " já aplicado no total."
+                : "Sem desconto neste orçamento.") + "</p>"
+            : "");
+        if (detailUi.editDiscount) {
+          html += '<div style="margin-top:10px">' +
+            '<div class="seg" style="grid-template-columns:1fr 1fr 1fr" role="group" aria-label="Tipo de desconto no detalhe do orçamento">' +
+              '<button type="button" id="d-disc-none" class="' + (detailUi.discType === "none" ? "on" : "") + '" aria-pressed="' + (detailUi.discType === "none") + '">Sem desconto</button>' +
+              '<button type="button" id="d-disc-percent" class="' + (detailUi.discType === "percent" ? "on" : "") + '" aria-pressed="' + (detailUi.discType === "percent") + '">% Porcentagem</button>' +
+              '<button type="button" id="d-disc-fixed" class="' + (detailUi.discType === "fixed" ? "on" : "") + '" aria-pressed="' + (detailUi.discType === "fixed") + '">R$ Valor</button>' +
+            "</div>";
+          if (detailUi.discType === "percent") {
+            html += '<label class="field" style="margin-top:12px"><span>Desconto (%)</span>' +
+              '<input class="input" id="d-disc-input" inputmode="decimal" placeholder="Ex.: 10" aria-label="Desconto em porcentagem no detalhe do orçamento" value="' + esc(detailUi.discInput) + '"></label>';
+          }
+          if (detailUi.discType === "fixed") {
+            html += '<label class="field" style="margin-top:12px"><span>Valor do desconto (R$)</span>' +
+              '<input class="input" id="d-disc-input" inputmode="decimal" placeholder="0,00" aria-label="Valor do desconto em reais no detalhe do orçamento" value="' + esc(detailUi.discInput) + '"></label>';
+          }
+          html += (detailUi.discError ? '<p class="err" role="alert">' + esc(detailUi.discError) + "</p>" : "") +
+            '<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px">' +
+              '<button type="button" id="d-disc-save" style="border-radius:var(--radius);background:var(--accent);color:#fff;padding:8px 16px;font-size:14px;font-weight:700">Salvar desconto</button>' +
+              '<button type="button" id="d-disc-cancel" style="padding:8px;font-size:14px;font-weight:700" class="dim">Cancelar</button>' +
+            "</div></div>";
+        }
+        html += "</div>";
+
+        if (q.paymentTerms === "sinal50") {
+          html += '<div style="border-top:1px solid var(--border);padding:10px 12px">' +
+            '<div class="row" style="justify-content:space-between"><p style="margin:0;font-size:14px;font-weight:700" class="dim">Forma de pagamento</p>' +
+            (!detailUi.editDown ? '<button type="button" id="d-down-edit" style="padding:4px 8px;font-size:14px;font-weight:700;color:var(--accent)">Alterar valor de entrada</button>' : "") +
+            "</div>" +
+            '<div class="num" style="display:flex;justify-content:space-between;font-size:14px;margin-top:4px"><span class="dim">' + (split.custom ? "Sinal (entrada)" : "Sinal (50%)") + '</span><span style="font-weight:700">' + fmtBRL(split.sinal) + "</span></div>" +
+            '<div class="num" style="display:flex;justify-content:space-between;font-size:14px;margin-top:2px"><span class="dim">' + (split.custom ? "Na entrega (restante)" : "Na entrega (50%)") + '</span><span style="font-weight:700">' + fmtBRL(split.entrega) + "</span></div>";
+          if (detailUi.editDown) {
+            html += '<div style="margin-top:10px"><label class="field"><span>Novo valor de entrada (R$)</span>' +
+              '<input class="input" id="d-down-input" inputmode="decimal" placeholder="0,00" aria-label="Novo valor de entrada em reais" value="' + esc(centsToInput(split.sinal)) + '"></label>' +
+              (detailUi.downError ? '<p class="err" role="alert">' + esc(detailUi.downError) + "</p>" : "") +
+              '<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px">' +
+                '<button type="button" id="d-down-save" style="border-radius:var(--radius);background:var(--accent);color:#fff;padding:8px 16px;font-size:14px;font-weight:700">Salvar entrada</button>' +
+                (split.custom ? '<button type="button" id="d-down-50" class="pill" style="font-size:14px">Voltar para 50%</button>' : "") +
+                '<button type="button" id="d-down-cancel" style="padding:8px;font-size:14px;font-weight:700" class="dim">Cancelar</button>' +
+              "</div></div>";
+          }
+          html += "</div>";
+        }
+        if (q.paymentTerms === "cartao") {
+          var qCardN = cardInstallmentsOf(q);
+          html += '<div style="border-top:1px solid var(--border);padding:10px 12px">' +
+            '<div class="row" style="justify-content:space-between"><p style="margin:0;font-size:14px;font-weight:700" class="dim">Forma de pagamento</p>' +
+            (!detailUi.editCard ? '<button type="button" id="d-card-edit" style="padding:4px 8px;font-size:14px;font-weight:700;color:var(--accent)">Alterar parcelas</button>' : "") +
+            "</div>" +
+            '<div class="num" style="display:flex;justify-content:space-between;font-size:14px;margin-top:4px"><span class="dim">Cartão de crédito</span><span style="font-weight:700">' + (qCardN <= 1 ? "À vista — " + fmtBRL(q.totalCents) : qCardN + "x de " + fmtBRL(installmentCents(q.totalCents, qCardN))) + "</span></div>" +
+            (qCardN > 1 ? '<div class="num" style="display:flex;justify-content:space-between;font-size:14px;margin-top:2px"><span class="dim">Total no cartão</span><span style="font-weight:700">' + fmtBRL(q.totalCents) + "</span></div>" : "");
+          if (detailUi.editCard) {
+            var dCardOpts = "";
+            for (var dci = 1; dci <= 12; dci++) {
+              dCardOpts += '<option value="' + dci + '"' + (qCardN === dci ? " selected" : "") + ">" + dci + "x" + (dci === 1 ? " — à vista no cartão" : "") + "</option>";
+            }
+            html += '<div style="margin-top:10px"><label class="field"><span>Número de parcelas</span>' +
+              '<select class="input" id="d-card-input" aria-label="Número de parcelas no cartão de crédito">' + dCardOpts + "</select></label>" +
+              '<p id="d-card-preview" style="margin:6px 0 0;font-size:14px" class="dim num">' + esc(cardPaymentLabel(q.totalCents, qCardN)) + "</p>" +
+              '<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px">' +
+                '<button type="button" id="d-card-save" style="border-radius:var(--radius);background:var(--accent);color:#fff;padding:8px 16px;font-size:14px;font-weight:700">Salvar parcelas</button>' +
+                '<button type="button" id="d-card-cancel" style="padding:8px;font-size:14px;font-weight:700" class="dim">Cancelar</button>' +
+              "</div></div>";
+          }
+          html += "</div>";
+        }
+        if (q.paymentTerms === "avista" || !q.paymentTerms) {
+          html += '<div style="border-top:1px solid var(--border);padding:10px 12px">' +
+            '<div class="num" style="display:flex;justify-content:space-between;font-size:14px"><span class="dim" style="font-weight:700">Forma de pagamento</span><span style="font-weight:700">À vista — ' + fmtBRL(q.totalCents) + "</span></div></div>";
+        }
+        html += "</div>";
+
+        if (q.notes) html += '<p style="margin:12px 0 0;font-size:14px;white-space:pre-wrap" class="dim">' + esc(q.notes) + "</p>";
+
+        html += '<a id="d-wa" href="' + waHref + '" target="_blank" rel="noreferrer" style="display:block;width:100%;margin-top:16px;border-radius:var(--radius);background:var(--good);padding:14px;text-align:center;font-size:18px;font-weight:800;color:#fff;text-decoration:none">Enviar no WhatsApp</a>';
+
+        // Status
+        html += '<div style="margin-top:16px"><p style="margin:0;font-size:14px;font-weight:600" class="dim">Status</p><div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:6px">';
+        STATUS_ORDER.forEach(function (s) {
+          html += '<button type="button" class="pill' + (q.status === s ? " on" : "") + '" data-status="' + s + '" aria-pressed="' + (q.status === s) + '">' + STATUS_LABEL[s] + "</button>";
+        });
+        html += "</div></div>";
+
+        // Recebimento no caixa
+        if (q.status === "aprovado") {
+          if (detailUi.received || alreadyReceived) {
+            html += '<p style="margin:16px 0 0;border-radius:var(--radius);background:color-mix(in srgb, var(--good) 15%, transparent);padding:10px 12px;font-size:14px;font-weight:700" class="good">Recebimento lançado no caixa ✓</p>';
+          } else {
+            html += '<button type="button" id="d-receive" style="width:100%;margin-top:16px;border:2px solid var(--good);border-radius:var(--radius);padding:12px;font-size:16px;font-weight:700" class="good" ' + (q.totalCents <= 0 ? "disabled" : "") + ">Lançar recebimento de " + fmtBRL(q.totalCents) + " no caixa" + (q.paymentTerms === "cartao" ? " — Cartão " + cardInstallmentsOf(q) + "x" : "") + "</button>" +
+              (q.paymentTerms === "cartao" ? '<p style="margin:6px 0 0;font-size:14px;text-align:center" class="dim">No cartão, o total entra de uma vez no caixa, não parcela a parcela.</p>' : "");
+          }
+        }
+
+        // Serviço / conclusão
+        html += '<div style="margin-top:16px"><p style="margin:0;font-size:14px;font-weight:600" class="dim">Serviço</p>';
+        if (q.serviceDone) {
+          html += '<div class="card" style="margin-top:6px;padding:12px"><p style="margin:0;font-weight:700" class="good">Serviço concluído ✓</p>';
+          if (q.remainderPaid) {
+            html += '<p style="margin:4px 0 0;font-size:14px;font-weight:600" class="good">Restante pago ✓</p>';
+          } else {
+            html += '<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-top:6px">' +
+              '<p class="num" style="margin:0;font-size:14px">Restante a receber: <span style="font-weight:700">' + fmtBRL(remainder) + "</span></p>" +
+              '<button type="button" id="d-rem-paid" style="border-radius:var(--radius);background:var(--good);color:#fff;padding:8px 12px;font-size:14px;font-weight:700">Marcar restante como pago</button></div>';
+          }
+          html += '<button type="button" id="d-undo" style="margin-top:8px;padding:4px 0;font-size:14px;font-weight:600;text-decoration:underline" class="dim">Desfazer conclusão</button></div>';
+        } else if (detailUi.askRemainder) {
+          html += '<div style="margin-top:6px;border:2px solid var(--good);border-radius:var(--radius);background:var(--surface);padding:12px">' +
+            '<p style="margin:0;font-weight:700">O restante já foi pago?</p>' +
+            '<p class="num dim" style="margin:2px 0 0;font-size:14px">Restante: ' + fmtBRL(remainder) +
+            (q.paymentTerms === "sinal50" ? (split.custom ? " (restante na entrega)" : " (50% na entrega)") : q.paymentTerms === "cartao" ? " (cartão de crédito — " + cardInstallmentsOf(q) + "x)" : "") + "</p>" +
+            '<div class="seg" style="margin-top:12px">' +
+              '<button type="button" id="d-done-yes" class="on good">Sim, já foi pago</button>' +
+              '<button type="button" id="d-done-no">Não, ainda falta</button>' +
+            "</div>" +
+            '<button type="button" id="d-done-cancel" style="width:100%;margin-top:8px;padding:4px;font-size:14px;font-weight:600" class="dim">Cancelar</button></div>';
+        } else {
+          html += '<button type="button" id="d-done" style="width:100%;margin-top:6px;border:2px solid var(--accent);border-radius:var(--radius);padding:12px;font-size:16px;font-weight:700;color:var(--accent)">Marcar serviço como concluído</button>';
+        }
+        html += "</div>";
+
+        // Editar / excluir
+        html += '<div style="display:flex;gap:12px;margin-top:24px;padding-bottom:8px">' +
+          '<button type="button" id="d-edit" class="card" style="flex:1;padding:12px;font-size:16px;font-weight:700">Editar</button>' +
+          (detailUi.confirmDelete
+            ? '<button type="button" id="d-del-confirm" style="flex:1;border-radius:var(--radius);background:var(--bad);color:#fff;padding:12px;font-size:16px;font-weight:700">Confirmar exclusão</button>'
+            : '<button type="button" id="d-del" class="card bad" style="flex:1;padding:12px;font-size:16px;font-weight:700">Excluir</button>') +
+          "</div>";
+
+        app.innerHTML = html;
+
+        document.getElementById("d-back").addEventListener("click", function () {
+          if (ui.tab === "receivable") { ui.recvDetailId = null; ui.recvEditId = null; render(); window.scrollTo(0, 0); return; }
+          ui.view = { kind: "list" }; render(); window.scrollTo(0, 0);
+        });
+        document.getElementById("d-wa").addEventListener("click", function () {
+          if (q.status === "rascunho") { q.status = "enviado"; q.updatedAt = Date.now(); save(); }
+        });
+        app.querySelectorAll("[data-status]").forEach(function (b) {
+          b.addEventListener("click", function () {
+            q.status = b.getAttribute("data-status"); q.updatedAt = Date.now(); save(); renderQuoteDetail(id);
+          });
+        });
+        var receiveBtn = document.getElementById("d-receive");
+        if (receiveBtn) receiveBtn.addEventListener("click", function () {
+          // Cartão de crédito: lança o total de uma vez no caixa (um único
+          // lançamento com o valor cheio, não uma entrada por parcela),
+          // com o rótulo "Cartão Nx" na descrição.
+          DB.cash.push({
+            id: DB.nextCash++,
+            kind: "entrada",
+            description: "Recebimento — orçamento de " + q.clientName + (q.title ? " (" + q.title + ")" : "") + (q.paymentTerms === "cartao" ? " — Cartão " + cardInstallmentsOf(q) + "x" : ""),
+            amountCents: q.totalCents,
+            date: todayISO(),
+            quoteId: q.id,
+          });
+          detailUi.received = true;
+          save();
+          renderQuoteDetail(id);
+        });
+        var discEdit = document.getElementById("d-disc-edit");
+        if (discEdit) discEdit.addEventListener("click", function () {
+          detailUi.discType = q.discountType || "none";
+          if (q.discountType === "percent" && q.discountValue != null) detailUi.discInput = percentHundredthsToInput(q.discountValue);
+          else if (q.discountType === "fixed" && q.discountValue != null) detailUi.discInput = centsToInput(q.discountValue);
+          else detailUi.discInput = "";
+          detailUi.discError = null;
+          detailUi.editDiscount = true;
+          renderQuoteDetail(id);
+        });
+        ["none", "percent", "fixed"].forEach(function (t) {
+          var b = document.getElementById("d-disc-" + t);
+          if (b) b.addEventListener("click", function () {
+            var inp = document.getElementById("d-disc-input");
+            if (inp) detailUi.discInput = inp.value;
+            detailUi.discType = t; detailUi.discError = null; renderQuoteDetail(id);
+          });
+        });
+        var discSave = document.getElementById("d-disc-save");
+        if (discSave) discSave.addEventListener("click", function () {
+          var sub = quoteSubtotal(q);
+          if (detailUi.discType === "none") {
+            q.discountType = "none"; q.discountValue = null; q.discountCents = 0;
+            q.subtotalCents = sub; q.totalCents = sub;
+          } else {
+            var inp2 = document.getElementById("d-disc-input");
+            var rawDisc = inp2 ? inp2.value : detailUi.discInput;
+            var parsedD = detailUi.discType === "percent" ? parsePercentToHundredths(rawDisc) : parseMoneyToCents(rawDisc);
+            if (parsedD == null) {
+              detailUi.discError = detailUi.discType === "percent"
+                ? "Informe o desconto em porcentagem (ex.: 10 ou 10,5)."
+                : "Informe o valor do desconto (ex.: 100,00).";
+              detailUi.discInput = rawDisc; renderQuoteDetail(id); return;
+            }
+            if (parsedD <= 0) { detailUi.discError = "O desconto precisa ser maior que zero."; detailUi.discInput = rawDisc; renderQuoteDetail(id); return; }
+            if (detailUi.discType === "percent" && parsedD > 10000) {
+              detailUi.discError = "O desconto em porcentagem não pode passar de 100%."; detailUi.discInput = rawDisc; renderQuoteDetail(id); return;
+            }
+            var centsD = discountCentsFor(sub, detailUi.discType, parsedD);
+            if (centsD <= 0 || centsD >= sub) {
+              detailUi.discError = "O desconto não pode ser igual ou maior que o valor total dos itens."; detailUi.discInput = rawDisc; renderQuoteDetail(id); return;
+            }
+            q.discountType = detailUi.discType; q.discountValue = parsedD; q.discountCents = centsD;
+            q.subtotalCents = sub; q.totalCents = sub - centsD;
+          }
+          // Se a entrada combinada ficou maior ou igual ao novo total,
+          // volta para o padrão de 50%.
+          if (q.downPaymentCents != null && q.downPaymentCents >= q.totalCents) q.downPaymentCents = null;
+          q.updatedAt = Date.now();
+          detailUi.editDiscount = false; detailUi.discError = null;
+          save(); renderQuoteDetail(id);
+        });
+        var discCancel = document.getElementById("d-disc-cancel");
+        if (discCancel) discCancel.addEventListener("click", function () {
+          detailUi.editDiscount = false; detailUi.discError = null; renderQuoteDetail(id);
+        });
+        var downEdit = document.getElementById("d-down-edit");
+        if (downEdit) downEdit.addEventListener("click", function () {
+          detailUi.editDown = true; detailUi.downError = null; renderQuoteDetail(id);
+        });
+        var downSave = document.getElementById("d-down-save");
+        if (downSave) downSave.addEventListener("click", function () {
+          var cents = parseMoneyToCents(document.getElementById("d-down-input").value);
+          if (cents == null) { detailUi.downError = "Informe o valor de entrada (ex.: 300,00)."; renderQuoteDetail(id); return; }
+          if (cents <= 0 || cents >= q.totalCents) {
+            detailUi.downError = "O valor de entrada precisa ser maior que zero e menor que o total do orçamento."; renderQuoteDetail(id); return;
+          }
+          q.downPaymentCents = cents; q.updatedAt = Date.now();
+          detailUi.editDown = false; detailUi.downError = null;
+          save(); renderQuoteDetail(id);
+        });
+        var down50 = document.getElementById("d-down-50");
+        if (down50) down50.addEventListener("click", function () {
+          q.downPaymentCents = null; q.updatedAt = Date.now();
+          detailUi.editDown = false; detailUi.downError = null;
+          save(); renderQuoteDetail(id);
+        });
+        var downCancel = document.getElementById("d-down-cancel");
+        if (downCancel) downCancel.addEventListener("click", function () {
+          detailUi.editDown = false; detailUi.downError = null; renderQuoteDetail(id);
+        });
+        var cardEdit = document.getElementById("d-card-edit");
+        if (cardEdit) cardEdit.addEventListener("click", function () {
+          detailUi.editCard = true; renderQuoteDetail(id);
+        });
+        var cardInput = document.getElementById("d-card-input");
+        if (cardInput) cardInput.addEventListener("change", function () {
+          var preview = document.getElementById("d-card-preview");
+          if (preview) preview.textContent = cardPaymentLabel(q.totalCents, parseInt(cardInput.value, 10) || 1);
+        });
+        var cardSave = document.getElementById("d-card-save");
+        if (cardSave) cardSave.addEventListener("click", function () {
+          var sel = document.getElementById("d-card-input");
+          var n = sel ? parseInt(sel.value, 10) : 1;
+          if (!isFinite(n) || n < 1) n = 1;
+          if (n > 12) n = 12;
+          q.creditInstallments = n; q.updatedAt = Date.now();
+          detailUi.editCard = false;
+          save(); renderQuoteDetail(id);
+        });
+        var cardCancel = document.getElementById("d-card-cancel");
+        if (cardCancel) cardCancel.addEventListener("click", function () {
+          detailUi.editCard = false; renderQuoteDetail(id);
+        });
+        var doneBtn = document.getElementById("d-done");
+        if (doneBtn) doneBtn.addEventListener("click", function () { detailUi.askRemainder = true; renderQuoteDetail(id); });
+        var doneYes = document.getElementById("d-done-yes");
+        if (doneYes) doneYes.addEventListener("click", function () { concludeService(q, true, id); });
+        var doneNo = document.getElementById("d-done-no");
+        if (doneNo) doneNo.addEventListener("click", function () { concludeService(q, false, id); });
+        var doneCancel = document.getElementById("d-done-cancel");
+        if (doneCancel) doneCancel.addEventListener("click", function () { detailUi.askRemainder = false; renderQuoteDetail(id); });
+        var remPaid = document.getElementById("d-rem-paid");
+        if (remPaid) remPaid.addEventListener("click", function () {
+          q.remainderPaid = true; q.updatedAt = Date.now(); save(); renderQuoteDetail(id);
+        });
+        var undo = document.getElementById("d-undo");
+        if (undo) undo.addEventListener("click", function () {
+          q.serviceDone = false; q.remainderPaid = null; q.updatedAt = Date.now(); save(); renderQuoteDetail(id);
+        });
+        document.getElementById("d-edit").addEventListener("click", function () {
+          draft = null;
+          if (ui.tab === "receivable") { ui.recvEditId = id; render(); window.scrollTo(0, 0); return; }
+          ui.view = { kind: "edit", id: id };
+          render(); window.scrollTo(0, 0);
+        });
+        var del = document.getElementById("d-del");
+        if (del) del.addEventListener("click", function () { detailUi.confirmDelete = true; renderQuoteDetail(id); });
+        var delConfirm = document.getElementById("d-del-confirm");
+        if (delConfirm) delConfirm.addEventListener("click", function () {
+          DB.quotes = DB.quotes.filter(function (x) { return x.id !== id; });
+          save();
+          if (ui.tab === "receivable") { ui.recvDetailId = null; ui.recvEditId = null; render(); window.scrollTo(0, 0); return; }
+          ui.view = { kind: "list" };
+          render(); window.scrollTo(0, 0);
+        });
+      }
+
+      function concludeService(q, paid, id) {
+        q.serviceDone = true;
+        q.remainderPaid = paid;
+        q.updatedAt = Date.now();
+        detailUi.askRemainder = false;
+        save();
+        renderQuoteDetail(id);
+      }
+
+      // ============================ A RECEBER ============================
+      // Serviços concluídos com restante pendente. Dá para selecionar
+      // vários e cobrar pelo WhatsApp só com o valor restante de cada
+      // um (sem os itens), fechando com o somatório dos selecionados
+      // e a chave Pix da empresa.
+      var recvUi = { search: "", selected: {}, confirmPaidId: null, pixInput: "", pixTouched: false, pixSaved: false, pixError: null };
+
+      function buildReceivableWhatsAppText(selected) {
+        var lines = ["*CP VIDROS E ALUMÍNIO — A RECEBER*", ""];
+        lines.push("Serviços concluídos:");
+        var total = 0;
+        selected.forEach(function (q) {
+          var rest = remainderOf(q);
+          total += rest;
+          lines.push("• " + q.clientName + (q.title ? " — " + q.title : "") + ": *" + fmtBRL(rest) + "*");
+        });
+        lines.push("", "*Somatório total a receber: " + fmtBRL(total) + "*");
+        var pix = (DB.pixKey || "").trim();
+        if (pix) lines.push("", "*Chave Pix:* " + pix);
+        return lines.join("\n");
+      }
+
+      function renderReceivable() {
+        if (ui.recvEditId != null) {
+          var eq = findQuote(ui.recvEditId);
+          if (eq) return renderQuoteForm(eq);
+          ui.recvEditId = null;
+        }
+        if (ui.recvDetailId != null) {
+          if (findQuote(ui.recvDetailId)) return renderQuoteDetail(ui.recvDetailId);
+          ui.recvDetailId = null;
+        }
+        var pending = DB.quotes
+          .filter(function (q) { return q.serviceDone && q.remainderPaid !== true && remainderOf(q) > 0; })
+          .sort(function (a, b) { return b.updatedAt - a.updatedAt; });
+        var totalPending = pending.reduce(function (s, q) { return s + remainderOf(q); }, 0);
+        var term = recvUi.search.trim().toLowerCase();
+        var filtered = term
+          ? pending.filter(function (q) {
+              return q.clientName.toLowerCase().indexOf(term) >= 0 || q.title.toLowerCase().indexOf(term) >= 0;
+            })
+          : pending;
+        var selected = pending.filter(function (q) { return recvUi.selected[q.id]; });
+        var selectedTotal = selected.reduce(function (s, q) { return s + remainderOf(q); }, 0);
+        var allFilteredSelected = filtered.length > 0 && filtered.every(function (q) { return recvUi.selected[q.id]; });
+        var savedPix = (DB.pixKey || "").trim();
+        var pixValue = recvUi.pixTouched ? recvUi.pixInput : (DB.pixKey || "");
+
+        var html = "<h2>A receber</h2>" +
+          '<p style="margin:4px 0 0;font-size:14px" class="dim">Serviços concluídos que ainda falta receber. Selecione um ou vários e envie a cobrança pelo WhatsApp — vai somente o valor restante, sem os itens do orçamento. No final do texto vão o somatório de todos os selecionados e a chave Pix da empresa.</p>';
+
+        // Chave Pix da empresa
+        html += '<div class="card" style="margin-top:16px;padding:12px">' +
+          '<label class="field"><span>Chave Pix da empresa</span>' +
+          '<input class="input" id="r-pix" placeholder="Ex.: CNPJ, celular, e-mail ou chave aleatória" aria-label="Chave Pix da empresa" value="' + esc(pixValue) + '"></label>' +
+          '<p style="margin:6px 0 0;font-size:14px" class="dim">' +
+          (savedPix
+            ? "Essa chave vai no final do texto enviado pelo WhatsApp, logo depois do somatório."
+            : "Cadastre a chave Pix para ela ir no final do texto enviado pelo WhatsApp, logo depois do somatório.") +
+          "</p>" +
+          (recvUi.pixError ? '<p class="err" role="alert">' + esc(recvUi.pixError) + "</p>" : "") +
+          (recvUi.pixSaved && !recvUi.pixError ? '<p style="margin:6px 0 0;font-size:14px;font-weight:700" class="good">Chave Pix salva ✓</p>' : "") +
+          '<button type="button" id="r-pix-save" style="margin-top:8px;border-radius:var(--radius);background:var(--accent);color:#fff;padding:10px 16px;font-size:14px;font-weight:700" ' +
+          (pixValue.trim() === savedPix ? "disabled" : "") + ">Salvar chave Pix</button></div>";
+
+        if (pending.length === 0) {
+          html += '<p style="padding:40px 0;text-align:center" class="dim">Nenhum serviço concluído aguardando recebimento.<br>Quando você concluir um serviço e marcar que o restante ainda não foi pago, ele aparece aqui.</p>';
+        } else {
+          html += '<div style="margin-top:16px;border:2px solid var(--accent);border-radius:var(--radius);background:var(--surface);padding:14px 16px">' +
+            '<p style="margin:0;font-size:12px;font-weight:700;color:var(--accent)">TOTAL A RECEBER</p>' +
+            '<p class="num" style="margin:4px 0 0;font-size:24px;font-weight:800">' + fmtBRL(totalPending) + "</p>" +
+            '<p style="margin:2px 0 0;font-size:14px" class="dim">' + pending.length + (pending.length === 1 ? " serviço concluído pendente" : " serviços concluídos pendentes") + "</p></div>";
+
+          html += '<div style="margin-top:12px"><label class="field"><span>Buscar</span>' +
+            '<input class="input" id="r-search" placeholder="Nome do cliente ou serviço" value="' + esc(recvUi.search) + '"></label></div>';
+
+          html += '<div class="row" style="margin-top:12px;justify-content:space-between">' +
+            '<button type="button" id="r-select-all" class="pill" ' + (filtered.length === 0 ? "disabled" : "") + ">" + (allFilteredSelected ? "Desmarcar todos" : "Selecionar todos") + "</button>" +
+            (selected.length > 0 ? '<button type="button" id="r-clear" style="padding:8px;font-size:14px;font-weight:700;text-decoration:underline" class="dim">Limpar seleção</button>' : "") +
+            "</div>" +
+            '<p class="num dim" style="margin:4px 0 0;font-size:14px">' +
+            (selected.length === 0
+              ? "Nenhum selecionado"
+              : selected.length + (selected.length === 1 ? " selecionado · " : " selecionados · ") + fmtBRL(selectedTotal)) +
+            "</p>";
+
+          if (filtered.length === 0) {
+            html += '<p style="padding:32px 0;text-align:center" class="dim">Nada encontrado para “' + esc(recvUi.search) + '”.</p>';
+          }
+          html += '<div class="stack-sm" style="margin-top:8px">';
+          filtered.forEach(function (q) {
+            var rest = remainderOf(q);
+            var sp = q.paymentTerms === "sinal50" ? paymentSplit(q.totalCents, q.downPaymentCents) : null;
+            var isSel = !!recvUi.selected[q.id];
+            var confirming = recvUi.confirmPaidId === q.id;
+            html += '<div class="card" style="padding:12px 14px;' + (isSel ? "border:2px solid var(--accent)" : "") + '">' +
+              '<div style="display:flex;align-items:flex-start;gap:12px">' +
+                '<button type="button" data-recv-toggle="' + q.id + '" aria-pressed="' + isSel + '" aria-label="Selecionar ' + esc(q.clientName) + ' para enviar pelo WhatsApp" style="flex-shrink:0;width:40px;height:40px;border-radius:10px;border:2px solid ' + (isSel ? "var(--accent)" : "var(--border)") + ";background:" + (isSel ? "var(--accent)" : "var(--surface)") + ';color:#fff;font-size:20px;font-weight:800;line-height:1">' + (isSel ? "✓" : "") + "</button>" +
+                '<button type="button" data-recv-open="' + q.id + '" aria-label="Abrir orçamento de ' + esc(q.clientName) + '" style="flex:1;min-width:0;text-align:left;padding:0">' +
+                  '<span class="truncate" style="display:block;font-size:16px;font-weight:700">' + esc(q.clientName) + "</span>" +
+                  (q.title ? '<span class="truncate dim" style="display:block;font-size:14px">' + esc(q.title) + "</span>" : "") +
+                  '<span style="display:block;font-size:12px;margin-top:2px" class="dim">Concluído · atualizado em ' + new Date(q.updatedAt).toLocaleDateString("pt-BR") + (q.clientPhone ? " · " + esc(q.clientPhone) : "") + "</span>" +
+                  '<span class="num dim" style="display:block;font-size:14px;margin-top:2px">Total do serviço: ' + fmtBRL(q.totalCents) +
+                  (quoteDiscountCents(q) > 0 ? " (com desconto de " + fmtBRL(quoteDiscountCents(q)) + ")" : "") +
+                  (sp ? " · sinal " + (sp.custom ? "(entrada)" : "(50%)") + ": " + fmtBRL(sp.sinal) : "") +
+                  (q.paymentTerms === "cartao" ? " · Cartão " + cardInstallmentsOf(q) + "x" : "") +
+                  "</span></button>" +
+                '<span style="flex-shrink:0;text-align:right"><span style="display:block;font-size:11px;font-weight:700" class="dim">RESTANTE</span>' +
+                '<span class="num bad" style="display:block;font-size:18px;font-weight:800">' + fmtBRL(rest) + "</span></span>" +
+              "</div>" +
+              '<div style="display:flex;justify-content:flex-end;margin-top:8px">' +
+              (confirming
+                ? '<span style="display:flex;gap:8px"><button type="button" data-recv-paid-confirm="' + q.id + '" style="border-radius:var(--radius);background:var(--good);color:#fff;padding:8px 12px;font-size:14px;font-weight:700">Confirmar recebimento</button>' +
+                  '<button type="button" id="r-paid-cancel" style="padding:8px;font-size:14px;font-weight:700" class="dim">Cancelar</button></span>'
+                : '<button type="button" data-recv-paid="' + q.id + '" style="border:2px solid var(--good);border-radius:var(--radius);padding:8px 12px;font-size:14px;font-weight:700" class="good">Marcar restante como pago</button>') +
+              "</div></div>";
+          });
+          html += "</div>";
+        }
+
+        // Barra de envio da cobrança (aparece com seleção)
+        if (selected.length > 0) {
+          var waTextR = encodeURIComponent(buildReceivableWhatsAppText(selected));
+          var nums = [];
+          selected.forEach(function (q) {
+            var n = waNumberOf(q.clientPhone);
+            if (n && nums.indexOf(n) < 0) nums.push(n);
+          });
+          var singleNumber = nums.length === 1 && selected.every(function (q) { return waNumberOf(q.clientPhone) === nums[0]; }) ? nums[0] : null;
+          var waHrefR = singleNumber ? "https://wa.me/" + singleNumber + "?text=" + waTextR : "https://wa.me/?text=" + waTextR;
+          html += '<div style="position:fixed;left:0;right:0;bottom:calc(53px + env(safe-area-inset-bottom, 0px));z-index:15;border-top:1px solid var(--border);background:var(--surface);padding:12px 16px;box-shadow:0 -6px 20px rgba(10,25,60,.14)">' +
+            '<div style="max-width:42rem;margin:0 auto;display:flex;align-items:center;gap:12px">' +
+              '<div class="grow"><p style="margin:0;font-size:12px;font-weight:600" class="dim">' + selected.length + (selected.length === 1 ? " SELECIONADO" : " SELECIONADOS") + "</p>" +
+              '<p class="num" style="margin:0;font-size:20px;font-weight:800">' + fmtBRL(selectedTotal) + "</p></div>" +
+              '<a href="' + waHrefR + '" target="_blank" rel="noreferrer" style="flex-shrink:0;border-radius:var(--radius);background:var(--good);padding:14px 20px;text-align:center;font-size:16px;font-weight:800;color:#fff;text-decoration:none">Enviar no WhatsApp</a>' +
+            "</div>" +
+            '<p style="max-width:42rem;margin:6px auto 0;text-align:center;font-size:12px" class="dim">' +
+            (singleNumber
+              ? "Vai direto para o WhatsApp do cliente selecionado, só com os valores restantes."
+              : "Abre o WhatsApp para você escolher o contato — a mensagem leva só os valores restantes, sem os itens.") +
+            " No final vão o somatório (" + fmtBRL(selectedTotal) + ")" +
+            (savedPix ? " e a chave Pix da empresa." : " — cadastre a chave Pix acima para ela ir junto no final.") +
+            "</p></div>";
+          html += '<div style="height:120px"></div>';
+        }
+
+        app.innerHTML = html;
+
+        var pixEl = document.getElementById("r-pix");
+        pixEl.addEventListener("input", function () {
+          recvUi.pixTouched = true;
+          recvUi.pixInput = pixEl.value;
+          recvUi.pixSaved = false;
+          var saveBtn = document.getElementById("r-pix-save");
+          if (saveBtn) saveBtn.disabled = pixEl.value.trim() === (DB.pixKey || "").trim();
+        });
+        document.getElementById("r-pix-save").addEventListener("click", function () {
+          DB.pixKey = pixEl.value.trim();
+          recvUi.pixTouched = false;
+          recvUi.pixSaved = true;
+          recvUi.pixError = null;
+          save();
+          renderReceivable();
+        });
+        var searchEl = document.getElementById("r-search");
+        if (searchEl) {
+          searchEl.addEventListener("input", function () {
+            recvUi.search = searchEl.value;
+            var pos = searchEl.selectionStart;
+            renderReceivable();
+            var again = document.getElementById("r-search");
+            if (again) { again.focus(); try { again.setSelectionRange(pos, pos); } catch (e) {} }
+          });
+        }
+        var selAll = document.getElementById("r-select-all");
+        if (selAll) selAll.addEventListener("click", function () {
+          if (allFilteredSelected) filtered.forEach(function (q) { delete recvUi.selected[q.id]; });
+          else filtered.forEach(function (q) { recvUi.selected[q.id] = true; });
+          renderReceivable();
+        });
+        var clearBtn = document.getElementById("r-clear");
+        if (clearBtn) clearBtn.addEventListener("click", function () { recvUi.selected = {}; renderReceivable(); });
+        app.querySelectorAll("[data-recv-toggle]").forEach(function (b) {
+          b.addEventListener("click", function () {
+            var id = Number(b.getAttribute("data-recv-toggle"));
+            if (recvUi.selected[id]) delete recvUi.selected[id];
+            else recvUi.selected[id] = true;
+            renderReceivable();
+          });
+        });
+        app.querySelectorAll("[data-recv-open]").forEach(function (b) {
+          b.addEventListener("click", function () {
+            ui.recvDetailId = Number(b.getAttribute("data-recv-open"));
+            render(); window.scrollTo(0, 0);
+          });
+        });
+        app.querySelectorAll("[data-recv-paid]").forEach(function (b) {
+          b.addEventListener("click", function () {
+            recvUi.confirmPaidId = Number(b.getAttribute("data-recv-paid"));
+            renderReceivable();
+          });
+        });
+        app.querySelectorAll("[data-recv-paid-confirm]").forEach(function (b) {
+          b.addEventListener("click", function () {
+            var q = findQuote(Number(b.getAttribute("data-recv-paid-confirm")));
+            if (q) {
+              q.remainderPaid = true;
+              q.updatedAt = Date.now();
+              delete recvUi.selected[q.id];
+              save();
+            }
+            recvUi.confirmPaidId = null;
+            renderReceivable();
+          });
+        });
+        var paidCancel = document.getElementById("r-paid-cancel");
+        if (paidCancel) paidCancel.addEventListener("click", function () { recvUi.confirmPaidId = null; renderReceivable(); });
+      }
+
+      // ============================= PRODUTOS =============================
+      function productStats(onlyApproved) {
+        var groups = {};
+        var order = [];
+        DB.quotes.forEach(function (q) {
+          if (onlyApproved && q.status !== "aprovado") return;
+          q.items.forEach(function (it) {
+            var display = it.description.trim().replace(/\s+/g, " ");
+            if (!display) return;
+            var key = display.toLowerCase();
+            var agg = groups[key];
+            if (!agg) {
+              agg = { variants: {}, totalQuantity: 0, totalCents: 0, quoteIds: {} };
+              groups[key] = agg; order.push(key);
+            }
+            agg.variants[display] = (agg.variants[display] || 0) + 1;
+            agg.totalQuantity += it.quantity;
+            agg.totalCents += itemLineTotal(it);
+            agg.quoteIds[q.id] = true;
+          });
+        });
+        return order.map(function (key) {
+          var agg = groups[key];
+          var best = "", bestCount = -1;
+          Object.keys(agg.variants).forEach(function (v) {
+            if (agg.variants[v] > bestCount) { best = v; bestCount = agg.variants[v]; }
+          });
+          return {
+            description: best,
+            totalQuantity: agg.totalQuantity,
+            totalCents: agg.totalCents,
+            quoteCount: Object.keys(agg.quoteIds).length,
+          };
+        });
+      }
+
+      function renderProducts() {
+        var stats = productStats(ui.prodApproved);
+        var byKey = {};
+        stats.forEach(function (s) { byKey[productKey(s.description)] = s; });
+        var list = (DB.products || []).map(function (p) {
+          var s = byKey[p.key];
+          return {
+            product: p,
+            totalQuantity: s ? s.totalQuantity : 0,
+            totalCents: s ? s.totalCents : 0,
+            quoteCount: s ? s.quoteCount : 0,
+          };
+        });
+        var sorted = list.slice().sort(function (a, b) {
+          return ui.prodSort === "qty"
+            ? b.totalQuantity - a.totalQuantity || b.totalCents - a.totalCents || (b.product.updatedAt || 0) - (a.product.updatedAt || 0)
+            : b.totalCents - a.totalCents || b.totalQuantity - a.totalQuantity || (b.product.updatedAt || 0) - (a.product.updatedAt || 0);
+        });
+        var top = null;
+        for (var i = 0; i < sorted.length; i++) {
+          if (sorted[i].totalQuantity > 0 || sorted[i].totalCents > 0) { top = sorted[i]; break; }
+        }
+        var maxMetric = top ? (ui.prodSort === "qty" ? top.totalQuantity : top.totalCents) : 0;
+        var grandTotal = list.reduce(function (s, p) { return s + p.totalCents; }, 0);
+        var grandQty = list.reduce(function (s, p) { return s + p.totalQuantity; }, 0);
+
+        var html = "<h2>Produtos salvos</h2>" +
+          '<p style="margin:4px 0 0;font-size:14px" class="dim">Todo item colocado num orçamento fica salvo aqui, com o último preço e as últimas medidas. Ao montar um orçamento novo, toque na descrição do item para reaproveitar um produto salvo.</p>';
+
+        html += '<div class="seg" style="margin-top:16px" role="group" aria-label="Quais orçamentos entram no ranking de saída">' +
+          '<button type="button" id="p-approved" class="' + (ui.prodApproved ? "on" : "") + '" aria-pressed="' + ui.prodApproved + '">Só vendas aprovadas</button>' +
+          '<button type="button" id="p-all" class="' + (!ui.prodApproved ? "on" : "") + '" aria-pressed="' + (!ui.prodApproved) + '">Todos os orçamentos</button></div>';
+        html += '<div class="seg" style="margin-top:8px" role="group" aria-label="Ordenar os produtos por">' +
+          '<button type="button" id="p-qty" class="' + (ui.prodSort === "qty" ? "on" : "") + '" aria-pressed="' + (ui.prodSort === "qty") + '">Por quantidade</button>' +
+          '<button type="button" id="p-value" class="' + (ui.prodSort === "value" ? "on" : "") + '" aria-pressed="' + (ui.prodSort === "value") + '">Por valor vendido</button></div>';
+
+        if (list.length === 0) {
+          html += '<p style="padding:40px 0;text-align:center" class="dim">Nenhum produto salvo ainda.<br>Os itens dos seus orçamentos aparecem aqui automaticamente.</p>';
+        } else {
+          if (top) {
+            html += '<div style="margin-top:16px;border:2px solid var(--accent);border-radius:var(--radius);background:var(--surface);padding:14px 16px">' +
+              '<p style="margin:0;font-size:12px;font-weight:700;color:var(--accent)">' + (ui.prodSort === "qty" ? "PRODUTO QUE MAIS SAI" : "PRODUTO COM MAIOR VALOR EM VENDAS") + "</p>" +
+              '<p style="margin:4px 0 0;font-size:18px;font-weight:800;line-height:1.35">' + esc(top.product.name) + "</p>" +
+              '<p class="num dim" style="margin:4px 0 0;font-size:14px">' + top.totalQuantity + (top.totalQuantity === 1 ? " unidade vendida" : " unidades vendidas") +
+              ' · <span style="font-weight:700;color:var(--text)">' + fmtBRL(top.totalCents) + "</span> · em " + top.quoteCount + (top.quoteCount === 1 ? " orçamento" : " orçamentos") + "</p></div>";
+          }
+
+          html += '<div class="num dim" style="display:flex;align-items:baseline;justify-content:space-between;padding:0 4px;margin-top:12px;font-size:14px">' +
+            "<span>" + list.length + (list.length === 1 ? " produto salvo" : " produtos salvos") + " · " + grandQty + (grandQty === 1 ? " unidade" : " unidades") + "</span>" +
+            '<span style="font-weight:700;color:var(--text)">Total: ' + fmtBRL(grandTotal) + "</span></div>";
+
+          html += '<div class="stack-sm" style="margin-top:8px">';
+          sorted.forEach(function (entry, idx) {
+            var p = entry.product;
+            var metric = ui.prodSort === "qty" ? entry.totalQuantity : entry.totalCents;
+            var pct = maxMetric > 0 ? Math.max(4, (metric / maxMetric) * 100) : 0;
+            var share = grandTotal > 0 ? Math.round((entry.totalCents / grandTotal) * 100) : 0;
+            var confirming = ui.prodDeleteId === p.id;
+            html += '<div class="card" style="padding:12px 14px">' +
+              '<div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px">' +
+                '<p style="margin:0;font-weight:700;min-width:0"><span class="dim" style="margin-right:6px">' + (idx + 1) + "º</span>" + esc(p.name) + "</p>" +
+                '<span style="display:flex;align-items:center;gap:8px;flex-shrink:0">' +
+                  '<span class="num" style="font-weight:800;white-space:nowrap">' + fmtBRL(entry.totalCents) + "</span>" +
+                  (confirming
+                    ? '<button type="button" data-prod-del-confirm="' + p.id + '" style="border-radius:var(--radius);background:var(--bad);color:#fff;padding:6px 10px;font-size:13px;font-weight:700">Excluir?</button>'
+                    : '<button type="button" data-prod-del="' + p.id + '" aria-label="Excluir produto ' + esc(p.name) + ' do cadastro" style="padding:4px 8px;font-size:16px;font-weight:700" class="dim">✕</button>') +
+                "</span></div>" +
+              '<p class="num dim" style="margin:4px 0 0;font-size:14px">Último preço: <span style="font-weight:700;color:var(--text)">' + fmtBRL(p.priceCents) + "</span>" + (p.priceMode === "m2" ? " por m²" : " cada") +
+              (p.widthMm != null && p.heightMm != null ? " · últimas medidas: " + p.widthMm + " × " + p.heightMm + " mm" : "") + "</p>" +
+              (entry.totalQuantity > 0
+                ? '<div class="bar-track" style="margin-top:8px" role="img" aria-label="Proporção de ' + esc(p.name) + ' em relação ao primeiro do ranking: ' + Math.round(pct) + '%"><div class="bar-fill" style="width:' + pct + '%"></div></div>' +
+                  '<p class="num dim" style="margin:6px 0 0;font-size:14px">' + entry.totalQuantity + (entry.totalQuantity === 1 ? " unidade" : " unidades") +
+                  " · em " + entry.quoteCount + (entry.quoteCount === 1 ? " orçamento" : " orçamentos") +
+                  (share > 0 ? " · " + share + "% do valor vendido" : "") + "</p>"
+                : '<p class="num dim" style="margin:6px 0 0;font-size:14px">Ainda sem saída registrada.</p>') +
+              "</div>";
+          });
+          html += "</div>";
+        }
+
+        app.innerHTML = html;
+        document.getElementById("p-approved").addEventListener("click", function () { ui.prodApproved = true; renderProducts(); });
+        document.getElementById("p-all").addEventListener("click", function () { ui.prodApproved = false; renderProducts(); });
+        document.getElementById("p-qty").addEventListener("click", function () { ui.prodSort = "qty"; renderProducts(); });
+        document.getElementById("p-value").addEventListener("click", function () { ui.prodSort = "value"; renderProducts(); });
+        app.querySelectorAll("[data-prod-del]").forEach(function (b) {
+          b.addEventListener("click", function () { ui.prodDeleteId = Number(b.getAttribute("data-prod-del")); renderProducts(); });
+        });
+        app.querySelectorAll("[data-prod-del-confirm]").forEach(function (b) {
+          b.addEventListener("click", function () {
+            var id = Number(b.getAttribute("data-prod-del-confirm"));
+            DB.products = DB.products.filter(function (p) { return p.id !== id; });
+            ui.prodDeleteId = null;
+            save();
+            renderProducts();
+          });
+        });
+      }
+
+
+      // ======================= PROJETOS TÉCNICOS CPVIDROS =======================
+      // Desenhos esquemáticos paramétricos: as cotas representam as medidas
+      // informadas. Conferir perfis, folgas, usinagens e ferragens do fabricante
+      // antes de fabricar; o desenho não substitui catálogo técnico validado.
+      var projectDraft = null;
+      function projectFinish(pr) {
+        var palettes = {
+          'Branco': ['#f7f8fa','#ffffff','#cbd2d9'],
+          'Preto': ['#101418','#454c53','#050708'],
+          'Preto fosco': ['#17191c','#34383d','#090a0c'],
+          'Bronze': ['#493324','#a8794d','#352315'],
+          'Natural (alumínio)': ['#65727d','#dce2e7','#7d8a94'],
+          'Amadeirado': ['#4c2d1c','#a56d3f','#603b25']
+        };
+        return palettes[pr.finish] || palettes['Natural (alumínio)'];
+      }
+      function projectGlass(pr) {
+        var styles = {
+          'Temperado 8 mm': ['#b8dce8','.52'], 'Temperado 10 mm': ['#a9d4e2','.56'],
+          'Temperado 12 mm': ['#91c5d8','.62'], 'Laminado': ['#b8d8d2','.60'],
+          'Comum': ['#dcecf0','.42'], 'Fumê': ['#71818a','.72'],
+          'Reflecta': ['#9baeb7','.78'], 'Incolor': ['#d9f3fa','.34'], 'Sem vidro': ['#dce3e8','.48']
+        };
+        return styles[pr.glass] || styles['Temperado 10 mm'];
+      }
+      function projectSvg2D(pr) {
+        var W=620,H=430, maxDim=Math.max(pr.width,pr.height,1), scale=260/maxDim;
+        var rw=pr.width*scale, rh=pr.height*scale, x=(W-rw)/2, y=66+(260-rh)/2;
+        var mid=x+rw/2, bottom=y+rh, leaves=Math.max(1,Math.min(12,Number(pr.leaves)||1));
+        var isGlass=String(pr.glass||'').toLowerCase().indexOf('sem vidro')<0;
+        var finish=projectFinish(pr), glassStyle=projectGlass(pr);
+        var frame=finish[0], metal=finish[1], panels='';
+        for(var i=0;i<leaves;i++){
+          var lx=x+(rw/leaves)*i, lw=rw/leaves;
+          panels+='<rect x="'+(lx+5)+'" y="'+(y+5)+'" width="'+Math.max(1,lw-10)+'" height="'+(rh-10)+'" fill="'+(isGlass?'url(#glass2d)':'#dce3e8')+'" fill-opacity="'+(isGlass?glassStyle[1]:'.48')+'" stroke="#7896a8" stroke-width="1.5"/>';
+          if(isGlass) panels+='<path d="M'+(lx+lw*.18)+' '+(y+rh*.82)+'L'+(lx+lw*.72)+' '+(y+rh*.12)+'" stroke="#fff" stroke-opacity=".8" stroke-width="'+Math.max(2,lw*.035)+'"/>';
+          if(i>0) panels+='<path d="M'+lx+' '+(y+3)+'V'+(bottom-3)+'" stroke="'+frame+'" stroke-width="'+Math.max(3,rw*.012)+'"/>';
+          if(pr.type==='Porta' && i===0) panels+='<rect x="'+(lx+lw*.82)+'" y="'+(y+rh*.43)+'" width="'+Math.max(3,rw*.018)+'" height="'+Math.max(12,rh*.14)+'" rx="2" fill="#596b7c"/><circle cx="'+(lx+lw*.82+3)+'" cy="'+(y+rh*.50)+'" r="2" fill="#e8edf1"/>';
+        }
+        var transom=(pr.type==='Fachada'||pr.type==='Janela')?'<path d="M'+(x+4)+' '+(y+rh*.22)+'H'+(x+rw-4)+'" stroke="'+frame+'" stroke-width="'+Math.max(4,rw*.018)+'"/>':'';
+        return '<svg viewBox="0 0 620 430" role="img" aria-label="Elevação frontal com acabamento e cotas" style="width:100%;height:auto;background:#fff;border-radius:10px">'+
+          '<defs><linearGradient id="alum2d" x2="1"><stop stop-color="'+finish[0]+'"/><stop offset=".45" stop-color="'+finish[1]+'"/><stop offset="1" stop-color="'+finish[2]+'"/></linearGradient><linearGradient id="glass2d" x2="1" y2="1"><stop stop-color="'+glassStyle[0]+'"/><stop offset=".5" stop-color="'+glassStyle[0]+'"/><stop offset="1" stop-color="#e6f6fa"/></linearGradient></defs>'+
+          '<text x="310" y="24" text-anchor="middle" font-size="16" font-weight="700" fill="#182b42">VISTA FRONTAL · '+esc(pr.type)+'</text>'+
+          '<rect x="'+(x-5)+'" y="'+(y-5)+'" width="'+(rw+10)+'" height="'+(rh+10)+'" fill="url(#alum2d)" stroke="#405365" stroke-width="2" rx="1"/>'+
+          '<rect x="'+x+'" y="'+y+'" width="'+rw+'" height="'+rh+'" fill="url(#glass2d)" stroke="#42596c" stroke-width="2"/>'+panels+transom+
+          '<path d="M'+(x-15)+' '+y+'H'+(x-38)+' M'+(x-15)+' '+bottom+'H'+(x-38)+' M'+(x-29)+' '+y+'V'+bottom+' M'+(x-35)+' '+y+'H'+(x-23)+' M'+(x-35)+' '+bottom+'H'+(x-23)+'" fill="none" stroke="#c33" stroke-width="1.5"/>'+
+          '<text x="'+(x-44)+'" y="'+(y+rh/2)+'" text-anchor="middle" transform="rotate(-90 '+(x-44)+' '+(y+rh/2)+')" font-size="13" fill="#a22">'+pr.height+' mm</text>'+
+          '<path d="M'+x+' '+(bottom+24)+'V'+(bottom+45)+' M'+(x+rw)+' '+(bottom+24)+'V'+(bottom+45)+' M'+x+' '+(bottom+36)+'H'+(x+rw)+' M'+x+' '+(bottom+30)+'V'+(bottom+42)+' M'+(x+rw)+' '+(bottom+30)+'V'+(bottom+42)+'" fill="none" stroke="#c33" stroke-width="1.5"/>'+
+          '<text x="'+mid+'" y="'+(bottom+58)+'" text-anchor="middle" font-size="13" fill="#a22">'+pr.width+' mm</text>'+
+          '<text x="310" y="405" text-anchor="middle" font-size="12" fill="#526579">'+esc(pr.glass)+' · '+esc(pr.finish||'Natural (alumínio)')+' · '+esc(pr.profile||'Perfil a definir')+' · '+leaves+' módulo(s)</text></svg>';
+      }
+      function projectSvg3D(pr) {
+        var W=620,H=440, ratio=Math.max(.35,Math.min(2.5,(Number(pr.width)||1000)/(Number(pr.height)||2100)));
+        var h=270, w=Math.max(105,Math.min(300,h*ratio)), d=48, x=(W-w-d)/2-18, y=78, leaves=Math.max(1,Math.min(12,Number(pr.leaves)||1));
+        var glass=String(pr.glass||'').toLowerCase().indexOf('sem vidro')<0;
+        var finish=projectFinish(pr), glassStyle=projectGlass(pr);
+        var panels='';
+        for(var i=0;i<leaves;i++){
+          var px=x+(w/leaves)*i, pw=w/leaves;
+          panels+='<rect x="'+(px+4)+'" y="'+(y+5)+'" width="'+Math.max(1,pw-8)+'" height="'+(h-10)+'" fill="'+(glass?'url(#realGlass)':'#d7dce0')+'" fill-opacity="'+(glass?glassStyle[1]:'.83')+'" stroke="#6d8798" stroke-width="1.5"/>';
+          panels+='<path d="M'+(px+pw*.16)+' '+(y+h*.86)+'L'+(px+pw*.65)+' '+(y+h*.12)+'" stroke="#fff" stroke-opacity=".82" stroke-width="'+Math.max(3,pw*.07)+'"/>';
+          if(i>0) panels+='<rect x="'+(px-2)+'" y="'+(y+2)+'" width="4" height="'+(h-4)+'" fill="url(#realAlum)"/>';
+          if(pr.type==='Porta' && i===0) panels+='<rect x="'+(px+pw*.82)+'" y="'+(y+h*.43)+'" width="5" height="'+(h*.17)+'" rx="2" fill="#485967"/><circle cx="'+(px+pw*.82+2.5)+'" cy="'+(y+h*.52)+'" r="2" fill="#dbe3e8"/>';
+        }
+        var divisions=(pr.type==='Fachada'||pr.type==='Janela')?'<rect x="'+(x+3)+'" y="'+(y+h*.23)+'" width="'+(w-6)+'" height="5" fill="url(#realAlum)"/>':'';
+        return '<svg viewBox="0 0 620 440" role="img" aria-label="Perspectiva tridimensional ilustrativa do projeto" style="width:100%;height:auto;background:linear-gradient(#f7fafc,#e9eef2);border-radius:10px">'+
+          '<defs><linearGradient id="realAlum" x2="1"><stop stop-color="'+finish[0]+'"/><stop offset=".28" stop-color="'+finish[1]+'"/><stop offset=".55" stop-color="'+finish[2]+'"/><stop offset=".8" stop-color="'+finish[1]+'"/><stop offset="1" stop-color="'+finish[0]+'"/></linearGradient><linearGradient id="realGlass" x2="1" y2="1"><stop stop-color="#f4fcff"/><stop offset=".35" stop-color="'+glassStyle[0]+'"/><stop offset=".72" stop-color="'+glassStyle[0]+'"/><stop offset="1" stop-color="#8fbccc"/></linearGradient><filter id="softShadow"><feGaussianBlur stdDeviation="7"/></filter></defs>'+
+          '<rect x="0" y="350" width="620" height="90" fill="#dfe5e9"/><path d="M0 350H620" stroke="#c4cdd4" stroke-width="2"/>'+
+          '<ellipse cx="'+(x+w/2+12)+'" cy="358" rx="'+(w*.68)+'" ry="14" fill="#687785" opacity=".22" filter="url(#softShadow)"/>'+
+          '<polygon points="'+x+','+y+' '+(x+d)+','+(y-24)+' '+(x+w+d)+','+(y-24)+' '+(x+w)+','+y+'" fill="#dce3e8" stroke="#596b7a" stroke-width="2"/>'+
+          '<polygon points="'+(x+w)+','+y+' '+(x+w+d)+','+(y-24)+' '+(x+w+d)+','+(y+h-24)+' '+(x+w)+','+(y+h)+'" fill="#8293a0" stroke="#526575" stroke-width="2"/>'+
+          '<rect x="'+(x-5)+'" y="'+(y-5)+'" width="'+(w+10)+'" height="'+(h+10)+'" fill="url(#realAlum)" stroke="#526575" stroke-width="2"/>'+
+          '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="url(#realGlass)" stroke="#526575" stroke-width="2"/>'+panels+divisions+
+          '<path d="M'+(x+4)+' '+(y+h-4)+'H'+(x+w-4)+'" stroke="#455969" stroke-width="4"/>'+
+          '<text x="310" y="397" text-anchor="middle" font-size="15" font-weight="700" fill="#243b53">PERSPECTIVA 3D · APARÊNCIA ILUSTRATIVA</text><text x="310" y="418" text-anchor="middle" font-size="12" fill="#526579">'+pr.width+' × '+pr.height+' mm · '+esc(pr.glass)+' · '+esc(pr.finish||'Natural (alumínio)')+'</text></svg>';
+      }
+      function projectCutList(pr) {
+        var a=pr.width, b=pr.height;
+        return [{name:'Referência horizontal (não é corte final)',length:a,qty:2},{name:'Referência vertical (não é corte final)',length:b,qty:2}];
+      }
+      function renderProjects() {
+        var html='<h2>Projetos técnicos</h2><p class="dim" style="margin:4px 0 14px;font-size:14px">Desenhos 2D cotados, perspectiva 3D ilustrativa, materiais e lista preliminar de corte.</p>'+
+          '<button type="button" id="pr-new" class="btn-accent" style="width:100%">＋ Criar novo projeto</button>';
+        if(projectDraft){
+          var pr=projectDraft, cuts=projectCutList(pr);
+          html+='<div class="card" style="padding:14px;margin-top:14px"><h3 style="margin:0 0 12px">Dados do projeto</h3><div class="stack-sm">'+
+            '<label class="field"><span>Nome / identificação</span><input class="input" id="pr-name" value="'+esc(pr.name)+'" placeholder="Ex.: Porta entrada cliente"></label>'+ 
+            '<label class="field"><span>Tipo de projeto</span><select class="input" id="pr-type">'+['Porta','Janela','Fachada','Box de banheiro','Painel fixo','Guarda-corpo','Outro'].map(function(v){return '<option '+(pr.type===v?'selected':'')+'>'+v+'</option>';}).join('')+'</select></label>'+ 
+            '<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><label class="field"><span>Largura total (mm)</span><input class="input" id="pr-width" type="number" min="1" value="'+pr.width+'"></label><label class="field"><span>Altura total (mm)</span><input class="input" id="pr-height" type="number" min="1" value="'+pr.height+'"></label></div>'+ 
+            '<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><label class="field"><span>Nº de folhas / módulos</span><input class="input" id="pr-leaves" type="number" min="1" max="12" value="'+pr.leaves+'"></label><label class="field"><span>Tipo de vidro</span><select class="input" id="pr-glass">'+['Temperado 8 mm','Temperado 10 mm','Temperado 12 mm','Laminado','Comum','Fumê','Reflecta','Incolor','Sem vidro'].map(function(v){return '<option '+(pr.glass===v?'selected':'')+'>'+v+'</option>';}).join('')+'</select></label></div>'+
+            '<label class="field"><span>Cor / acabamento do alumínio</span><select class="input" id="pr-finish">'+['Branco','Preto','Preto fosco','Bronze','Natural (alumínio)','Amadeirado'].map(function(v){return '<option '+((pr.finish||'Natural (alumínio)')===v?'selected':'')+'>'+v+'</option>';}).join('')+'</select></label>'+
+            '<label class="field"><span>Linha / perfil</span><input class="input" id="pr-profile" value="'+esc(pr.profile)+'" placeholder="Ex.: Suprema 25, Gold..."></label>'+ 
+            '<label class="field"><span>Observações técnicas</span><textarea class="input" id="pr-notes" rows="2">'+esc(pr.notes||'')+'</textarea></label></div></div>'+
+            '<h3 style="margin:18px 0 8px">Desenho 2D cotado</h3><div class="card" style="padding:8px">'+projectSvg2D(pr)+'</div>'+ 
+            '<h3 style="margin:18px 0 8px">Perspectiva 3D para apresentação ao cliente</h3><div class="card" style="padding:8px">'+projectSvg3D(pr)+'</div>'+ 
+            '<h3 style="margin:18px 0 8px">Referências dimensionais preliminares</h3><div class="card" style="padding:12px"><p class="dim" style="font-size:12px;margin:0 0 8px">Referência geométrica. Não representa lista final de fabricação: faltam descontos, encaixes, folgas, usinagens e regras específicas do perfil.</p><table style="width:100%;border-collapse:collapse"><tr><th align="left">Peça</th><th align="right">Comprimento</th><th align="right">Qtd.</th></tr>'+cuts.map(function(c){return '<tr><td>'+c.name+'</td><td align="right">'+c.length+' mm</td><td align="right">'+c.qty+'</td></tr>';}).join('')+'</table></div>'+ 
+            '<div class="stack-sm" style="margin-top:14px"><button type="button" id="pr-save" class="btn-accent" style="width:100%">Salvar projeto</button><button type="button" id="pr-pdf" class="pill" style="width:100%">Imprimir / salvar em PDF</button><button type="button" id="pr-wa" class="pill" style="width:100%">Compartilhar resumo no WhatsApp</button><button type="button" id="pr-cancel" class="pill" style="width:100%">Fechar editor</button></div>';
+        } else {
+          html+='<div class="stack-sm" style="margin-top:14px">';
+          if(!DB.projects.length) html+='<div class="card" style="padding:24px;text-align:center"><p style="margin:0;font-weight:700">Nenhum projeto salvo ainda</p><p class="dim" style="font-size:14px">Crie um projeto para gerar as primeiras vistas e cotas.</p></div>';
+          DB.projects.slice().sort(function(a,b){return b.updatedAt-a.updatedAt;}).forEach(function(pr){html+='<button type="button" class="quote-card" data-pr-open="'+pr.id+'"><strong>'+esc(pr.name||pr.type)+'</strong><p class="dim" style="margin:4px 0 0;font-size:13px">'+esc(pr.type)+' · '+pr.width+' × '+pr.height+' mm · '+esc(pr.profile||'Perfil não informado')+'</p></button>';});
+          html+='</div>';
+        }
+        app.innerHTML=html;
+        var create=document.getElementById('pr-new'); if(create) create.addEventListener('click',function(){projectDraft={id:null,name:'',type:'Porta',width:1000,height:2100,leaves:1,glass:'Temperado 10 mm',finish:'Natural (alumínio)',profile:'',notes:''};renderProjects();});
+        app.querySelectorAll('[data-pr-open]').forEach(function(b){b.addEventListener('click',function(){var found=DB.projects.find(function(x){return x.id===Number(b.dataset.prOpen);});if(found){projectDraft=JSON.parse(JSON.stringify(found));renderProjects();}});});
+        if(!projectDraft)return;
+        function update(){projectDraft.name=document.getElementById('pr-name').value;projectDraft.type=document.getElementById('pr-type').value;projectDraft.width=Math.max(1,Number(document.getElementById('pr-width').value)||1);projectDraft.height=Math.max(1,Number(document.getElementById('pr-height').value)||1);projectDraft.leaves=Math.max(1,Math.min(12,Number(document.getElementById('pr-leaves').value)||1));projectDraft.glass=document.getElementById('pr-glass').value;projectDraft.finish=document.getElementById('pr-finish').value;projectDraft.profile=document.getElementById('pr-profile').value;projectDraft.notes=document.getElementById('pr-notes').value;}
+        ['pr-name','pr-type','pr-width','pr-height','pr-leaves','pr-glass','pr-finish','pr-profile','pr-notes'].forEach(function(id){document.getElementById(id).addEventListener('change',function(){update();renderProjects();});});
+        document.getElementById('pr-save').addEventListener('click',function(){update();if(!projectDraft.name.trim()){alert('Informe o nome do projeto.');return;}projectDraft.updatedAt=Date.now();if(projectDraft.id){var i=DB.projects.findIndex(function(x){return x.id===projectDraft.id;});if(i>=0)DB.projects[i]=projectDraft;}else{projectDraft.id=DB.nextProject++;DB.projects.push(projectDraft);}save();projectDraft=null;renderProjects();});
+        document.getElementById('pr-cancel').addEventListener('click',function(){projectDraft=null;renderProjects();});
+        document.getElementById('pr-pdf').addEventListener('click',function(){update();var w=window.open('','_blank');if(!w){alert('Permita a abertura de janela para gerar o PDF.');return;}w.document.write('<html lang="pt-BR"><meta charset="utf-8"><title>Projeto CPVIDROS</title><style>body{font:14px Arial;padding:24px}svg{max-width:100%}table{border-collapse:collapse;width:100%}td,th{border:1px solid #ccc;padding:8px}</style><h1>CPVIDROS · '+esc(projectDraft.name)+'</h1><p>'+esc(projectDraft.type)+' · '+projectDraft.width+' × '+projectDraft.height+' mm · '+esc(projectDraft.profile)+'</p>'+projectSvg2D(projectDraft)+projectSvg3D(projectDraft)+'<h2>Referências dimensionais preliminares</h2><p>Conferir medidas, folgas e usinagens com o catálogo do sistema antes da fabricação.</p><table><tr><th>Peça</th><th>Comprimento</th><th>Quantidade</th></tr>'+projectCutList(projectDraft).map(function(c){return '<tr><td>'+c.name+'</td><td>'+c.length+' mm</td><td>'+c.qty+'</td></tr>';}).join('')+'</table><p>'+esc(projectDraft.notes||'')+'</p><script>window.onload=function(){window.print()}<\/script></html>');w.document.close();});
+        document.getElementById('pr-wa').addEventListener('click',function(){update();var msg='CPVIDROS - Projeto: '+projectDraft.name+'\nTipo: '+projectDraft.type+'\nMedidas: '+projectDraft.width+' x '+projectDraft.height+' mm\nFolhas/módulos: '+projectDraft.leaves+'\nVidro: '+projectDraft.glass+'\nAcabamento: '+projectDraft.finish+'\nPerfil: '+projectDraft.profile+'\nObservações: '+(projectDraft.notes||'-');window.open('https://wa.me/?text='+encodeURIComponent(msg),'_blank');});
+      }
+
+      // =========================== MAPEAMENTO ===========================
+      // Aba separada do Caixa: mapeamento em porcentagem no formato de
+      // pizza — entradas x saídas, entradas e saídas por descrição e
+      // produtos e projetos dos orçamentos aprovados. Usa o mesmo mês
+      // selecionado do Caixa e o mesmo período (este mês / todos).
+      function renderMapping() {
+        if (!ui.cashMonth) ui.cashMonth = currentMonth();
+        var month = ui.cashMonth;
+        var entries = DB.cash
+          .filter(function (e) { return e.date.indexOf(month) === 0; })
+          .sort(function (a, b) { return a.date < b.date ? 1 : a.date > b.date ? -1 : b.id - a.id; });
+
+        var html = "<h2>Mapeamento</h2>" +
+          '<p style="margin:4px 0 0;font-size:14px" class="dim">Para onde vai e de onde vem o dinheiro, em porcentagem e no formato de pizza — entradas, saídas, produtos e projetos. Use as setas para trocar o mês do período “Este mês”.</p>';
+        html += '<div class="row" style="justify-content:space-between;margin-top:16px">' +
+          '<button type="button" id="m-prev" aria-label="Mês anterior" class="card" style="padding:10px 16px;font-size:18px;font-weight:800">‹</button>' +
+          '<h3 style="font-size:18px;text-align:center;margin:0">' + monthLabel(month) + "</h3>" +
+          '<button type="button" id="m-next" aria-label="Próximo mês" class="card" style="padding:10px 16px;font-size:18px;font-weight:800">›</button></div>';
+
+        // ---- Mapeamento em porcentagem: entradas e saídas ----
+        (function () {
+          var isAll = ui.cashBalancePeriod === "all";
+          var pool = isAll ? DB.cash : entries;
+
+          function pctNumText(p) {
+            var rounded = Math.round(p * 10) / 10;
+            if (rounded === Math.round(rounded)) return Math.round(rounded) + "%";
+            return String(rounded).replace(".", ",") + "%";
+          }
+          function pctText(cents, total) {
+            if (!total || total <= 0) return "0%";
+            return pctNumText((cents / total) * 100);
+          }
+          function groupKind(kind) {
+            var groups = {};
+            var orderKeys = [];
+            pool.forEach(function (e) {
+              if (e.kind !== kind) return;
+              var display = String(e.description || "").trim().replace(/\s+/g, " ");
+              if (!display) display = "Sem descrição";
+              var key = display.toLowerCase();
+              var g = groups[key];
+              if (!g) { g = { variants: {}, totalCents: 0, count: 0 }; groups[key] = g; orderKeys.push(key); }
+              g.variants[display] = (g.variants[display] || 0) + 1;
+              g.totalCents += e.amountCents;
+              g.count += 1;
+            });
+            return orderKeys.map(function (k) {
+              var g = groups[k];
+              var best = "", bestN = -1;
+              Object.keys(g.variants).forEach(function (v) { if (g.variants[v] > bestN) { best = v; bestN = g.variants[v]; } });
+              return { name: best, totalCents: g.totalCents, count: g.count };
+            }).sort(function (a, b) { return b.totalCents - a.totalCents || b.count - a.count; });
+          }
+
+          var inRanked = groupKind("entrada");
+          var outRanked = groupKind("saida");
+          var inTotal = inRanked.reduce(function (s, r) { return s + r.totalCents; }, 0);
+          var outTotal = outRanked.reduce(function (s, r) { return s + r.totalCents; }, 0);
+          var movedTotal = inTotal + outTotal;
+
+          var IN_COLORS = ["#1e9e62", "#29abe2", "#0b2a6b", "#d9a441", "#7a9e43", "#8e6cc8", "#c95d8f", "#5b6b84"];
+          var OUT_COLORS = ["#c93a3a", "#e07b39", "#d9a441", "#7a9e43", "#29abe2", "#8e6cc8", "#c95d8f", "#5b6b84"];
+
+          // ---- Gráfico de pizza: disco cheio, fatias triangulares do centro ----
+          function polar(cx, cy, r, angleDeg) {
+            var rad = (angleDeg - 90) * Math.PI / 180;
+            return { x: cx + r * Math.cos(rad), y: cy + r * Math.sin(rad) };
+          }
+          function pieSlicePath(cx, cy, r, startAngle, endAngle) {
+            var sweep = endAngle - startAngle;
+            if (sweep >= 359.999) sweep = 359.999;
+            var p1 = polar(cx, cy, r, startAngle);
+            var p2 = polar(cx, cy, r, startAngle + sweep);
+            var large = sweep > 180 ? 1 : 0;
+            return "M " + cx + " " + cy +
+              " L " + p1.x.toFixed(2) + " " + p1.y.toFixed(2) +
+              " A " + r + " " + r + " 0 " + large + " 1 " + p2.x.toFixed(2) + " " + p2.y.toFixed(2) + " Z";
+          }
+          // items: [{name, totalCents}] — devolve uma pizza (pie chart):
+          // disco inteiro dividido em fatias que saem do centro, com a %
+          // escrita dentro das fatias maiores; como a pizza não tem centro
+          // vazio, o total vai numa legenda logo abaixo do gráfico.
+          function cheeseSVG(items, total, colors, centerTop, centerBottom, ariaLabel, size) {
+            var cx = 100, cy = 100, r = 94;
+            var svg = '<svg viewBox="0 0 200 200" width="' + size + '" height="' + size + '" style="display:block;max-width:100%;height:auto" role="img" aria-label="' + ariaLabel + '">';
+            var valid = items.filter(function (r) { return r.totalCents > 0 && total > 0; });
+            if (valid.length === 1) {
+              var onlyColor = colors[items.indexOf(valid[0]) >= 0 ? items.indexOf(valid[0]) % colors.length : 0];
+              svg += '<circle cx="100" cy="100" r="' + r + '" fill="' + onlyColor + '" stroke="var(--surface)" stroke-width="2"></circle>';
+              var topPt = polar(cx, cy, r * 0.62, 0);
+              svg += '<text x="' + topPt.x.toFixed(1) + '" y="' + (topPt.y + 5).toFixed(1) + '" text-anchor="middle" font-size="14" font-weight="800" fill="#ffffff" style="paint-order:stroke;stroke:rgba(0,0,0,.28);stroke-width:3px;stroke-linejoin:round">100%</text>';
+            } else {
+              var angle = 0;
+              valid.forEach(function (r2, idx) {
+                var exact = (r2.totalCents / total) * 100;
+                var sweep = (r2.totalCents / total) * 360;
+                var color = colors[idx % colors.length];
+                svg += '<path d="' + pieSlicePath(cx, cy, r, angle, angle + sweep) + '" fill="' + color + '" stroke="var(--surface)" stroke-width="2"></path>';
+                if (exact >= 8) {
+                  var mid = polar(cx, cy, r * 0.62, angle + sweep / 2);
+                  svg += '<text x="' + mid.x.toFixed(1) + '" y="' + (mid.y + 5).toFixed(1) + '" text-anchor="middle" font-size="14" font-weight="800" fill="#ffffff" style="paint-order:stroke;stroke:rgba(0,0,0,.28);stroke-width:3px;stroke-linejoin:round">' + pctText(r2.totalCents, total) + '</text>';
+                }
+                angle += sweep;
+              });
+            }
+            svg += '</svg>';
+            return '<div style="text-align:center">' + svg +
+              '<p class="num" style="margin:8px 0 0;font-size:13px"><span style="font-weight:700" class="dim">' + centerTop + '</span> · <span style="font-weight:800;font-size:16px">' + centerBottom + '</span></p></div>';
+          }
+
+          html += '<div style="margin-top:16px">' +
+            '<h3 style="margin:0;font-size:17px;font-weight:800">Mapeamento em porcentagem — formato de pizza</h3>' +
+            '<p style="margin:2px 0 0;font-size:13px" class="dim">De onde vem e para onde vai o dinheiro: cada descrição é uma fatia da pizza, somando os lançamentos com a mesma descrição. O tamanho da fatia é a porcentagem dela no total.</p>';
+          html += '<div class="seg" style="margin-top:10px" role="group" aria-label="Período do mapeamento em porcentagem">' +
+            '<button type="button" id="c-bal-month" class="' + (!isAll ? "on" : "") + '" aria-pressed="' + (!isAll) + '">Este mês</button>' +
+            '<button type="button" id="c-bal-all" class="' + (isAll ? "on" : "") + '" aria-pressed="' + isAll + '">Todos os meses</button></div>';
+
+          if (movedTotal <= 0) {
+            html += '<div class="card" style="margin-top:10px;padding:16px;text-align:center"><p style="margin:0;font-size:14px" class="dim">Nenhum lançamento ' + (isAll ? "lançado ainda." : "neste mês.") + '<br>Lance uma entrada ou saída abaixo para ver o mapeamento.</p></div>';
+          } else {
+
+          // Visão geral na pizza: entradas x saídas no total movimentado
+          var overviewItems = [];
+          if (inTotal > 0) overviewItems.push({ name: "Entradas", totalCents: inTotal });
+          if (outTotal > 0) overviewItems.push({ name: "Saídas", totalCents: outTotal });
+          var overviewColors = [];
+          if (inTotal > 0) overviewColors.push("#1e9e62");
+          if (outTotal > 0) overviewColors.push("#c93a3a");
+          html += '<div class="card" style="margin-top:10px;padding:14px">' +
+            '<p style="margin:0;font-size:13px;font-weight:800">Total movimentado — entradas x saídas</p>' +
+            '<div style="display:flex;align-items:center;gap:16px;margin-top:10px;flex-wrap:wrap">' +
+              '<div style="flex:0 0 auto;margin:0 auto">' +
+                cheeseSVG(overviewItems, movedTotal, overviewColors, "TOTAL", fmtBRL(movedTotal), "Pizza do total movimentado: entradas " + pctText(inTotal, movedTotal) + ", saídas " + pctText(outTotal, movedTotal), 168) +
+              '</div>' +
+              '<div class="grow" style="min-width:180px">' +
+                '<p style="margin:0"><span aria-hidden="true" style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#1e9e62;margin-right:8px"></span><span class="good" style="font-weight:800">Entradas</span> <span class="num" style="font-weight:800">' + pctText(inTotal, movedTotal) + '</span></p>' +
+                '<p class="num dim" style="margin:2px 0 0 20px;font-size:13px">' + fmtBRL(inTotal) + '</p>' +
+                '<p style="margin:12px 0 0"><span aria-hidden="true" style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#c93a3a;margin-right:8px"></span><span class="bad" style="font-weight:800">Saídas</span> <span class="num" style="font-weight:800">' + pctText(outTotal, movedTotal) + '</span></p>' +
+                '<p class="num dim" style="margin:2px 0 0 20px;font-size:13px">' + fmtBRL(outTotal) + '</p>' +
+                '<p class="num dim" style="margin:12px 0 0;font-size:13px">Total movimentado ' + (isAll ? "em todos os meses" : "neste mês") + ': <span style="font-weight:800;color:var(--text)">' + fmtBRL(movedTotal) + '</span></p>' +
+              '</div>' +
+            '</div></div>';
+
+          function mapSection(cfg) {
+            var ranked = cfg.ranked;
+            var total = cfg.total;
+            html += '<div style="margin-top:16px">' +
+              '<div style="display:flex;align-items:baseline;justify-content:space-between;gap:12px">' +
+                '<h4 style="margin:0;font-size:15px;font-weight:800" class="' + cfg.cls + '">' + cfg.title + '</h4>' +
+                '<span class="num" style="font-weight:800;white-space:nowrap">' + fmtBRL(total) + (ranked.length ? ' · 100%' : '') + '</span></div>' +
+              '<p style="margin:2px 0 0;font-size:13px" class="dim">' + cfg.subtitle + '</p>';
+            if (ranked.length === 0) {
+              html += '<div class="card" style="margin-top:10px;padding:14px;text-align:center"><p style="margin:0;font-size:14px" class="dim">' + cfg.emptyText + '</p></div></div>';
+              return;
+            }
+            var top = ranked[0];
+            html += '<div style="margin-top:10px;border:2px solid var(' + cfg.varName + ');border-radius:var(--radius);background:var(--surface);padding:12px 14px">' +
+              '<p style="margin:0;font-size:11px;font-weight:800;letter-spacing:.04em" class="' + cfg.cls + '">' + cfg.topLabel + ' ' + (isAll ? "— TODOS OS MESES" : "— " + monthLabel(month).toUpperCase()) + '</p>' +
+              '<p style="margin:4px 0 0;font-size:17px;font-weight:800;line-height:1.3">' + esc(top.name) + '</p>' +
+              '<p class="num dim" style="margin:4px 0 0;font-size:14px"><span style="font-weight:800;color:var(--text)">' + fmtBRL(top.totalCents) + '</span> · <span style="font-weight:800;color:var(--text)">' + pctText(top.totalCents, total) + '</span> ' + cfg.ofTotal +
+              (top.count > 1 ? ' · ' + top.count + ' lançamentos' : ' · 1 lançamento') + '</p></div>';
+
+            // Pizza: cada fatia é uma descrição, tamanho = % do total
+            var ariaParts = ranked.map(function (r) { return esc(r.name) + " " + pctText(r.totalCents, total); }).join(", ");
+            html += '<div class="card" style="margin-top:10px;padding:14px 12px 10px">' +
+              '<div style="display:flex;justify-content:center">' +
+                cheeseSVG(ranked, total, cfg.colors, cfg.centerTop, fmtBRL(total), cfg.ariaPrefix + ariaParts, 232) +
+              '</div>' +
+              '<p style="margin:6px 0 4px;text-align:center;font-size:13px" class="dim">Cada fatia da pizza é uma descrição da legenda abaixo.</p>' +
+            '</div>';
+
+            html += '<div class="card" style="margin-top:10px;padding:6px 14px">';
+            var cumulative = 0;
+            ranked.forEach(function (r, idx) {
+              var exact = total > 0 ? (r.totalCents / total) * 100 : 0;
+              cumulative += exact;
+              var color = cfg.colors[idx % cfg.colors.length];
+              html += '<div style="padding:10px 0;' + (idx < ranked.length - 1 ? 'border-bottom:1px solid var(--border)' : '') + '">' +
+                '<div style="display:flex;align-items:baseline;justify-content:space-between;gap:12px">' +
+                  '<p style="margin:0;font-weight:700;min-width:0"><span aria-hidden="true" style="display:inline-block;width:12px;height:12px;border-radius:999px;background:' + color + ';margin-right:8px;vertical-align:-1px"></span><span class="dim" style="margin-right:6px">' + (idx + 1) + 'º</span>' + esc(r.name) + '</p>' +
+                  '<span class="num" style="font-weight:800;font-size:18px;white-space:nowrap">' + pctText(r.totalCents, total) + '</span></div>' +
+                '<p class="num dim" style="margin:5px 0 0 18px;font-size:13px"><span style="font-weight:700;color:var(--text)">' + fmtBRL(r.totalCents) + '</span> · ' + r.count + (r.count === 1 ? ' lançamento' : ' lançamentos') +
+                (r.count > 1 ? ' · média de ' + fmtBRL(Math.round(r.totalCents / r.count)) + ' por vez' : '') +
+                ' · acumulado ' + pctNumText(cumulative) + '</p></div>';
+            });
+            html += '</div></div>';
+          }
+
+          mapSection({
+            ranked: inRanked, total: inTotal, cls: "good", varName: "--good", colors: IN_COLORS,
+            title: "Entradas — de onde vem", subtitle: "Pizza das entradas: cada fatia é uma descrição, do tamanho da sua % do que entrou.",
+            topLabel: "MAIOR ENTRADA", ofTotal: "de todas as entradas", ariaPrefix: "Pizza das entradas: ", centerTop: "ENTRADAS",
+            emptyText: "Nenhuma entrada " + (isAll ? "lançada ainda." : "neste mês."),
+          });
+          mapSection({
+            ranked: outRanked, total: outTotal, cls: "bad", varName: "--bad", colors: OUT_COLORS,
+            title: "Saídas — para onde vai", subtitle: "Pizza das saídas: cada fatia é uma descrição, do tamanho da sua % do que saiu.",
+            topLabel: "MAIOR GASTO", ofTotal: "de todas as saídas", ariaPrefix: "Pizza das saídas: ", centerTop: "SAÍDAS",
+            emptyText: "Nenhuma saída " + (isAll ? "lançada ainda." : "neste mês."),
+          });
+          }
+
+          // ---- Mapeamento por produtos e projetos ----
+          // Fonte: itens e totais dos orçamentos aprovados do período
+          // selecionado acima (este mês usa a data de atualização do
+          // orçamento; todos os meses usa todos os aprovados).
+          var periodQuotes = DB.quotes.filter(function (q) {
+            if (q.status !== "aprovado") return false;
+            if (isAll) return true;
+            var d = new Date(q.updatedAt || q.createdAt || 0);
+            if (!isFinite(d.getTime())) return false;
+            var ym = d.getFullYear() + "-" + pad2(d.getMonth() + 1);
+            return ym === month;
+          });
+
+          var prodGroups = {};
+          var prodOrder = [];
+          periodQuotes.forEach(function (q) {
+            q.items.forEach(function (it) {
+              var display = String(it.description || "").trim().replace(/\s+/g, " ");
+              if (!display) return;
+              var key = display.toLowerCase();
+              var g = prodGroups[key];
+              if (!g) { g = { variants: {}, totalCents: 0, totalQuantity: 0, quoteIds: {} }; prodGroups[key] = g; prodOrder.push(key); }
+              g.variants[display] = (g.variants[display] || 0) + 1;
+              g.totalCents += itemLineTotal(it);
+              g.totalQuantity += it.quantity;
+              g.quoteIds[q.id] = true;
+            });
+          });
+          var prodRanked = prodOrder.map(function (k) {
+            var g = prodGroups[k];
+            var best = "", bestN = -1;
+            Object.keys(g.variants).forEach(function (v) { if (g.variants[v] > bestN) { best = v; bestN = g.variants[v]; } });
+            return { name: best, totalCents: g.totalCents, totalQuantity: g.totalQuantity, quoteCount: Object.keys(g.quoteIds).length };
+          }).filter(function (r) { return r.totalCents > 0; })
+            .sort(function (a, b) { return b.totalCents - a.totalCents || b.totalQuantity - a.totalQuantity; });
+          var prodTotal = prodRanked.reduce(function (s, r) { return s + r.totalCents; }, 0);
+
+          var projRanked = periodQuotes.map(function (q) {
+            return {
+              name: q.clientName + (q.title ? " — " + q.title : ""),
+              totalCents: q.totalCents,
+              itemCount: q.items.length,
+            };
+          }).filter(function (r) { return r.totalCents > 0; })
+            .sort(function (a, b) { return b.totalCents - a.totalCents; });
+          var projTotal = projRanked.reduce(function (s, r) { return s + r.totalCents; }, 0);
+
+          var PROD_COLORS = ["#0b2a6b", "#29abe2", "#1e9e62", "#d9a441", "#7a9e43", "#8e6cc8", "#c95d8f", "#5b6b84"];
+          var PROJ_COLORS = ["#29abe2", "#0b2a6b", "#d9a441", "#1e9e62", "#c95d8f", "#7a9e43", "#8e6cc8", "#5b6b84"];
+
+          function ppSection(cfg) {
+            var ranked = cfg.ranked;
+            var total = cfg.total;
+            html += '<div style="margin-top:16px">' +
+              '<div style="display:flex;align-items:baseline;justify-content:space-between;gap:12px">' +
+                '<h4 style="margin:0;font-size:15px;font-weight:800">' + cfg.title + '</h4>' +
+                '<span class="num" style="font-weight:800;white-space:nowrap">' + fmtBRL(total) + (ranked.length ? ' · 100%' : '') + '</span></div>' +
+              '<p style="margin:2px 0 0;font-size:13px" class="dim">' + cfg.subtitle + '</p>';
+            if (ranked.length === 0) {
+              html += '<div class="card" style="margin-top:10px;padding:14px;text-align:center"><p style="margin:0;font-size:14px" class="dim">' + cfg.emptyText + '</p></div></div>';
+              return;
+            }
+            var topP = ranked[0];
+            html += '<div style="margin-top:10px;border:2px solid var(--accent);border-radius:var(--radius);background:var(--surface);padding:12px 14px">' +
+              '<p style="margin:0;font-size:11px;font-weight:800;letter-spacing:.04em;color:var(--accent)">' + cfg.topLabel + ' ' + (isAll ? "— TODOS OS MESES" : "— " + monthLabel(month).toUpperCase()) + '</p>' +
+              '<p style="margin:4px 0 0;font-size:17px;font-weight:800;line-height:1.3">' + esc(topP.name) + '</p>' +
+              '<p class="num dim" style="margin:4px 0 0;font-size:14px"><span style="font-weight:800;color:var(--text)">' + fmtBRL(topP.totalCents) + '</span> · <span style="font-weight:800;color:var(--text)">' + pctText(topP.totalCents, total) + '</span> ' + cfg.ofTotal + '</p></div>';
+
+            var ariaPartsP = ranked.map(function (r) { return esc(r.name) + " " + pctText(r.totalCents, total); }).join(", ");
+            html += '<div class="card" style="margin-top:10px;padding:14px 12px 10px">' +
+              '<div style="display:flex;justify-content:center">' +
+                cheeseSVG(ranked, total, cfg.colors, cfg.centerTop, fmtBRL(total), cfg.ariaPrefix + ariaPartsP, 232) +
+              '</div>' +
+              '<p style="margin:6px 0 4px;text-align:center;font-size:13px" class="dim">Cada fatia da pizza é um item da legenda abaixo.</p>' +
+            '</div>';
+
+            html += '<div class="card" style="margin-top:10px;padding:6px 14px">';
+            var cumulativeP = 0;
+            ranked.forEach(function (r, idx) {
+              var exactP = total > 0 ? (r.totalCents / total) * 100 : 0;
+              cumulativeP += exactP;
+              var colorP = cfg.colors[idx % cfg.colors.length];
+              html += '<div style="padding:10px 0;' + (idx < ranked.length - 1 ? 'border-bottom:1px solid var(--border)' : '') + '">' +
+                '<div style="display:flex;align-items:baseline;justify-content:space-between;gap:12px">' +
+                  '<p style="margin:0;font-weight:700;min-width:0"><span aria-hidden="true" style="display:inline-block;width:12px;height:12px;border-radius:999px;background:' + colorP + ';margin-right:8px;vertical-align:-1px"></span><span class="dim" style="margin-right:6px">' + (idx + 1) + 'º</span>' + esc(r.name) + '</p>' +
+                  '<span class="num" style="font-weight:800;font-size:18px;white-space:nowrap">' + pctText(r.totalCents, total) + '</span></div>' +
+                '<p class="num dim" style="margin:5px 0 0 18px;font-size:13px"><span style="font-weight:700;color:var(--text)">' + fmtBRL(r.totalCents) + '</span> · ' + cfg.detail(r) +
+                ' · acumulado ' + pctNumText(cumulativeP) + '</p></div>';
+            });
+            html += '</div></div>';
+          }
+
+          html += '<div style="margin-top:22px">' +
+            '<h3 style="margin:0;font-size:17px;font-weight:800">Produtos e projetos — formato de pizza</h3>' +
+            '<p style="margin:2px 0 0;font-size:13px" class="dim">Quais produtos e quais projetos (orçamentos aprovados) concentram o valor vendido, no mesmo período escolhido acima: este mês ou todos os meses.</p></div>';
+
+          ppSection({
+            ranked: prodRanked, total: prodTotal, colors: PROD_COLORS,
+            title: "Produtos — o que mais vende", subtitle: "Pizza dos produtos: cada fatia é um item dos orçamentos aprovados, do tamanho da sua % do valor vendido em itens (antes do desconto do orçamento).",
+            topLabel: "PRODUTO COM MAIOR VALOR VENDIDO", ofTotal: "do valor vendido em itens", ariaPrefix: "Pizza dos produtos: ", centerTop: "PRODUTOS",
+            emptyText: "Nenhum orçamento aprovado " + (isAll ? "ainda." : "neste mês.") + " Aprove um orçamento para ver a pizza dos produtos.",
+            detail: function (r) {
+              return r.totalQuantity + (r.totalQuantity === 1 ? " unidade" : " unidades") + " · em " + r.quoteCount + (r.quoteCount === 1 ? " orçamento aprovado" : " orçamentos aprovados");
+            },
+          });
+          ppSection({
+            ranked: projRanked, total: projTotal, colors: PROJ_COLORS,
+            title: "Projetos — quais orçamentos pesam mais", subtitle: "Pizza dos projetos: cada fatia é um orçamento aprovado (cliente — serviço), do tamanho da sua % do total final vendido, já com desconto.",
+            topLabel: "MAIOR PROJETO", ofTotal: "do total vendido em projetos aprovados", ariaPrefix: "Pizza dos projetos: ", centerTop: "PROJETOS",
+            emptyText: "Nenhum orçamento aprovado " + (isAll ? "ainda." : "neste mês.") + " Aprove um orçamento para ver a pizza dos projetos.",
+            detail: function (r) {
+              return r.itemCount + (r.itemCount === 1 ? " item" : " itens") + " · orçamento aprovado";
+            },
+          });
+
+          html += '</div>';
+        })();
+
+        app.innerHTML = html;
+
+        document.getElementById("m-prev").addEventListener("click", function () { ui.cashMonth = shiftMonth(month, -1); renderMapping(); });
+        document.getElementById("m-next").addEventListener("click", function () { ui.cashMonth = shiftMonth(month, 1); renderMapping(); });
+        var balMonthBtn = document.getElementById("c-bal-month");
+        if (balMonthBtn) balMonthBtn.addEventListener("click", function () { ui.cashBalancePeriod = "month"; renderMapping(); });
+        var balAllBtn = document.getElementById("c-bal-all");
+        if (balAllBtn) balAllBtn.addEventListener("click", function () { ui.cashBalancePeriod = "all"; renderMapping(); });
+      }
+
+      // ============================== CAIXA ==============================
+      var cashForm = { kind: "entrada", description: "", amount: "", date: null, error: null, confirmDeleteId: null };
+
+      function renderCash() {
+        if (!ui.cashMonth) ui.cashMonth = currentMonth();
+        if (!cashForm.date) cashForm.date = todayISO();
+        var month = ui.cashMonth;
+        var entries = DB.cash
+          .filter(function (e) { return e.date.indexOf(month) === 0; })
+          .sort(function (a, b) { return a.date < b.date ? 1 : a.date > b.date ? -1 : b.id - a.id; });
+        var totalIn = 0, totalOut = 0;
+        entries.forEach(function (e) { if (e.kind === "entrada") totalIn += e.amountCents; else totalOut += e.amountCents; });
+        var balance = totalIn - totalOut;
+
+        var html = '<div class="row" style="justify-content:space-between">' +
+          '<button type="button" id="c-prev" aria-label="Mês anterior" class="card" style="padding:10px 16px;font-size:18px;font-weight:800">‹</button>' +
+          '<h2 style="font-size:18px;text-align:center">' + monthLabel(month) + "</h2>" +
+          '<button type="button" id="c-next" aria-label="Próximo mês" class="card" style="padding:10px 16px;font-size:18px;font-weight:800">›</button></div>';
+
+        html += '<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:12px">';
+        html += '<div class="card" style="padding:10px;text-align:center"><p style="margin:0;font-size:11px;font-weight:700" class="dim">ENTRADAS</p><p class="num good" style="margin:2px 0 0;font-size:16px;font-weight:800">' + fmtBRL(totalIn) + "</p></div>";
+        html += '<div class="card" style="padding:10px;text-align:center"><p style="margin:0;font-size:11px;font-weight:700" class="dim">SAÍDAS</p><p class="num bad" style="margin:2px 0 0;font-size:16px;font-weight:800">' + fmtBRL(totalOut) + "</p></div>";
+        html += '<div class="card" style="padding:10px;text-align:center"><p style="margin:0;font-size:11px;font-weight:700" class="dim">SALDO</p><p class="num ' + (balance < 0 ? "bad" : "") + '" style="margin:2px 0 0;font-size:16px;font-weight:800">' + fmtBRL(balance) + "</p></div>";
+        html += "</div>";
+
+        // O mapeamento em porcentagem saiu do Caixa e ganhou
+        // a aba própria "Mapeamento" (função renderMapping).
+
+        // Formulário de lançamento
+        html += '<div class="card" style="margin-top:16px;padding:12px">' +
+          '<div class="seg" role="group" aria-label="Tipo do lançamento">' +
+            '<button type="button" id="c-kind-in" class="big ' + (cashForm.kind === "entrada" ? "on good" : "") + '" aria-pressed="' + (cashForm.kind === "entrada") + '">Entrada</button>' +
+            '<button type="button" id="c-kind-out" class="big ' + (cashForm.kind === "saida" ? "on bad" : "") + '" aria-pressed="' + (cashForm.kind === "saida") + '">Saída</button></div>' +
+          '<div class="stack" style="margin-top:12px">' +
+            '<label class="field"><span>Descrição</span><input class="input" id="c-desc" placeholder="' + (cashForm.kind === "entrada" ? "Ex.: Sinal do cliente" : "Ex.: Compra de vidro") + '" value="' + esc(cashForm.description) + '"></label>' +
+            '<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">' +
+              '<label class="field"><span>Valor (R$)</span><input class="input" id="c-amount" inputmode="decimal" placeholder="0,00" aria-label="Valor do lançamento em reais" value="' + esc(cashForm.amount) + '"></label>' +
+              '<label class="field"><span>Data</span><input class="input" id="c-date" type="date" aria-label="Data do lançamento" value="' + esc(cashForm.date) + '"></label>' +
+            "</div></div>" +
+          (cashForm.error ? '<p class="err" role="alert">' + esc(cashForm.error) + "</p>" : "") +
+          '<button type="button" id="c-add" style="width:100%;margin-top:12px;border-radius:var(--radius);background:var(--accent);color:#fff;padding:12px;font-size:16px;font-weight:800">Lançar</button></div>';
+
+        // Lançamentos do mês
+        html += '<div class="stack-sm" style="margin-top:16px">';
+        if (entries.length === 0) {
+          html += '<p style="padding:32px 0;text-align:center" class="dim">Nenhum lançamento neste mês.</p>';
+        }
+        entries.forEach(function (e) {
+          var isIn = e.kind === "entrada";
+          html += '<div class="card row" style="padding:10px 12px">' +
+            '<span aria-hidden="true" style="display:flex;width:36px;height:36px;flex-shrink:0;align-items:center;justify-content:center;border-radius:999px;font-size:18px;font-weight:800;background:color-mix(in srgb, var(' + (isIn ? "--good" : "--bad") + ') 15%, transparent)" class="' + (isIn ? "good" : "bad") + '">' + (isIn ? "↓" : "↑") + "</span>" +
+            '<div class="grow"><p class="truncate" style="margin:0;font-weight:600">' + esc(e.description) + "</p>" +
+            '<p style="margin:0;font-size:12px" class="dim">' + dateLabel(e.date) + (e.quoteId != null ? " · de orçamento" : "") + "</p></div>" +
+            '<p class="num ' + (isIn ? "good" : "bad") + '" style="margin:0;font-weight:800;white-space:nowrap">' + (isIn ? "+ " : "− ") + fmtBRL(e.amountCents) + "</p>" +
+            (cashForm.confirmDeleteId === e.id
+              ? '<button type="button" data-del-confirm="' + e.id + '" style="flex-shrink:0;border-radius:var(--radius);background:var(--bad);color:#fff;padding:8px 12px;font-size:14px;font-weight:700">Excluir?</button>'
+              : '<button type="button" data-del="' + e.id + '" aria-label="Excluir lançamento ' + esc(e.description) + '" style="flex-shrink:0;padding:8px;font-size:16px;font-weight:700" class="dim">✕</button>') +
+            "</div>";
+        });
+        html += "</div>";
+
+        app.innerHTML = html;
+
+        document.getElementById("c-prev").addEventListener("click", function () { ui.cashMonth = shiftMonth(month, -1); renderCash(); });
+        document.getElementById("c-next").addEventListener("click", function () { ui.cashMonth = shiftMonth(month, 1); renderCash(); });
+        var balMonthBtn = document.getElementById("c-bal-month");
+        if (balMonthBtn) balMonthBtn.addEventListener("click", function () { ui.cashBalancePeriod = "month"; renderCash(); });
+        var balAllBtn = document.getElementById("c-bal-all");
+        if (balAllBtn) balAllBtn.addEventListener("click", function () { ui.cashBalancePeriod = "all"; renderCash(); });
+        document.getElementById("c-kind-in").addEventListener("click", function () { cashForm.kind = "entrada"; renderCash(); });
+        document.getElementById("c-kind-out").addEventListener("click", function () { cashForm.kind = "saida"; renderCash(); });
+        var descEl = document.getElementById("c-desc");
+        descEl.addEventListener("input", function () { cashForm.description = descEl.value; });
+        var amtEl = document.getElementById("c-amount");
+        amtEl.addEventListener("input", function () { cashForm.amount = amtEl.value; });
+        var dateEl = document.getElementById("c-date");
+        dateEl.addEventListener("input", function () { cashForm.date = dateEl.value; });
+        document.getElementById("c-add").addEventListener("click", function () {
+          if (!cashForm.description.trim()) { cashForm.error = "Descreva o lançamento (ex.: Sinal do cliente, Compra de vidro)."; renderCash(); return; }
+          var cents = parseMoneyToCents(cashForm.amount);
+          if (cents == null || cents <= 0) { cashForm.error = "Informe o valor (ex.: 500,00)."; renderCash(); return; }
+          if (!/^\d{4}-\d{2}-\d{2}$/.test(cashForm.date || "")) { cashForm.error = "Informe a data do lançamento."; renderCash(); return; }
+          DB.cash.push({
+            id: DB.nextCash++,
+            kind: cashForm.kind,
+            description: cashForm.description.trim(),
+            amountCents: cents,
+            date: cashForm.date,
+            quoteId: null,
+          });
+          cashForm.description = ""; cashForm.amount = ""; cashForm.error = null;
+          ui.cashMonth = cashForm.date.slice(0, 7);
+          save();
+          renderCash();
+        });
+        app.querySelectorAll("[data-del]").forEach(function (b) {
+          b.addEventListener("click", function () { cashForm.confirmDeleteId = Number(b.getAttribute("data-del")); renderCash(); });
+        });
+        app.querySelectorAll("[data-del-confirm]").forEach(function (b) {
+          b.addEventListener("click", function () {
+            var id = Number(b.getAttribute("data-del-confirm"));
+            DB.cash = DB.cash.filter(function (e) { return e.id !== id; });
+            cashForm.confirmDeleteId = null;
+            save();
+            renderCash();
+          });
+        });
+      }
+
+      // ------------------------------ início ------------------------------
+      ui.cashMonth = currentMonth();
+      // Ao voltar do WhatsApp, o detalhe reflete o status "enviado".
+      window.addEventListener("focus", function () {
+        if (ui.tab === "quotes" && ui.view.kind === "detail") renderQuoteDetail(ui.view.id);
+        else if (ui.tab === "receivable" && ui.recvDetailId != null && ui.recvEditId == null) renderQuoteDetail(ui.recvDetailId);
+      });
+      setTab("quotes");
+      var cloudSession=null, cloudOrg=null, cloudVersion=null, cloudDirty=false, cloudBusy=false;
+      var cloudURL='https://zkpjnqfdnsnsmwydnjem.supabase.co', cloudKey='sb_publishable_Chovax_sMPgXs6Eo6I0zEw_O6502Bhj';
+      var cloudStatus=document.getElementById('cloudStatus'), cloudMessage=document.getElementById('cloudMessage');
+      async function cloudRequest(path, method, body, extra){
+        var headers=Object.assign({'apikey':cloudKey,'Content-Type':'application/json'},extra||{});
+        if(cloudSession) headers.Authorization='Bearer '+cloudSession.access_token;
+        var r=await fetch(cloudURL+path,{method:method||'GET',headers:headers,body:body===undefined?undefined:JSON.stringify(body)});
+        if(!r.ok) throw new Error('Falha na conexão ('+r.status+').');
+        return r.status===204?null:await r.json();
+      }
+      function cloudPath(){return '/rest/v1/cpvidros_app_state?organization_id=eq.'+encodeURIComponent(cloudOrg);}
+      async function cloudRead(){
+        var rows=await cloudRequest(cloudPath()+'&select=payload,updated_at');
+        if(rows.length){if(!rows[0].payload || !Array.isArray(rows[0].payload.quotes))throw new Error('Formato de dados online incompatível.'); DB=rows[0].payload; cloudVersion=rows[0].updated_at;}
+        else {cloudVersion=null; if(!confirm('Banco online sem registros. Importar os dados locais deste navegador?')) DB={quotes:[],cash:[],products:[],projects:[],nextProject:1,pixKey:'',nextQuote:1,nextItem:1,nextCash:1,nextProduct:1};}
+        render(); cloudStatus.textContent='Online';
+      }
+      async function cloudWrite(){
+        if(cloudBusy||!cloudSession||!cloudDirty)return;
+        cloudBusy=true; cloudDirty=false; cloudStatus.textContent='Salvando…';
+        try{
+          var stamp=new Date().toISOString(), data={payload:JSON.parse(JSON.stringify(DB)),updated_at:stamp,updated_by:cloudSession.user.id};
+          var rows=cloudVersion?await cloudRequest(cloudPath()+'&updated_at=eq.'+encodeURIComponent(cloudVersion),'PATCH',data,{'Prefer':'return=representation'}):await cloudRequest('/rest/v1/cpvidros_app_state','POST',Object.assign({organization_id:cloudOrg},data),{'Prefer':'return=representation'});
+          if(!rows||rows.length!==1)throw new Error('Conflito de edição. Exporte um backup antes de recarregar.');
+          cloudVersion=rows[0].updated_at; cloudStatus.textContent='Salvo online';
+        }catch(e){cloudDirty=true;cloudStatus.textContent=e.message+' Dados ainda não enviados.';cloudBusy=false;return;}
+        cloudBusy=false;if(cloudDirty)cloudWrite();
+      }
+      document.getElementById('cloudLogin').addEventListener('submit',async function(e){e.preventDefault();var b=this.querySelector('button');b.disabled=true;cloudMessage.textContent='Conectando…';try{
+        cloudSession=await cloudRequest('/auth/v1/token?grant_type=password','POST',{email:document.getElementById('cloudEmail').value.trim(),password:document.getElementById('cloudPassword').value});
+        var members=await cloudRequest('/rest/v1/cpvidros_members?select=organization_id&user_id=eq.'+cloudSession.user.id);
+        if(members.length!==1)throw new Error('Acesso à empresa não identificado.');cloudOrg=members[0].organization_id;await cloudRead();document.getElementById('cloudPassword').value='';document.getElementById('cloudGate').hidden=true;
+      }catch(e){cloudSession=null;cloudMessage.textContent=e.message;}finally{b.disabled=false;}});
+      document.getElementById('cloudSync').onclick=async function(){if(!cloudSession)return;if(cloudBusy)return;if(cloudDirty){await cloudWrite();return;}if(!confirm('Atualizar dados online? Alterações em formulários ainda não salvos podem ser perdidas.'))return;try{await cloudRead();}catch(e){cloudStatus.textContent=e.message;}};
+      document.getElementById('cloudExit').onclick=async function(){if(cloudBusy||cloudDirty){alert('Sincronize os dados antes de sair.');return;}try{await cloudRequest('/auth/v1/logout','POST');}catch(e){}location.reload();};
+      window.addEventListener('beforeunload',function(e){if(cloudDirty||cloudBusy){e.preventDefault();e.returnValue='';}});
+    </script>
+  </body>
+</html>
