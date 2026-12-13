@@ -1,0 +1,171 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'"><title>CPVIDROS V5.0.2 — Laboratório isolado</title><style>*{box-sizing:border-box}body{margin:0;background:#f4f6fa;color:#16233c;font:16px/1.5 system-ui,sans-serif}main{max-width:760px;margin:auto;padding:16px}header,section{background:white;border:1px solid #d7dee9;border-radius:14px;padding:18px;margin-bottom:12px}h1{font-size:24px;margin:0}h2{font-size:19px}button{font:inherit;font-weight:700;background:#09254d;color:white;border:0;border-radius:10px;padding:12px 16px;margin:4px 0;min-height:44px}li{margin:8px 0;overflow-wrap:anywhere}.ok{color:#167748}.fail{color:#a62222}p{overflow-wrap:anywhere}a{color:#0b2a6b}@media print{button,a{display:none}body{background:white}}</style></head><body><main><header><h1>CPVIDROS V5.0.2</h1><h2>Laboratório de homologação isolado</h2><p>Dados 100% fictícios. As funções de cálculo são cópias da V5.0.1; não existe conexão com Supabase, credenciais, armazenamento local ou gravação de dados comerciais nesta página. Fechar ou atualizar descarta os resultados.</p><p><strong>Não é autorização para fabricar.</strong> Login, permissões reais, sincronização, impressão física, catálogo e restauração online ainda exigem homologação separada.</p><a href="/">Voltar ao aplicativo</a></header><section><button id="run">Executar 26 testes</button> <button id="print">Imprimir resultado</button><h2 id="summary" aria-live="polite">Nenhum teste executado.</h2><ol id="out"></ol></section></main><script>"use strict";
+function cpCutPlan(pieces,bar,kerf,min){
+  if(!Number.isFinite(bar)||bar<=0||!Number.isFinite(kerf)||kerf<0||!Number.isFinite(min)||min<0||min>bar)throw Error("Medidas inválidas.");
+  const scale=10;
+  if([bar,kerf,min].some(n=>Math.abs(n*scale-Math.round(n*scale))>1e-6))throw Error("Use até uma casa decimal.");
+  const B=Math.round(bar*scale),K=Math.round(kerf*scale),M=Math.round(min*scale);
+  if(!pieces.length||pieces.length>2000)throw Error("Informe de 1 a 2.000 peças.");
+  const sorted=pieces.map(n=>{if(!Number.isFinite(n)||n<=0||Math.abs(n*scale-Math.round(n*scale))>1e-6)throw Error("Comprimento inválido.");const v=Math.round(n*scale);if(v+K>B)throw Error("Peça maior que a barra, incluindo o disco.");return v;}).sort((a,b)=>b-a);
+  const bins=[];
+  sorted.forEach(v=>{let best=-1,rest=Infinity;bins.forEach((b,i)=>{const r=b.remaining-v-K;if(r>=0&&r<rest){rest=r;best=i;}});if(best<0){bins.push({remaining:B,pieces:[]});best=bins.length-1;}bins[best].pieces.push(v);bins[best].remaining-=v+K;});
+  return bins.map(b=>({pieces:b.pieces.map(n=>n/scale),remaining:b.remaining/scale,reusable:b.remaining>=M&&b.remaining>0,kerf:b.pieces.length*K/scale}));
+}
+function cpProdPlan(pieces,bar,kerf,min,scraps,available){
+ const mm=n=>{if(!Number.isFinite(n)||n<0||Math.abs(n*10-Math.round(n*10))>1e-6)throw Error('Use medidas não negativas com até uma casa decimal.');return Math.round(n*10);};
+ const B=mm(bar),K=mm(kerf),M=mm(min);if(!B||B>300000||M>B||K>=B||!Number.isSafeInteger(available)||available<0||!pieces.length||pieces.length>2000)throw Error('Parâmetros inválidos.');
+ const sorted=pieces.map(n=>{let v=mm(n);if(!v||v+K>B)throw Error('Peça maior que a barra incluindo disco.');return v;}).sort((a,b)=>b-a);
+ const pool=scraps.map(s=>({id:s.id,original:mm(s.length),remaining:mm(s.length),pieces:[],kind:'sobra'})).filter(s=>s.original>0&&s.original<=B);
+ if(new Set(pool.map(s=>s.id)).size!==pool.length)throw Error('Sobras duplicadas no estoque.');
+ const full=[];function choose(arr,v){return arr.reduce((best,b)=>b.remaining>=v+K&&(!best||b.remaining<best.remaining)?b:best,null);}
+ sorted.forEach(v=>{let b=choose(pool,v)||choose(full,v);if(!b){b={id:null,original:B,remaining:B,pieces:[],kind:'barra'};full.push(b);}b.pieces.push(v);b.remaining-=v+K;});
+ const bins=pool.filter(b=>b.pieces.length).concat(full).map(b=>({id:b.id,kind:b.kind,original:b.original/10,pieces:b.pieces.map(v=>v/10),remaining:b.remaining/10,kerf:b.pieces.length*K/10,reusable:b.remaining>0&&b.remaining>=M}));
+ return {bins,bars:full.length,shortage:Math.max(0,full.length-available),scraps:bins.filter(b=>b.kind==='sobra').length};
+}
+function cpGroupRemaining(technical,batches){const groups=new Map();for(const r of technical){if(r.kind!=='perfil')continue;if(!r.profile||!Number.isFinite(r.length)||r.length<=0||!Number.isSafeInteger(r.qty)||r.qty<1)throw Error('Lista técnica inválida.');const k=r.profile+'|'+r.length,g=groups.get(k)||{profile:r.profile,length:r.length,qty:0,names:[]};g.qty+=r.qty;g.names.push(r.name+' · '+(r.note||''));groups.set(k,g);}for(const b of batches){for(const bin of b.plan.bins){for(const length of bin.pieces){const g=groups.get(b.profile+'|'+length);if(!g)throw Error('Corte anterior sem correspondência na ficha. Confira manualmente.');if(--g.qty<0)throw Error('Quantidade já cortada excede ficha. Confira manualmente.');}}}return [...groups.values()].filter(g=>g.qty>0);}
+function cpCheckCutAllowance(technical,batches,profile,pieces){
+ if(!Array.isArray(technical))return true;
+ const remaining=cpGroupRemaining(technical,batches),counts=new Map();
+ for(const length of pieces){const k=String(length);counts.set(k,(counts.get(k)||0)+1);}
+ for(const [length,qty] of counts){const row=remaining.find(r=>r.profile===profile&&String(r.length)===length);if(!row||qty>row.qty)throw Error('Corte excede a ficha técnica: '+length+' mm. Confira o saldo; para reposição ou retrabalho, use ordem separada.');}
+ return true;
+}
+function cpTechFormula(raw,L,A){
+ const s=String(raw).trim().toUpperCase().replace(/\s/g,'').replace(/,/g,'.');
+ const num='\\d+(?:\\.\\d{1,3})?';
+ if(!Number.isFinite(L)||!Number.isFinite(A)||L<=0||A<=0)throw Error('Medidas inválidas.');
+ let value,m;const fixed=new RegExp('^'+num+'$'),simple=new RegExp('^([LA])(?:([+-])('+num+'))?$'),div=new RegExp('^\\(([LA])(?:([+-])('+num+'))?\\)/('+num+')$'),direct=new RegExp('^([LA])/('+num+')$');
+ if(fixed.test(s))value=Number(s);else if((m=s.match(simple))||(m=s.match(div))){value=(m[1]==='L'?L:A)+(m[2]==='-'?-1:1)*Number(m[3]||0);if(m[4]){if(Number(m[4])<=0)throw Error('Divisor inválido.');value/=Number(m[4]);}}else if((m=s.match(direct))){if(Number(m[2])<=0)throw Error('Divisor inválido.');value=(m[1]==='L'?L:A)/Number(m[2]);}else throw Error('Fórmula inválida: '+raw);
+ if(!Number.isFinite(value)||value<=0||value>30000)throw Error('Resultado fora dos limites: '+raw);const result=Math.round(value*10)/10;if(result<=0)throw Error('Resultado arredondado inválido.');return result;
+}
+function cpReviewRange(L,A,minL,maxL,minA,maxA){if(![L,A,minL,maxL,minA,maxA].every(n=>Number.isFinite(n)&&n>0&&n<=30000)||minL>maxL||minA>maxA||L<minL||L>maxL||A<minA||A>maxA)throw Error('Dimensões fora da faixa conferida.');return true;}
+function cpGlassGeometry(w,h,holes,notches,limits){
+ const valid=n=>Number.isFinite(n)&&n>=0&&n<=10000;
+ if(!valid(w)||!valid(h)||w<=0||h<=0||!Array.isArray(holes)||!Array.isArray(notches)||holes.length>40||notches.length>12)throw Error('Dimensões inválidas.');
+ const {edge,gap,diam,corner,notchGap}=limits;if(![edge,gap,diam,corner,notchGap].every(n=>valid(n)&&n>0))throw Error('Informe os limites positivos confirmados pela têmpera.');
+ const eps=1e-7;
+ for(const [i,p] of holes.entries()){if(![p.x,p.y,p.d].every(valid)||p.d<diam)throw Error('Furo '+(i+1)+': diâmetro inválido.');const r=p.d/2;if(Math.min(p.x,w-p.x,p.y,h-p.y)-r+eps<edge)throw Error('Furo '+(i+1)+': afastamento da borda insuficiente.');for(const [x,y] of [[0,0],[w,0],[0,h],[w,h]])if(Math.hypot(p.x-x,p.y-y)-r+eps<corner)throw Error('Furo '+(i+1)+': afastamento da quina insuficiente.');for(let j=0;j<i;j++){const q=holes[j];if(Math.hypot(p.x-q.x,p.y-q.y)-r-q.d/2+eps<gap)throw Error('Furos '+(j+1)+' e '+(i+1)+': distância insuficiente.');}}
+ for(const [i,n] of notches.entries()){if(![n.x,n.y,n.w,n.h,n.radius].every(valid)||n.w<=0||n.h<=0||n.radius<=0||2*n.radius>Math.min(n.w,n.h)||n.x+n.w>w+eps||n.y+n.h>h+eps||n.w>=w||n.h>=h)throw Error('Recorte '+(i+1)+': geometria inválida.');const edges=[n.x===0,n.y===0,Math.abs(n.x+n.w-w)<eps,Math.abs(n.y+n.h-h)<eps];if(!edges.some(Boolean)||edges[0]&&edges[2]||edges[1]&&edges[3])throw Error('Recorte deve ser aberto em borda ou canto.');for(const p of holes){const dx=Math.max(n.x-p.x,0,p.x-n.x-n.w),dy=Math.max(n.y-p.y,0,p.y-n.y-n.h);if(Math.hypot(dx,dy)-p.d/2+eps<notchGap)throw Error('Furo próximo ao recorte '+(i+1)+'.');}for(let j=0;j<i;j++){const m=notches[j],dx=Math.max(n.x-m.x-m.w,m.x-n.x-n.w,0),dy=Math.max(n.y-m.y-m.h,m.y-n.y-n.h,0);if(Math.hypot(dx,dy)+eps<notchGap)throw Error('Recortes muito próximos ou sobrepostos.');}}
+ return {area:w*h/1e6,netArea:(w*h-holes.reduce((s,p)=>s+Math.PI*p.d*p.d/4,0)-notches.reduce((s,n)=>s+n.w*n.h,0))/1e6};
+}
+function cpGlassNotches(raw){const lines=String(raw).split(/\r?\n/).filter(s=>s.trim());if(lines.length>12)throw Error('Máximo de 12 recortes.');return lines.map((line,i)=>{const a=line.trim().split(/\s*;\s*/);if(a.length!==5||a.some(s=>!/^\d+(?:[.,]\d{1,2})?$/.test(s)))throw Error('Recorte '+(i+1)+': use X;Y;largura;altura;raio.');const [x,y,w,h,radius]=a.map(s=>Number(s.replace(',','.')));return {x,y,w,h,radius};});}
+function cpCostCalculate(rows,rates,labor,overhead,other,margin,fees,waste){
+ const money=n=>Number.isSafeInteger(n)&&n>=0&&n<=100000000000;
+ if(!Array.isArray(rows)||!rows.length||rates.length!==rows.length||![labor,overhead,other,...rates].every(money))throw Error('Informe todos os custos em reais.');
+ if(![margin,fees,waste].every(n=>Number.isFinite(n)&&n>=0)||margin+fees>=100||waste>100)throw Error('Margem + taxas devem ser inferiores a 100%; perda de 0 a 100%.');
+ const lines=rows.map((r,i)=>{let qty,unit;
+ if(r.kind==='perfil'){qty=r.length*r.qty/1000;unit='m';}
+ else if(r.kind==='vidro'){qty=r.w*r.h*r.qty/1000000;unit='m²';}
+ else if(r.kind==='ferragem'){qty=r.qty;unit='un.';}else throw Error('Material inválido.');
+ if(!Number.isFinite(qty)||qty<=0)throw Error('Quantidade inválida.');
+ const charged=qty*(r.kind==='perfil'||r.kind==='vidro'?1+waste/100:1),cost=Math.round(charged*rates[i]);if(!money(cost))throw Error('Custo fora do limite.');
+ return {name:r.name,kind:r.kind,qty,charged,unit,rate:rates[i],cost};});
+ const materials=lines.reduce((s,r)=>s+r.cost,0),cost=materials+labor+overhead+other;if(!money(cost)||cost<=0)throw Error('O custo total deve ser maior que zero.');
+ const price=Math.ceil(cost/(1-(margin+fees)/100)-1e-8);if(!money(price))throw Error('Preço fora do limite.');
+ const feeCost=Math.round(price*fees/100),profit=price-cost-feeCost;
+ return {lines,materials,labor,overhead,other,cost,margin,fees,waste,price,feeCost,profit,actualMargin:profit/price*100};
+}
+function cpFinSplit(total,count,first){
+ if(!Number.isSafeInteger(total)||total<=0||!Number.isInteger(count)||count<1||count>60||total<count||!/^\d{4}-\d{2}-\d{2}$/.test(first))throw Error('Valor, parcelas ou data inválidos.');
+ const d=new Date(first+'T12:00:00Z');if(!Number.isFinite(d.getTime())||d.toISOString().slice(0,10)!==first)throw Error('Data inválida.');
+ const base=Math.floor(total/count),extra=total%count;
+ return Array.from({length:count},(_,i)=>{const m=new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+i+1,0,12));m.setUTCDate(Math.min(m.getUTCDate(),d.getUTCDate()));return {amount:base+(i<extra?1:0),due:m.toISOString().slice(0,10)};});
+}
+function cpFinSummary(entries,today){return entries.reduce((s,e)=>{if(e.cancelled)return s;const k=e.kind==='receber'?'receivable':'payable';if(!e.cashId){s[k]+=e.amount;if(e.due<today)s.overdue+=e.amount;}else{s[e.kind==='receber'?'received':'paid']+=e.amount;}return s;},{receivable:0,payable:0,overdue:0,received:0,paid:0});}
+function cpFlowVerifyQuote(records,qid){if(qid==null)return true;for(const r of records)if(r.quoteId!=null&&String(r.quoteId)!==String(qid))throw Error('Registro vinculado pertence a outro orçamento. Corrija os vínculos antes de avançar.');return true;}
+function cpFlowGate(stage,e){
+ if(!Number.isInteger(stage)||stage<0||stage>7)throw Error('Etapa inválida.');
+ if(stage===0&&!e.client)throw Error('Vincule um cliente cadastrado.');
+ if(stage===1&&!e.measurement)throw Error('Registre e confira a medição.');
+ if(stage===2&&(!e.quote||(!e.design&&!e.designException)))throw Error('Vincule orçamento e projeto/ficha ou justifique a ausência de projeto.');
+ if(stage===3&&e.quoteStatus!=='aprovado')throw Error('Aprove o orçamento no módulo comercial.');
+ if(stage>=4&&e.quoteStatus!=='aprovado')throw Error('Orçamento não está aprovado. Confira o vínculo antes de continuar.');
+ if(stage===4&&!e.orders&&!e.productionException)throw Error('Vincule a ordem de produção ou justifique a ausência de fabricação.');
+ if(stage===5&&((e.orders&&!e.ordersDone)||(!e.orders&&!e.productionException)||(e.tempera&&!e.temperaDone)||(!e.tempera&&!e.temperaException)))throw Error('Conclua as ordens e receba os pedidos vinculados; justifique as atividades não aplicáveis.');
+ if(stage===6&&!e.installation)throw Error('Registre a entrega ou instalação conferida.');
+ if(stage===7&&(!e.financeReviewed||e.pending>0))throw Error('Confira o financeiro e resolva as parcelas pendentes vinculadas.');
+ return stage+1;
+}
+function cpQrMatrix(s){
+ if(!/^[A-Z0-9:]{1,17}$/.test(s))throw Error('Código QR inválido.');
+ const bits=[];const put=(v,n)=>{for(let i=n-1;i>=0;i--)bits.push((v>>>i)&1);};
+ put(4,4);put(s.length,8);for(const ch of s)put(ch.charCodeAt(0),8);put(0,Math.min(4,152-bits.length));while(bits.length%8)bits.push(0);
+ const data=[];for(let i=0;i<bits.length;i+=8)data.push(bits.slice(i,i+8).reduce((a,v)=>a*2+v,0));for(let i=0;data.length<19;i++)data.push(i%2?17:236);
+ const mul=(a,b)=>{let z=0;for(let i=7;i>=0;i--){z=(z<<1)^((z>>>7)*285);z^=((b>>>i)&1)*a;}return z;};
+ let gen=[1];for(let i=0,r=1;i<7;i++,r=mul(r,2)){const n=Array(gen.length+1).fill(0);for(let j=0;j<gen.length;j++){n[j]^=gen[j];n[j+1]^=mul(gen[j],r);}gen=n;}
+ const ecc=Array(7).fill(0);for(const v of data){const k=v^ecc.shift();ecc.push(0);for(let j=0;j<7;j++)ecc[j]^=mul(gen[j+1],k);}
+ const code=data.concat(ecc),m=Array.from({length:21},()=>Array(21).fill(null)),set=(x,y,v)=>{if(x>=0&&x<21&&y>=0&&y<21)m[y][x]=!!v;};
+ for(let i=0;i<21;i++){set(6,i,i%2===0);set(i,6,i%2===0);}
+ for(const [cx,cy] of [[3,3],[17,3],[3,17]])for(let dy=-4;dy<=4;dy++)for(let dx=-4;dx<=4;dx++){let d=Math.max(Math.abs(dx),Math.abs(dy));set(cx+dx,cy+dy,d!==2&&d!==4);}
+ const fmt=0x77c4,bit=i=>(fmt>>>i)&1;for(let i=0;i<=5;i++)set(8,i,bit(i));set(8,7,bit(6));set(8,8,bit(7));set(7,8,bit(8));for(let i=9;i<15;i++)set(14-i,8,bit(i));for(let i=0;i<8;i++)set(20-i,8,bit(i));for(let i=8;i<15;i++)set(8,21-15+i,bit(i));set(8,13,true);
+ let index=0;for(let right=20;right>=1;right-=2){if(right===6)right=5;for(let v=0;v<21;v++){let y=((right+1)&2)===0?20-v:v;for(let j=0;j<2;j++){let x=right-j;if(m[y][x]!==null)continue;let b=index<208?(code[index>>>3]>>>(7-index%8))&1:0;set(x,y,b^((x+y)%2===0?1:0));index++;}}}
+ if(index!==208)throw Error('Matriz QR incompleta.');return m;
+}
+function cpPresentationLayout(w,h,leaves){
+ if(!Number.isFinite(w)||!Number.isFinite(h)||w<1||h<1||w>30000||h>30000||!Number.isInteger(leaves)||leaves<1||leaves>12)throw Error('Confira as dimensões e número de módulos.');
+ const s=Math.min(460/w,260/h),W=w*s,H=h*s;
+ return {x:310-W/2,y:70+(260-H)/2,w:W,h:H,cell:W/leaves,frame:Math.min(6,W/leaves*.16,H*.1),leaves};
+}
+function cpManagerMonth(raw){if(typeof raw==='string'&&/^\d{4}-\d{2}-\d{2}(?:$|T)/.test(raw))return raw.slice(0,7);if(!Number.isFinite(raw)||raw<=0)return '';const d=new Date(raw);return Number.isFinite(d.getTime())?d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0'):'';}
+function cpManagerMonthly(quotes,cash,month){const sum=(a,k)=>a.reduce((s,r)=>s+(Number.isSafeInteger(r[k])&&r[k]>=0?r[k]:0),0),created=quotes.filter(q=>cpManagerMonth(q.createdAt)===month),approved=quotes.filter(q=>q.status==='aprovado'&&cpManagerMonth(q.approvedAt)===month),mov=cash.filter(e=>String(e.date).slice(0,7)===month),income=sum(mov.filter(e=>e.kind==='entrada'),'amountCents'),expense=sum(mov.filter(e=>e.kind==='saida'),'amountCents');return {created:created.length,quoted:sum(created,'totalCents'),approved:approved.length,sold:sum(approved,'totalCents'),income,expense,balance:income-expense};}
+function cloudNormalize(data){
+        var state=Object.assign({quotes:[],cash:[],products:[],projects:[],nextProject:1,pixKey:'',nextQuote:1,nextItem:1,nextCash:1,nextProduct:1},data||{});
+        if(!Array.isArray(state.quotes)||!Array.isArray(state.cash))throw new Error('Formato de dados incompatível.');
+        if(!Array.isArray(state.products)||!Array.isArray(state.projects))throw Error('Produtos ou projetos inválidos.');
+        ['stockItems','stockMoves','suppliers','temperaOrders','profiles','productionOrders','cutScraps','scrapHistory','techModels','techCalculations','costEstimates','clients','works','agenda','finEntries','catalogRefs','glassProjects','presentations','workFlows','workshopLogs','workshopEquipment','salesGoals','workResults','deploymentChecks'].forEach(k=>{if(state[k]===undefined)state[k]=[];else if(!Array.isArray(state[k]))throw Error('Módulo inválido: '+k);});
+        if(typeof state.pixKey!=='string')state.pixKey='';
+        function nextId(list){return list.reduce(function(m,v){return Math.max(m,Number(v.id)||0);},0)+1;}
+        ['Quote','Cash','Product','Project'].forEach(function(k){var field=k==='Cash'?'cash':k.toLowerCase()+'s';state['next'+k]=Math.max(Number(state['next'+k])||1,nextId(state[field]));});
+        var items=state.quotes.reduce(function(all,q){return all.concat(Array.isArray(q.items)?q.items:[]);},[]);
+        state.nextItem=Math.max(Number(state.nextItem)||1,nextId(items));
+        return state;
+      }
+function cpStateCheck(data,strict){
+ const keys=['quotes','cash','products','projects','stockItems','stockMoves','suppliers','temperaOrders','profiles','productionOrders','cutScraps','scrapHistory','techModels','techCalculations','costEstimates','clients','works','agenda','finEntries','catalogRefs','glassProjects','presentations','workFlows','workshopLogs','workshopEquipment','salesGoals','workResults','deploymentChecks'];
+ if(!data||typeof data!=='object'||Array.isArray(data))throw Error('Cópia inválida.');
+ keys.forEach(k=>{if(!(k in data)){if(k==='quotes'||k==='cash'||strict)throw Error('Módulo ausente: '+k);return;}if(!Array.isArray(data[k]))throw Error('Módulo inválido: '+k);const seen=new Set();data[k].forEach(r=>{if(!r||typeof r!=='object'||Array.isArray(r))throw Error('Registro inválido: '+k);if(k!=='scrapHistory'){const id=r.id==null?'':String(r.id);if(!id||seen.has(id))throw Error('Identificação ausente ou duplicada: '+k);seen.add(id);}});});
+ const money=v=>Number.isSafeInteger(v)&&v>=0;
+ data.quotes.forEach(q=>{if(typeof q.clientName!=='string'||!Array.isArray(q.items)||!money(q.totalCents))throw Error('Orçamento inválido.');q.items.forEach(i=>{if(!i||typeof i.description!=='string'||!money(i.unitPriceCents)||!Number.isSafeInteger(i.quantity)||i.quantity<1)throw Error('Item inválido.');});});
+ data.cash.forEach(e=>{if(!money(e.amountCents)||!['entrada','saida'].includes(e.kind)||typeof e.date!=='string')throw Error('Caixa inválido.');});
+ const fin=data.finEntries||[],linked=new Set();fin.forEach(e=>{if(!money(e.amount)||e.amount<=0||!['receber','pagar'].includes(e.kind)||typeof e.due!=='string')throw Error('Conta inválida.');if(e.quoteId!=null&&!data.quotes.some(q=>q.id===e.quoteId))throw Error('Conta sem orçamento.');if(e.cashId!=null){if(e.cancelled||linked.has(e.cashId)||!data.cash.some(x=>x.id===e.cashId&&x.finId===e.id&&x.amountCents===e.amount&&x.kind===(e.kind==='receber'?'entrada':'saida')))throw Error('Baixa financeira inconsistente.');linked.add(e.cashId);}});
+ data.cash.filter(x=>x.finId).forEach(x=>{if(!fin.some(e=>e.id===x.finId&&e.cashId===x.id))throw Error('Caixa sem conta correspondente.');});
+ return keys.map(k=>({key:k,count:(data[k]||[]).length}));
+}
+function cpV5SelfTest(){
+ const r=[];function run(name,fn){try{r.push({name,ok:!!fn()});}catch(e){r.push({name,ok:false,error:e.message});}}function rejects(fn){try{fn();return false;}catch(e){return true;}}
+ run('Corte de barra 6000 mm',()=>cpCutPlan([2000,2000,1900],6000,3.2,300)[0].remaining===90.4);
+ run('Aproveitamento de sobra',()=>cpProdPlan([1000],6000,3.2,300,[{id:'demo',length:1500}],0).scraps===1);
+ run('Bloqueio de corte repetido',()=>rejects(()=>cpCheckCutAllowance([{kind:'perfil',name:'Demo',profile:'p',length:1000,qty:1}],[{profile:'p',plan:{bins:[{pieces:[1000]}]}}],'p',[1000])));
+ run('Fórmula aritmética',()=>cpTechFormula('(L-30)/2',1200,2100)===585);
+ run('Fórmula inválida',()=>rejects(()=>cpTechFormula('L/0',1200,2100)));
+ run('Limites dimensionais',()=>rejects(()=>cpReviewRange(1300,2100,900,1200,2000,2200)));
+ const l={edge:30,gap:30,diam:10,corner:60,notchGap:30};
+ run('Geometria de vidro sintética',()=>cpGlassGeometry(1000,2000,[{x:100,y:100,d:12}],[],l).area===2);
+ run('Furo próximo à borda',()=>rejects(()=>cpGlassGeometry(1000,2000,[{x:10,y:100,d:12}],[],l)));
+ run('Recorte',()=>cpGlassNotches('0;500;50;100;5')[0].radius===5);
+ run('Custos e margem',()=>{const v=cpCostCalculate([{kind:'perfil',name:'Demo',length:1000,qty:2}],[1000],1000,0,0,20,5,0);return v.cost===3000&&v.price===4000&&v.profit===800;});
+ run('Parcelas e fim de mês',()=>{const v=cpFinSplit(100,3,'2026-01-31');return v.reduce((s,x)=>s+x.amount,0)===100&&v[1].due==='2026-02-28';});
+ run('Vínculos incompatíveis',()=>rejects(()=>cpFlowVerifyQuote([{quoteId:2}],1)));
+ run('Aprovação comercial',()=>rejects(()=>cpFlowGate(5,{quoteStatus:'rascunho',productionException:true,temperaException:true})));
+ run('QR Code: estrutura',()=>cpQrMatrix('OP:12345678').length===21);
+ run('Proporção de fachada',()=>Math.abs(cpPresentationLayout(7200,2660,6).w-460)<1e-8);
+ run('Vendas datadas',()=>cpManagerMonthly([{status:'aprovado',approvedAt:'2026-12-02',totalCents:100},{status:'aprovado',totalCents:200}],[],'2026-12').sold===100);
+ run('Cópia sintética em memória',()=>cpStateCheck(cloudNormalize({quotes:[],cash:[]}),true).every(m=>m.count===0));
+ run('Cópia corrompida',()=>rejects(()=>cpStateCheck({quotes:[],cash:[],stockItems:null},false)));
+ return r;
+}
+function cpLabRun(){
+ const results=cpV5SelfTest();
+ const run=(name,fn)=>{try{results.push({name,ok:!!fn()});}catch(e){results.push({name,ok:false,error:e.message});}};
+ const rejects=fn=>{try{fn();return false;}catch(e){return true;}};
+ const demo=()=>cloudNormalize({quotes:[{id:1,clientName:'CLIENTE FICTÍCIO',items:[{id:1,description:'Porta fictícia',unitPriceCents:150000,quantity:1}],totalCents:150000}],cash:[]});
+ run('Fluxo sintético completo: 8 etapas',()=>{const e={client:1,measurement:true,quote:1,design:1,quoteStatus:'aprovado',orders:1,ordersDone:true,tempera:1,temperaDone:true,installation:true,financeReviewed:true,pending:0};return Array.from({length:8},(_,i)=>cpFlowGate(i,e)).every((n,i)=>n===i+1);});
+ run('Bloqueio de obra com saldo pendente',()=>rejects(()=>cpFlowGate(7,{quoteStatus:'aprovado',financeReviewed:true,pending:1})));
+ run('Estoque insuficiente sinalizado',()=>cpProdPlan([3000,3000],6000,3.2,300,[],1).shortage===1);
+ run('Peça acima do limite com disco',()=>rejects(()=>cpCutPlan([6000],6000,3.2,300)));
+ run('Parcelamento de R$ 1.500,00',()=>{const a=cpFinSplit(150000,3,'2026-01-31');return a.length===3&&a.every(x=>x.amount===50000)&&a[1].due==='2026-02-28';});
+ run('Baixa financeira e vínculo da parcela',()=>{const d=demo();d.finEntries.push({id:1,kind:'receber',amount:50000,due:'2026-01-31',quoteId:1,cashId:1});d.cash.push({id:1,kind:'entrada',amountCents:50000,date:'2026-01-31',finId:1});return cpStateCheck(d,true).length>0&&cpFinSummary(d.finEntries,'2026-02-01').received===50000;});
+ run('Detecção de baixa duplicada',()=>{const d=demo();d.finEntries.push({id:1,kind:'receber',amount:50000,due:'2026-01-31',quoteId:1,cashId:1},{id:2,kind:'receber',amount:50000,due:'2026-02-28',quoteId:1,cashId:1});d.cash.push({id:1,kind:'entrada',amountCents:50000,date:'2026-01-31',finId:1});return rejects(()=>cpStateCheck(d,true));});
+ run('Exportação e recuperação JSON em memória',()=>{const d=demo(),restored=cloudNormalize(JSON.parse(JSON.stringify(d)));return cpStateCheck(restored,true).find(x=>x.key==='quotes').count===1&&restored.quotes[0].totalCents===150000;});
+ return results;
+}
+document.getElementById('run').onclick=()=>{const r=cpLabRun(),out=document.getElementById('out');out.replaceChildren();for(const x of r){const li=document.createElement('li');li.className=x.ok?'ok':'fail';li.textContent=(x.ok?'Aprovado: ':'Falhou: ')+x.name+(x.error?' — '+x.error:'');out.appendChild(li);}document.getElementById('summary').textContent=r.filter(x=>x.ok).length+' / '+r.length+' aprovados · '+new Date().toLocaleString('pt-BR');};document.getElementById('print').onclick=()=>window.print();</script></body></html>
