@@ -1,0 +1,25 @@
+name: CPVIDROS - Auth e RLS local
+on:
+  push:
+    branches: [lab-v531-postgresql-gratuito]
+    paths:
+      - 'database/lab/v53_auth*'
+      - 'database/lab/run_v53_auth.sh'
+      - '.github/workflows/cpvidros-auth-lab.yml'
+permissions:
+  contents: read
+jobs:
+  auth-lab:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Instalar CLI fixada
+        run: |
+          curl --fail --silent --show-error --location https://github.com/supabase/cli/releases/download/v2.54.11/supabase_linux_amd64.tar.gz -o "$RUNNER_TEMP/supabase.tar.gz"
+          tar -xzf "$RUNNER_TEMP/supabase.tar.gz" -C "$RUNNER_TEMP" supabase
+          echo "$RUNNER_TEMP" >> "$GITHUB_PATH"
+      - name: Testar autenticacao e RLS com dados ficticios
+        run: bash database/lab/run_v53_auth.sh
