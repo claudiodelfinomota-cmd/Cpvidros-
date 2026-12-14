@@ -1,0 +1,55 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'"><title>CPVIDROS V5.4 — Engenharia de fabricação | laboratório</title><style>*{box-sizing:border-box}body{font:16px/1.5 system-ui,sans-serif;background:#edf2f7;color:#16263c;margin:0}main{max-width:800px;margin:auto;padding:16px}section{background:white;border:1px solid #d6dfeb;border-radius:14px;padding:16px;margin-bottom:12px}h1{font-size:24px}h2{font-size:19px}button{background:#09254d;color:white;font:inherit;font-weight:700;border:0;padding:12px;border-radius:9px;margin:4px;min-height:44px}textarea{width:100%;min-height:150px;font:14px monospace;border:1px solid #9eafc0;border-radius:8px;padding:8px}pre{white-space:pre-wrap;overflow-wrap:anywhere}.ok{color:#167447}.bad{color:#a42121}@media print{button,textarea{display:none}}</style></head><body><main><section><h1>CPVIDROS V5.4 · Engenharia de fabricação</h1><p>Etapa 1 — laboratório independente, sem rede, login, dados comerciais ou gravação. Não é autorização de fabricação.</p><p>Alcoa Suprema GMPE 009 AGO 04: SUP PCR 200, página impressa 130, corte 05: SU-049. Correção de referência registrada; seção real e compatibilidade física pendentes.</p><button id="test">Executar testes</button><button id="print">Imprimir relatório</button><p id="summary" aria-live="polite"></p><ol id="results"></ol></section><section><h2>Conferência por peça</h2><p>Exemplo fictício editável. Compare IDs, perfil, fabricante, acabamento, seção, comprimento, referencial, orientação, faces, ângulos nas extremidades e usinagem. Ângulo 90 representa corte reto; 45 e -45 identificam sentidos opostos no referencial definido. Não são regulagens de serra. Nenhum resultado autoriza corte real.</p><button id="demo">Carregar exemplo</button><label for="expected">Ficha de referência (JSON)</label><textarea id="expected" spellcheck="false"></textarea><label for="actual">Lote a conferir (JSON)</label><textarea id="actual" spellcheck="false"></textarea><label for="history">IDs já cortados (JSON)</label><textarea id="history" spellcheck="false" style="min-height:55px">[]</textarea><button id="compare">Conferir lote</button><pre id="out" aria-live="polite"></pre></section></main><script>
+"use strict";
+const CATALOG=Object.freeze({edition:"Alcoa GMPE 009 AGO 04",url:"https://api.aecweb.com.br/cls/catalogos/alcoa_suprema.pdf#page=126",variant:"SUP PCR 200",page:130,observed:"SU-049",section:"Corte 05",status:"referência documental; compatibilidade física pendente"});
+function str(x,label){if(typeof x!=="string"||!x.trim()||x.length>200||x!==x.trim())throw Error(label+" inválido");return x;}
+function mm(x,label,zero=false){if(!Number.isFinite(x)||x<(zero?0:0.1)||x>30000||Math.abs(x*10-Math.round(x*10))>1e-6)throw Error(label+" inválido (0,1 mm)");return Math.round(x*10);}
+function normalize(p){
+ if(!p||typeof p!=="object"||Array.isArray(p))throw Error("Peça inválida");
+ const id=str(p.id,"ID"),position=str(p.position,"Posição"),maker=str(p.maker,"Fabricante"),profile=str(p.profile,"Perfil"),finish=str(p.finish,"Acabamento"),length=mm(p.length,"Comprimento"),section=str(p.section,"Referência da seção"),datum=str(p.datum,"Referencial de medida"),orientation=str(p.orientation,"Orientação");
+ const ends=[p.start,p.end].map((e,i)=>{if(!e||![90,45,-45].includes(e.angle))throw Error("Ângulo inválido na extremidade "+(i+1));return {angle:e.angle,face:str(e.face,"Face de corte")};});
+ if(!Array.isArray(p.machining)||p.machining.length>50)throw Error("Usinagem deve ser informada explicitamente (lista vazia se nenhuma)");
+ const machining=p.machining.map(m=>{if(!m||!["furo","recorte","outra"].includes(m.type))throw Error("Tipo de usinagem inválido");const offset=mm(m.offset,"Posição de usinagem",true);if(offset>length)throw Error("Usinagem fora do comprimento");return {type:m.type,offset,face:str(m.face,"Face da usinagem"),detail:str(m.detail,"Detalhe cotado da usinagem"),drawing:str(m.drawing,"Desenho de usinagem")};});
+ return {id,position,maker,profile,finish,length,section,datum,orientation,ends,machining};
+}
+function mapPieces(rows){if(!Array.isArray(rows)||!rows.length||rows.length>2000)throw Error("Informe de 1 a 2.000 peças");const map=new Map();for(const raw of rows){const p=normalize(raw);if(map.has(p.id))throw Error("ID duplicado: "+p.id);map.set(p.id,p);}return map;}
+function inspect(expected,actual,already=[]){
+ const plan=mapPieces(expected),done=new Set();if(!Array.isArray(already))throw Error("Histórico inválido");for(const id of already){str(id,"ID histórico");if(!plan.has(id)||done.has(id))throw Error("Histórico inválido: "+id);done.add(id);}
+ const cut=mapPieces(actual),errors=[];for(const [id,p] of cut){if(done.has(id)){errors.push(id+": corte repetido");continue;}const e=plan.get(id);if(!e){errors.push(id+": peça não prevista");continue;}for(const k of Object.keys(e)){if(JSON.stringify(e[k])!==JSON.stringify(p[k]))errors.push(id+": divergência em "+k);}}
+ return {ok:errors.length===0,errors,remaining:[...plan.keys()].filter(id=>!done.has(id)&&(!cut.has(id)||errors.length>0)),release:false};
+}
+function readiness(checks){const names=["catalog","physical","glass","hardware","machining","prototype"];return {complete:!!checks&&names.every(k=>typeof checks[k]==="string"&&checks[k].trim().length>=5),release:false};}
+function sample(id="P01",angle=90){return {id,position:"Montante demonstração",maker:"FABRICANTE FICTÍCIO",profile:"DEMO-01",finish:"Natural",length:1000,section:"DESENHO FICTÍCIO",datum:"Ponta longa",orientation:"Vista externa",start:{angle,face:"Face A"},end:{angle:90,face:"Face A"},machining:[]};}
+function selfTest(){const r=[],p=sample(),q=sample("P02",45),clone=x=>JSON.parse(JSON.stringify(x));const test=(name,f)=>{try{r.push({name,ok:!!f()});}catch(e){r.push({name,ok:false,error:e.message});}};const reject=f=>{try{f();return false;}catch{return true;}};const changed=(key,value)=>({...clone(p),[key]:value});
+ test("Peças distintas de mesmo comprimento",()=>inspect([p,q],[q]).ok&&inspect([p,q],[q]).remaining[0]==="P01");
+ test("Corte correto",()=>inspect([p,q],[p,q]).ok&&inspect([p,q],[p,q]).remaining.length===0);
+ test("Ângulo diferente",()=>!inspect([p],[changed("start",{angle:45,face:"Face A"})]).ok);
+ test("Ângulo espelhado",()=>!inspect([q],[{...q,start:{angle:-45,face:"Face A"}}]).ok);
+ test("Face diferente",()=>!inspect([p],[changed("end",{angle:90,face:"Face B"})]).ok);
+ test("Perfil diferente",()=>!inspect([p],[changed("profile","DEMO-02")]).ok);
+ test("Fabricante diferente",()=>!inspect([p],[changed("maker","Outro")]).ok);
+ test("Acabamento diferente",()=>!inspect([p],[changed("finish","Preto")]).ok);
+ test("Seção diferente",()=>!inspect([p],[changed("section","Outra seção")]).ok);
+ test("Referencial diferente",()=>!inspect([p],[changed("datum","Ponta curta")]).ok);
+ test("Orientação diferente",()=>!inspect([p],[changed("orientation","Vista interna")]).ok);
+ test("Comprimento diferente",()=>!inspect([p],[changed("length",1000.1)]).ok);
+ test("Usinagem diferente",()=>!inspect([p],[changed("machining",[{type:"furo",offset:50,face:"A",detail:"DEMO",drawing:"DEMO"}])]).ok);
+ test("Usinagem ausente",()=>reject(()=>inspect([p],[changed("machining",null)])));
+ test("Usinagem fora da peça",()=>reject(()=>normalize(changed("machining",[{type:"furo",offset:1000.1,face:"A",detail:"DEMO",drawing:"DEMO"}]))));
+ test("ID duplicado na ficha",()=>reject(()=>inspect([p,p],[p])));
+ test("ID duplicado no lote",()=>reject(()=>inspect([p],[p,p])));
+ test("Repetição do corte",()=>!inspect([p],[p],["P01"]).ok);
+ test("Histórico inválido",()=>reject(()=>inspect([p],[p],["P99"])));
+ test("Peça não prevista",()=>!inspect([p],[q]).ok);
+ test("Medida inválida",()=>reject(()=>normalize(changed("length",-1))));
+ test("Ângulo não suportado",()=>reject(()=>normalize(changed("start",{angle:30,face:"A"}))));
+ test("Evidência incompleta",()=>!readiness({catalog:"página 130"}).complete);
+ test("Nunca libera fabricação automaticamente",()=>inspect([p],[p]).release===false&&readiness(Object.fromEntries(["catalog","physical","glass","hardware","machining","prototype"].map(k=>[k,"evidência fictícia"]))).release===false);
+ test("Referência SU-049 registrada sem aprovação física",()=>CATALOG.observed==="SU-049"&&CATALOG.page===130&&CATALOG.status.includes("pendente"));
+ return r;}
+
+const el=id=>document.getElementById(id);
+el("test").onclick=()=>{const r=selfTest();el("results").replaceChildren();for(const x of r){const li=document.createElement("li");li.className=x.ok?"ok":"bad";li.textContent=(x.ok?"Aprovado: ":"Falhou: ")+x.name+(x.error?" — "+x.error:"");el("results").appendChild(li);}el("summary").textContent=r.filter(x=>x.ok).length+"/"+r.length+" aprovados — "+new Date().toLocaleString("pt-BR");};
+el("demo").onclick=()=>{el("expected").value=JSON.stringify([sample(),sample("P02",45)],null,2);el("actual").value=JSON.stringify([sample("P02",45)],null,2);el("history").value="[]";el("out").textContent="";};
+el("compare").onclick=()=>{try{const r=inspect(JSON.parse(el("expected").value),JSON.parse(el("actual").value),JSON.parse(el("history").value));el("out").textContent=(r.ok?"Correspondência digital aprovada":"Lote bloqueado")+"\n"+r.errors.join("\n")+"\nSaldo: "+r.remaining.join(", ")+"\nFABRICAÇÃO NÃO LIBERADA — conferir fisicamente.";}catch(e){el("out").textContent="Lote bloqueado: "+e.message;}};
+el("print").onclick=()=>window.print();el("demo").onclick();
+</script></body></html>
