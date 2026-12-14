@@ -1,0 +1,50 @@
+name: CPVIDROS - V5.4 homologacao operacional final
+on:
+  push:
+    branches: [lab-v531-postgresql-gratuito]
+    paths:
+      - '.github/workflows/cpvidros-v54-final.yml'
+      - 'CPVIDROS_V54_RC7_OFFLINE.html'
+      - 'database/lab/v54_rc7_browser_test.cjs'
+      - 'database/lab/v54_commercial_*.sql'
+      - 'database/lab/run_v54_commercial_local.sh'
+      - 'database/lab/v54_migration.sql'
+      - 'database/lab/v54_rollback.sql'
+      - 'database/lab/run_v54_migration_local.sh'
+permissions:
+  contents: read
+jobs:
+  ponta_a_ponta:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Garantir isolamento e versao candidata
+        run: |
+          test "$GITHUB_REF_NAME" = lab-v531-postgresql-gratuito
+          node -e 'const a=require("./vercel.json"); if(a.git.deploymentEnabled["lab-v531-postgresql-gratuito"]!==false)process.exit(1)'
+          grep -F "connect-src 'none'" CPVIDROS_V54_RC7_OFFLINE.html >/dev/null
+          echo "Ramo isolado, deploy Vercel desativado e CSP sem conexao."
+      - name: Chromium desktop e celular com PDF e contrato
+        run: node database/lab/v54_rc7_browser_test.cjs
+      - name: Contrato real da interface no PostgreSQL descartavel
+        env:
+          CPVIDROS_FINAL_E2E: '1'
+        run: bash database/lab/run_v54_commercial_local.sh
+      - name: Backup restauracao e reversao
+        run: bash database/lab/run_v54_migration_local.sh
+  regressao:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Regressao PostgreSQL
+        run: bash database/lab/run_v531_local.sh
+      - name: Regressao do cliente comercial
+        run: node database/lab/v531_client_sync_test.js
+      - name: Auth JWT e RLS locais
+        run: bash database/lab/run_v531_auth_local.sh
