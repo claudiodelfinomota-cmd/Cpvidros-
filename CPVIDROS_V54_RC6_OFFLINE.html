@@ -1,0 +1,919 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'"><title>CPVIDROS V5.4 RC6 — Candidata offline</title><style>*{box-sizing:border-box}body{margin:0;background:#f2f5f9;color:#15283d;font:16px/1.5 system-ui,sans-serif}main{max-width:900px;margin:auto;padding:12px}header,section{background:#fff;border:1px solid #d8e1ea;border-radius:14px;padding:16px;margin-bottom:12px}header{border-top:4px solid #0b3159}h1{font-size:24px;margin:0 0 4px}h2{font-size:20px;margin-top:0}h3{font-size:17px}p{overflow-wrap:anywhere}button{font:inherit;font-weight:650;border:1px solid #193e66;border-radius:8px;background:#143b64;color:white;padding:10px 12px;min-height:44px;cursor:pointer;margin:3px}nav{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:12px}nav button{background:white;color:#193e66}nav button[aria-pressed=true]{background:#143b64;color:white}label{display:block;font-weight:600;margin-top:9px}select,input,textarea{max-width:100%;font:inherit;border:1px solid #9cacbf;border-radius:8px;padding:8px;background:white;color:#15283d}select,input[type=number]{width:100%;min-height:44px}input[type=range]{width:100%}textarea{width:100%;min-height:130px;font:14px monospace}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.5 system-ui,sans-serif;background:#f4f7fa;padding:10px;border-radius:8px}.notice{background:#fff4e6;border:1px solid #e1bd86;border-radius:8px;padding:10px;color:#77490c}.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.metrics div{background:#f0f4f9;border-radius:8px;padding:8px}.metrics b,.metrics small{display:block}.actions{display:flex;flex-wrap:wrap}.ok{color:#167447}.bad{color:#a42121}[hidden]{display:none!important}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #4d8bcb;outline-offset:2px}@media(min-width:650px){.setup{display:grid;grid-template-columns:1fr 1fr;gap:8px}.setup>label,.setup>select{grid-column:1/-1}}@media(max-width:450px){nav button{flex:1 1 42%}.actions button{width:100%}.metrics{grid-template-columns:1fr}}@media print{nav,button,textarea,input,select{display:none!important}body{background:white}main{padding:0}section{border:0}}
+.rc6-flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.rc6-flow button{margin:0;text-align:left;background:#143b64}.rc6-flow small,.rc6-flow b{display:block}.rc6-flow small{font-weight:400;margin-top:6px}.rc6-compact nav button:not(#nav-inicio):not(#nav-conferencia){display:none}button:disabled{opacity:.5;cursor:not-allowed}#rc6-report{border:1px solid #bccbd9;border-radius:8px;padding:12px;margin-top:12px;overflow-wrap:anywhere}#rc6-report h4{margin:10px 0 4px}#rc6-report p{margin:4px 0}#rc6-report .rc6-item{border-bottom:1px solid #c9d4df;padding:8px 0;break-inside:avoid}#rc6-report .rc6-warning{color:#842d16;border:2px solid #842d16;padding:8px;font-weight:750}#rc6-report svg{max-width:340px}#rc6-report .rc6-glass{break-inside:avoid}@media(max-width:550px){.rc6-flow{grid-template-columns:1fr}}@page{size:A4;margin:14mm}@media print{body.rc6-print main>header,body.rc6-print main>section:not(#conferencia),body.rc6-print #conferencia>:not(#rc6-panel),body.rc6-print #rc6-panel>:not(#rc6-report){display:none!important}body.rc6-print #conferencia,body.rc6-print #rc6-panel,body.rc6-print #rc6-report{display:block!important;max-width:none;padding:0;border:0;margin:0}body.rc6-print #rc6-report{font:10pt/1.35 system-ui,sans-serif;color:#111}body.rc6-print #rc6-report h3{font-size:14pt;break-after:avoid}body.rc6-print #rc6-report h4{break-after:avoid}body.rc6-print #rc6-report svg{max-width:85mm}body.rc6-print #rc6-report .rc6-warning{color:#111;border-color:#111}}
+</style></head><body><main><header><h1>CPVIDROS V5.4 RC6</h1><p>Candidata de engenharia · ambiente offline de testes</p><button id="print">Imprimir tela atual</button><button id="open-tests">Testes automatizados</button><p>Sem acesso ao aplicativo comercial, autenticação, armazenamento ou banco de dados.</p></header><nav aria-label="Módulos da candidata"><button id="nav-inicio" type="button" aria-controls="inicio" aria-pressed="true">Início</button><button id="nav-identidade" type="button" aria-controls="identidade" aria-pressed="false">Peças</button><button id="nav-corte" type="button" aria-controls="corte" aria-pressed="false">Plano de corte</button><button id="nav-catalogo" type="button" aria-controls="catalogo" aria-pressed="false">Catálogo Alcoa</button><button id="nav-desenhos" type="button" aria-controls="desenhos" aria-pressed="false">Desenhos</button><button id="nav-compatibilidade" type="button" aria-controls="compatibilidade" aria-pressed="false">Compatibilidade</button><button id="nav-conferencia" type="button" aria-controls="conferencia" aria-pressed="false">Homologação</button></nav><section id="inicio"><div id="rc6-home"><h3>Fluxo simplificado</h3><p>Comece com o exemplo fictício ou abra os módulos técnicos. Nenhum pedido será enviado.</p><div class="rc6-flow"><button id="rc6-start" type="button"><b>1 · Começar</b><small>Carregar exemplo completo</small></button><button id="rc6-review" type="button"><b>2 · Conferir</b><small>Validar dossiê técnico</small></button><button id="rc6-deliver" type="button"><b>3 · Preparar PDF / WhatsApp</b><small>Somente rascunho revisável</small></button></div><button id="rc6-advanced" type="button" aria-expanded="false">Mostrar módulos técnicos</button><p id="rc6-home-status" role="status">Escolha uma etapa.</p></div><h2>Projeto de demonstração</h2><p>Selecione o modelo e as dimensões de referência do desenho. Para testar sem preencher campos técnicos, carregue uma demonstração fictícia.</p><div class="setup"><label for="sup-model">Variante</label><select id="sup-model"><option value="SUP PCR 200">SUP PCR 200 — Porta de correr 2 folhas</option><option value="SUP PCR 200A">SUP PCR 200A — Porta de correr 2 folhas, variante A</option><option value="SUP PGR 100">SUP PGR 100 — Porta de giro 1 folha</option><option value="SUP PGR 200">SUP PGR 200 — Porta de giro 2 folhas</option></select><p><label>L do desenho (mm) <input id="sup-l" type="number" value="1800" min="1" step="0.1"></label></p><p><label>H do desenho (mm) <input id="sup-h" type="number" value="2100" min="1" step="0.1"></label></p></div><div class="actions"><button id="quick-demo">Carregar demonstração</button><button id="quick-run">Conferir e visualizar</button><button id="quick-tests">Executar 270 testes</button></div><p id="quick-status" role="status">Selecione uma ação para começar.</p><div class="notice">Somente testes offline. Não inserir informações comerciais. Nenhum resultado autoriza fabricação.</div><h3>Configuração de corte</h3><div class="metrics"><div><b>6.000 mm</b><small>Barra</small></div><div><b>3,2 mm</b><small>Disco</small></div><div><b>300 mm</b><small>Sobra útil</small></div></div></section><section id="identidade" hidden><h2>Conferência por peça</h2><p>Exemplo fictício editável. Compare IDs, perfil, fabricante, acabamento, seção, comprimento, referencial, orientação, faces, ângulos nas extremidades e usinagem. Ângulo 90 representa corte reto; 45 e -45 identificam sentidos opostos no referencial definido. Não são regulagens de serra. Nenhum resultado autoriza corte real.</p><button id="demo">Carregar exemplo</button><label for="expected">Ficha de referência (JSON)</label><textarea id="expected" spellcheck="false"></textarea><label for="actual">Lote a conferir (JSON)</label><textarea id="actual" spellcheck="false"></textarea><label for="history">IDs já cortados (JSON)</label><textarea id="history" spellcheck="false" style="min-height:55px">[]</textarea><button id="compare">Conferir lote</button><pre id="out" aria-live="polite"></pre></section><section id="corte" hidden><h2>Etapa 2 — Plano de corte por peça</h2><p>Estimativa sem rede. Usa o algoritmo da V5.3.1 para agrupar por fabricante, código, acabamento e seção. Cada peça conserva ID, faces, ângulos, referencial e usinagem. Barra 6.000 mm, disco 3,2 mm e sobra útil a partir de 300 mm. Reserva axial adicional deve ser medida e documentada, especialmente em cortes inclinados: deve cobrir envelope, projeção do disco, esquadrejamento e demais perdas além da taxa base. Não define sequência física de serra nem autoriza fabricar.</p><button id="plan-demo">Carregar exemplo fictício</button><label for="plan-rows">Peças da ficha (JSON)</label><textarea id="plan-rows"></textarea><label for="plan-stock">Estoque e sobras compatíveis (JSON)</label><textarea id="plan-stock"></textarea><button id="plan-run">Gerar plano</button><pre id="plan-out" aria-live="polite"></pre></section><section id="catalogo" hidden><div id="rc3-panel"><h3>RC3 — Inventário de peças por posição e usinagens</h3><p class="notice">Posições esquemáticas extraídas das montagens Alcoa p. 130, 131, 135 e 136; não são uma lista de serragem pronta. Borda de painel pode ser integrada mediante justificativa. Comprimentos e ângulos devem ser documentados; nenhuma usinagem ou espessura de vidro é presumida.</p><div class="actions"><button id="rc3-template" type="button">Gerar inventário de posições</button><button id="rc3-check" type="button">Conferir inventário e usinagens</button></div><pre id="rc3-ref">Gere a ficha após preencher as peças e a matriz de compatibilidade.</pre><label for="rc3-data">Ficha de posições e documentos por peça</label><textarea id="rc3-data" spellcheck="false"></textarea><pre id="rc3-out" aria-live="polite">Pendente — fabricação não liberada.</pre></div><div id="rc2-panel"><h3>RC2 — Conferência nominal de cotas Alcoa</h3><p class="notice">Cotas do desenho, não comprimentos finais de serra nem de vidro. Nenhuma tolerância de fabricação presumida. Lista parcial de cotas distintas: não é lista completa de peças. Não libera fabricação.</p><div class="actions"><button id="rc2-template" type="button">Gerar ficha de conferência</button><button id="rc2-check" type="button">Conferir cotas</button></div><pre id="rc2-ref" aria-live="polite">Selecione o modelo e gere a ficha.</pre><label for="rc2-data">Ficha de cotas observadas (mm) e referência da conferência</label><textarea id="rc2-data" spellcheck="false" aria-describedby="rc2-ref"></textarea><pre id="rc2-out" aria-live="polite">Pendente — fabricação não liberada.</pre></div><h2>Etapa 3 — Conferência de lista Suprema (Alcoa)</h2><p>Catálogo histórico GMPE 009 AGO 04. As cotas são referências do desenho, não comprimentos de fabricação. A lista de perfis é uma relação observada, não uma lista de compra completa. Quantidades, ângulos, medidas finais, vidro e ferragens devem ser conferidos individualmente.</p><p>Altere modelo e dimensões na aba Início.</p><button id="sup-calc">Consultar cotas</button><pre id="sup-out"></pre><p>Conferência documental: use as peças da ficha de engenharia da etapa 2. Informe código, situação (incluido ou nao_aplicavel), qty e evidence de cada perfil de referência. Justifique exclusões. Não use dados comerciais.</p><button id="sup-template">Preparar checklist pendente</button><label for="sup-cover">Cobertura de perfis (JSON)</label><textarea id="sup-cover"></textarea><label for="sup-evidence">Evidências de montagem, materiais e responsável (JSON)</label><textarea id="sup-evidence"></textarea><button id="sup-check">Conferir completude documental</button><pre id="sup-status" aria-live="polite"></pre></section><section id="desenhos" hidden><h2>Etapa 4 — Visualização 2D e 3D</h2><p>Vista frontal e perspectiva vetorial. Espessuras, vidros e puxadores ilustrativos: não reproduzem seções reais, divisões de painéis ou ferragens do catálogo. Usa L/H e variante da etapa 3, sem presumir medidas do vão.</p><label for="draw-mode">Vista</label> <select id="draw-mode"><option value="2d">2D frontal</option><option value="3d">3D esquemática</option></select> <label for="draw-finish">Acabamento</label> <select id="draw-finish"><option value="natural">Natural</option><option value="preto">Preto</option><option value="branco">Branco</option><option value="bronze">Bronze</option></select><p><label for="draw-angle">Ângulo da perspectiva</label> <input id="draw-angle" type="range" min="-55" max="55" value="30" step="5"></p><button id="draw-run">Gerar vista</button><div id="draw-out"></div><pre id="draw-notes" aria-live="polite"></pre><h3>Desenho individual da peça</h3><p>IDs da ficha da etapa 2. Ângulos simbólicos e posições axiais de usinagem, sem geometria real ou diâmetros.</p><button id="draw-pieces">Atualizar lista de peças</button> <label for="draw-id">Peça</label> <select id="draw-id"></select> <button id="draw-piece">Desenhar peça</button><div id="piece-out"></div><pre id="piece-notes" aria-live="polite"></pre></section><section id="compatibilidade" hidden><div id="rc4-panel"><h3>RC4 — Seções, encaixes, vidro e capacidade</h3><p class="notice">Referências visuais do catálogo não comprovam encaixe físico. Vidro de 10 mm exige documentação específica. Massa estimada do vidro comum: 2,5 kg/m² por mm de espessura; pesar folha completa. Capacidade do conjunto deve ser documentada, não multiplicada por quantidade de ferragens. Não libera fabricação.</p><div class="actions"><button id="rc4-template" type="button">Gerar ficha de compatibilidade dimensional</button><button id="rc4-check" type="button">Conferir seções, vidro e ferragens</button></div><pre id="rc4-ref">Gere a ficha após selecionar a variante.</pre><label for="rc4-data">Medições e evidências por perfil, encaixe e folha</label><textarea id="rc4-data" spellcheck="false"></textarea><pre id="rc4-out" aria-live="polite">Pendente — fabricação não liberada.</pre></div><h2>Etapa 5 — Compatibilidade física e documental</h2><p>Referências parciais dos desenhos Alcoa GMPE 009 AGO 04, páginas impressas 130, 131, 135 e 136. A matriz não comprova equivalência entre fabricantes, não determina espessura de vidro permitida e não libera fabricação. Códigos observados não constituem lista completa.</p><p>Preencha a matriz com evidências reais: seção e encaixe do perfil, lote, fabricante, baguete, vedação, ferragens, faixa de vidro autorizada para o conjunto, massa total da folha e capacidade documentada do sistema montado (não somar capacidades individuais sem autorização do fabricante). Para escovas, borrachas e demais componentes não listados, registre a conferência no campo vedacao e na ficha completa. A faixa de vidro nunca é presumida.</p><button id="compat-template">Preparar matriz da variante</button><label for="compat-data">Matriz de compatibilidade (JSON)</label><textarea id="compat-data" style="min-height:260px"></textarea><button id="compat-check">Conferir matriz com a ficha</button><pre id="compat-out" aria-live="polite"></pre></section><section id="conferencia" hidden><div id="rc6-panel"><h3>RC6 — PDF e WhatsApp</h3><p class="notice">Relatório de consulta, não é autorização de corte, fabricação ou têmpera. Não envia informações pela internet.</p><div class="actions"><button id="rc6-prepare" type="button">Preparar rascunho</button><button id="rc6-print" type="button" disabled>Imprimir / salvar PDF</button><button id="rc6-copy" type="button" disabled>Copiar texto para WhatsApp</button></div><p id="rc6-status" role="status">Conferência pendente.</p><label for="rc6-message">Texto para copiar manualmente</label><textarea id="rc6-message" readonly spellcheck="false"></textarea><article id="rc6-report" hidden aria-label="Relatório técnico para impressão"></article></div><div id="rc5-panel"><h3>RC5 — Dossiê de fabricação e têmpera</h3><p class="notice">Conferência offline: não baixa estoque, não envia pedido e não autoriza fabricação. Furos circulares em painéis retangulares apenas; o fornecedor deve confirmar tolerâncias, distâncias mínimas, recortes e processo antes da têmpera.</p><div class="actions"><button id="rc5-template" type="button">Gerar ficha de vidro</button><button id="rc5-demo" type="button">Demonstração completa fictícia</button><button id="rc5-run" type="button">Conferir dossiê RC5</button><button id="rc5-view" type="button">Visualizar painel</button></div><label for="rc5-data">Rascunho de pedido: painéis, furos e documentos</label><textarea id="rc5-data" spellcheck="false"></textarea><label for="rc5-select">Painel para desenho simbólico</label><select id="rc5-select"></select><div id="rc5-draw"></div><pre id="rc5-draw-notes"></pre><pre id="rc5-out" aria-live="polite">Pendente — fabricação não liberada.</pre></div><h2>Etapa 6 — Homologação integrada</h2><p>Executa sete verificações sobre a mesma ficha, sem acesso ao banco ou gravação. Use o exemplo sintético para testar todos os módulos. Nenhum resultado comprova a compatibilidade física ou autoriza fabricação.</p><button id="int-demo">Carregar demonstração integrada</button><button id="int-run">Executar homologação integrada</button><pre id="int-out" aria-live="polite">Nenhuma conferência integrada executada.</pre></section><section id="testes" hidden><h2>Testes automatizados</h2><p>Etapas 1 a 6 — laboratório independente, sem rede, login, dados comerciais ou gravação. Não é autorização de fabricação.</p><p>Alcoa Suprema GMPE 009 AGO 04: SUP PCR 200, página impressa 130, corte 05: SU-049. Correção de referência registrada; seção real e compatibilidade física pendentes.</p><button id="test">Executar testes</button><button id="legacy-print">Imprimir relatório</button><p id="summary" aria-live="polite"></p><ol id="results"></ol></section></main><script>
+"use strict";
+const CATALOG=Object.freeze({edition:"Alcoa GMPE 009 AGO 04",url:"https://api.aecweb.com.br/cls/catalogos/alcoa_suprema.pdf#page=126",variant:"SUP PCR 200",page:130,observed:"SU-049",section:"Corte 05",status:"referência documental; compatibilidade física pendente"});
+function str(x,label){if(typeof x!=="string"||!x.trim()||x.length>200||x!==x.trim())throw Error(label+" inválido");return x;}
+function mm(x,label,zero=false){if(!Number.isFinite(x)||x<(zero?0:0.1)||x>30000||Math.abs(x*10-Math.round(x*10))>1e-6)throw Error(label+" inválido (0,1 mm)");return Math.round(x*10);}
+function normalize(p){
+ if(!p||typeof p!=="object"||Array.isArray(p))throw Error("Peça inválida");
+ const id=str(p.id,"ID"),position=str(p.position,"Posição"),maker=str(p.maker,"Fabricante"),profile=str(p.profile,"Perfil"),finish=str(p.finish,"Acabamento"),length=mm(p.length,"Comprimento"),section=str(p.section,"Referência da seção"),datum=str(p.datum,"Referencial de medida"),orientation=str(p.orientation,"Orientação");
+ const ends=[p.start,p.end].map((e,i)=>{if(!e||![90,45,-45].includes(e.angle))throw Error("Ângulo inválido na extremidade "+(i+1));return {angle:e.angle,face:str(e.face,"Face de corte")};});
+ if(!Array.isArray(p.machining)||p.machining.length>50)throw Error("Usinagem deve ser informada explicitamente (lista vazia se nenhuma)");
+ const machining=p.machining.map(m=>{if(!m||!["furo","recorte","outra"].includes(m.type))throw Error("Tipo de usinagem inválido");const offset=mm(m.offset,"Posição de usinagem",true);if(offset>length)throw Error("Usinagem fora do comprimento");return {type:m.type,offset,face:str(m.face,"Face da usinagem"),detail:str(m.detail,"Detalhe cotado da usinagem"),drawing:str(m.drawing,"Desenho de usinagem")};});
+ return {id,position,maker,profile,finish,length,section,datum,orientation,ends,machining};
+}
+function mapPieces(rows){if(!Array.isArray(rows)||!rows.length||rows.length>2000)throw Error("Informe de 1 a 2.000 peças");const map=new Map();for(const raw of rows){const p=normalize(raw);if(map.has(p.id))throw Error("ID duplicado: "+p.id);map.set(p.id,p);}return map;}
+function inspect(expected,actual,already=[]){
+ const plan=mapPieces(expected),done=new Set();if(!Array.isArray(already))throw Error("Histórico inválido");for(const id of already){str(id,"ID histórico");if(!plan.has(id)||done.has(id))throw Error("Histórico inválido: "+id);done.add(id);}
+ const cut=mapPieces(actual),errors=[];for(const [id,p] of cut){if(done.has(id)){errors.push(id+": corte repetido");continue;}const e=plan.get(id);if(!e){errors.push(id+": peça não prevista");continue;}for(const k of Object.keys(e)){if(JSON.stringify(e[k])!==JSON.stringify(p[k]))errors.push(id+": divergência em "+k);}}
+ return {ok:errors.length===0,errors,remaining:[...plan.keys()].filter(id=>!done.has(id)&&(!cut.has(id)||errors.length>0)),release:false};
+}
+function readiness(checks){const names=["catalog","physical","glass","hardware","machining","prototype"];return {complete:!!checks&&names.every(k=>typeof checks[k]==="string"&&checks[k].trim().length>=5),release:false};}
+function sample(id="P01",angle=90){return {id,position:"Montante demonstração",maker:"FABRICANTE FICTÍCIO",profile:"DEMO-01",finish:"Natural",length:1000,section:"DESENHO FICTÍCIO",datum:"Ponta longa",orientation:"Vista externa",start:{angle,face:"Face A"},end:{angle:90,face:"Face A"},machining:[]};}
+function selfTest(){const r=[],p=sample(),q=sample("P02",45),clone=x=>JSON.parse(JSON.stringify(x));const test=(name,f)=>{try{r.push({name,ok:!!f()});}catch(e){r.push({name,ok:false,error:e.message});}};const reject=f=>{try{f();return false;}catch{return true;}};const changed=(key,value)=>({...clone(p),[key]:value});
+ test("Peças distintas de mesmo comprimento",()=>inspect([p,q],[q]).ok&&inspect([p,q],[q]).remaining[0]==="P01");
+ test("Corte correto",()=>inspect([p,q],[p,q]).ok&&inspect([p,q],[p,q]).remaining.length===0);
+ test("Ângulo diferente",()=>!inspect([p],[changed("start",{angle:45,face:"Face A"})]).ok);
+ test("Ângulo espelhado",()=>!inspect([q],[{...q,start:{angle:-45,face:"Face A"}}]).ok);
+ test("Face diferente",()=>!inspect([p],[changed("end",{angle:90,face:"Face B"})]).ok);
+ test("Perfil diferente",()=>!inspect([p],[changed("profile","DEMO-02")]).ok);
+ test("Fabricante diferente",()=>!inspect([p],[changed("maker","Outro")]).ok);
+ test("Acabamento diferente",()=>!inspect([p],[changed("finish","Preto")]).ok);
+ test("Seção diferente",()=>!inspect([p],[changed("section","Outra seção")]).ok);
+ test("Referencial diferente",()=>!inspect([p],[changed("datum","Ponta curta")]).ok);
+ test("Orientação diferente",()=>!inspect([p],[changed("orientation","Vista interna")]).ok);
+ test("Comprimento diferente",()=>!inspect([p],[changed("length",1000.1)]).ok);
+ test("Usinagem diferente",()=>!inspect([p],[changed("machining",[{type:"furo",offset:50,face:"A",detail:"DEMO",drawing:"DEMO"}])]).ok);
+ test("Usinagem ausente",()=>reject(()=>inspect([p],[changed("machining",null)])));
+ test("Usinagem fora da peça",()=>reject(()=>normalize(changed("machining",[{type:"furo",offset:1000.1,face:"A",detail:"DEMO",drawing:"DEMO"}]))));
+ test("ID duplicado na ficha",()=>reject(()=>inspect([p,p],[p])));
+ test("ID duplicado no lote",()=>reject(()=>inspect([p],[p,p])));
+ test("Repetição do corte",()=>!inspect([p],[p],["P01"]).ok);
+ test("Histórico inválido",()=>reject(()=>inspect([p],[p],["P99"])));
+ test("Peça não prevista",()=>!inspect([p],[q]).ok);
+ test("Medida inválida",()=>reject(()=>normalize(changed("length",-1))));
+ test("Ângulo não suportado",()=>reject(()=>normalize(changed("start",{angle:30,face:"A"}))));
+ test("Evidência incompleta",()=>!readiness({catalog:"página 130"}).complete);
+ test("Nunca libera fabricação automaticamente",()=>inspect([p],[p]).release===false&&readiness(Object.fromEntries(["catalog","physical","glass","hardware","machining","prototype"].map(k=>[k,"evidência fictícia"]))).release===false);
+ test("Referência SU-049 registrada sem aprovação física",()=>CATALOG.observed==="SU-049"&&CATALOG.page===130&&CATALOG.status.includes("pendente"));
+ return r;}
+
+      function cpProdPlan(pieces,bar,kerf,min,scraps,available){
+ const mm=n=>{if(!Number.isFinite(n)||n<0||Math.abs(n*10-Math.round(n*10))>1e-6)throw Error('Use medidas não negativas com até uma casa decimal.');return Math.round(n*10);};
+ const B=mm(bar),K=mm(kerf),M=mm(min);if(!B||B>300000||M>B||K>=B||!Number.isSafeInteger(available)||available<0||!pieces.length||pieces.length>2000)throw Error('Parâmetros inválidos.');
+ const sorted=pieces.map(n=>{let v=mm(n);if(!v||v+K>B)throw Error('Peça maior que a barra incluindo disco.');return v;}).sort((a,b)=>b-a);
+ const pool=scraps.map(s=>({id:s.id,original:mm(s.length),remaining:mm(s.length),pieces:[],kind:'sobra'})).filter(s=>s.original>0&&s.original<=B);
+ if(new Set(pool.map(s=>s.id)).size!==pool.length)throw Error('Sobras duplicadas no estoque.');
+ const full=[];function choose(arr,v){return arr.reduce((best,b)=>b.remaining>=v+K&&(!best||b.remaining<best.remaining)?b:best,null);}
+ sorted.forEach(v=>{let b=choose(pool,v)||choose(full,v);if(!b){b={id:null,original:B,remaining:B,pieces:[],kind:'barra'};full.push(b);}b.pieces.push(v);b.remaining-=v+K;});
+ const bins=pool.filter(b=>b.pieces.length).concat(full).map(b=>({id:b.id,kind:b.kind,original:b.original/10,pieces:b.pieces.map(v=>v/10),remaining:b.remaining/10,kerf:b.pieces.length*K/10,reusable:b.remaining>0&&b.remaining>=M}));
+ return {bins,bars:full.length,shortage:Math.max(0,full.length-available),scraps:bins.filter(b=>b.kind==='sobra').length};
+}
+
+function materialKey(p){return JSON.stringify([p.maker,p.profile,p.finish,p.section]);}
+function planEngineering(rows,stock,options={bar:6000,kerf:3.2,min:300},history=[]){
+ const map=mapPieces(rows),done=new Set();
+ if(!Array.isArray(history))throw Error("Histórico inválido");
+ for(const id of history){if(!map.has(id)||done.has(id))throw Error("ID histórico inválido: "+id);done.add(id);}
+ const B=mm(options.bar,"Barra"),K=mm(options.kerf,"Disco"),M=mm(options.min,"Sobra mínima",true);
+ if(K>=B||M>B)throw Error("Parâmetros incompatíveis");
+ if(!Array.isArray(stock)||stock.length>2000)throw Error("Estoque inválido");
+ const inventory=new Map(),scrapIds=new Set();
+ for(const s of stock){
+  if(!s||!Number.isSafeInteger(s.bars)||s.bars<0||s.bars>100000||!Array.isArray(s.scraps)||s.scraps.length>2000)throw Error("Estoque inválido");
+  const key=materialKey({maker:str(s.maker,"Fabricante"),profile:str(s.profile,"Perfil"),finish:str(s.finish,"Acabamento"),section:str(s.section,"Seção")});
+  if(inventory.has(key))throw Error("Material duplicado no estoque");
+  const scraps=s.scraps.map(x=>{const id=str(x.id,"ID da sobra"),length=mm(x.length,"Sobra");if(scrapIds.has(id)||length>B)throw Error("Sobra duplicada ou maior que a barra");scrapIds.add(id);return {id,length:length/10};});
+  inventory.set(key,{bars:s.bars,scraps});
+ }
+ const groups=new Map();
+ for(const raw of rows){
+  const p=map.get(raw.id);if(done.has(p.id))continue;
+  const allowance=mm(raw.allowance,"Reserva axial de "+p.id,true);
+  const reason=str(raw.allowanceReason,"Referência da reserva de "+p.id);
+  if(p.ends.some(e=>e.angle!==90)&&allowance===0)throw Error("Corte inclinado exige reserva axial medida: "+p.id);
+  if(p.length+allowance+K>B)throw Error("Peça e reserva excedem barra: "+p.id);
+  const key=materialKey(p);if(!groups.has(key))groups.set(key,[]);
+  groups.get(key).push({p,allowance,reason,blank:p.length+allowance});
+ }
+ const result=[];let total={original:0,pieces:0,allowance:0,kerf:0,reusable:0,waste:0,bars:0,shortage:0,scraps:0};
+ for(const [key,group] of groups){
+  const inv=inventory.get(key)||{bars:0,scraps:[]};
+  const plan=cpProdPlan(group.map(x=>x.blank/10),B/10,K/10,M/10,inv.scraps,inv.bars);
+  const queue=new Map();for(const x of group){if(!queue.has(x.blank))queue.set(x.blank,[]);queue.get(x.blank).push(x);}
+  const bins=plan.bins.map((b,i)=>{
+   const pieces=b.pieces.map(v=>{const x=queue.get(Math.round(v*10))?.shift();if(!x)throw Error("Identidade de peça perdida");return {id:x.p.id,position:x.p.position,length:x.p.length/10,allowance:x.allowance/10,reason:x.reason,blank:x.blank/10,datum:x.p.datum,orientation:x.p.orientation,ends:x.p.ends,machining:x.p.machining.map(m=>({...m,offset:m.offset/10}))};});
+   const length=pieces.reduce((n,x)=>n+Math.round(x.length*10),0),reserve=pieces.reduce((n,x)=>n+Math.round(x.allowance*10),0),original=Math.round(b.original*10),kerf=Math.round(b.kerf*10),remaining=Math.round(b.remaining*10);
+   if(original!==length+reserve+kerf+remaining)throw Error("Balanço inconsistente");
+   total.original+=original;total.pieces+=length;total.allowance+=reserve;total.kerf+=kerf;total[b.reusable?"reusable":"waste"]+=remaining;
+   return {...b,pieces,number:i+1};
+  });
+  if([...queue.values()].some(a=>a.length))throw Error("Peça não planejada");
+  total.bars+=plan.bars;total.shortage+=plan.shortage;total.scraps+=plan.scraps;
+  const [maker,profile,finish,section]=JSON.parse(key);result.push({maker,profile,finish,section,bars:plan.bars,shortage:plan.shortage,scraps:plan.scraps,bins});
+ }
+ for(const k of ["original","pieces","allowance","kerf","reusable","waste"])total[k]/=10;
+ return {groups:result,total,already:[...done],release:false};
+}
+function engineeringDemo(){const p={...sample(),allowance:0,allowanceReason:"Exemplo reto fictício"},q={...sample("P02",45),allowance:20,allowanceReason:"Reserva fictícia; não medida na oficina"},r={...sample("P03"),finish:"Preto",allowance:0,allowanceReason:"Exemplo reto fictício"};const stock=[{maker:p.maker,profile:p.profile,finish:p.finish,section:p.section,bars:1,scraps:[{id:"S01",length:1500}]},{maker:r.maker,profile:r.profile,finish:r.finish,section:r.section,bars:1,scraps:[]}];return {rows:[p,q,r],stock};}
+function planSelfTest(){
+ const r=[],d=engineeringDemo(),[p,q,z]=d.rows,o={bar:6000,kerf:3.2,min:300},test=(name,f)=>{try{r.push({name,ok:!!f()})}catch(e){r.push({name,ok:false,error:e.message})}},reject=f=>{try{f();return false}catch{return true}},run=(rows=d.rows,stock=d.stock,opts=o,history=[])=>planEngineering(rows,stock,opts,history);
+ test("IDs e especificações preservados",()=>{const x=run().groups.flatMap(g=>g.bins.flatMap(b=>b.pieces));return x.length===3&&x.find(a=>a.id==="P02").ends[0].angle===45&&x.find(a=>a.id==="P02").allowance===20});
+ test("Acabamentos separados",()=>run().groups.length===2);
+ test("Fabricantes separados",()=>run([p,{...q,maker:"Outro"}]).groups.length===2);
+ test("Seções separadas",()=>run([p,{...q,section:"Outra"}]).groups.length===2);
+ test("Códigos separados",()=>run([p,{...q,profile:"Outro"}]).groups.length===2);
+ test("Prioriza sobra compatível",()=>run().total.scraps===1);
+ test("Sobra incompatível não usada",()=>run([z],[d.stock[0]]).total.scraps===0);
+ test("Falta de barras sinalizada",()=>run(d.rows,[]).total.shortage===2);
+ test("Balanço total exato em décimos",()=>{let t=run().total;return Math.round(t.original*10)===["pieces","allowance","kerf","reusable","waste"].reduce((s,k)=>s+Math.round(t[k]*10),0)});
+ test("Disco por peça",()=>run().total.kerf===9.6);
+ test("Reserva axial separada do disco",()=>run().total.allowance===20);
+ test("Corte inclinado sem reserva rejeitado",()=>reject(()=>run([{...q,allowance:0}])));
+ test("Reserva não informada rejeitada",()=>reject(()=>run([{...q,allowance:undefined}])));
+ test("Reserva sem referência rejeitada",()=>reject(()=>run([{...q,allowanceReason:""}])));
+ test("Comprimento com reserva excede barra",()=>reject(()=>run([{...q,length:5990}])));
+ test("Sobra de 300 mm aproveitável",()=>run([{...p,length:5696.8}],[]).total.reusable===300);
+ test("Sobra de 299,9 mm descartada",()=>run([{...p,length:5696.9}],[]).total.waste===299.9);
+ test("Peças repetidas rejeitadas",()=>reject(()=>run([p,p])));
+ test("Sobra duplicada rejeitada",()=>reject(()=>run([p],[d.stock[0],{...d.stock[1],scraps:[{id:"S01",length:800}]}])));
+ test("Histórico exclui peça já cortada",()=>run(d.rows,d.stock,o,["P02"]).groups.every(g=>g.bins.every(b=>b.pieces.every(a=>a.id!=="P02"))));
+ test("Histórico desconhecido rejeitado",()=>reject(()=>run(d.rows,d.stock,o,["X"])));
+ test("Histórico completo sem novo consumo",()=>run(d.rows,d.stock,o,["P01","P02","P03"]).total.original===0);
+ test("Usinagem preservada",()=>{const a={...p,machining:[{type:"furo",offset:50,face:"A",detail:"Demo",drawing:"Demo"}]};return run([a]).groups[0].bins[0].pieces[0].machining[0].offset===50});
+ test("Planejamento não altera entrada",()=>{const a=JSON.stringify(d);run();return a===JSON.stringify(d)});
+ test("Planejamento nunca autoriza fabricar",()=>run().release===false);
+ return r;
+}
+
+
+const SUP54=[{"id":"SUP PCR 200","name":"Porta de correr 2 folhas","page":130,"pdf":126,"profiles":["SU-001","SU-003","SU-039","SU-044","SU-047","SU-049","SU-053","SU-102","SU-225","SU-227","SU-228"],"dims":[["04–06","(L-131.2)/2","horizontal"],["04–06","(L-143.2)/2","horizontal interna"],["01–03","H-40","vertical"],["01–03","(H-212)/2","vertical painel"]]},{"id":"SUP PCR 200A","name":"Porta de correr 2 folhas, variante A","page":131,"pdf":127,"profiles":["SU-026","SU-028","SU-039","SU-044","SU-047","SU-049","SU-053","SU-102","SU-225","SU-227","SU-228"],"dims":[["04–06","(L-169.4)/2","horizontal"],["04–06","(L-181.4)/2","horizontal interna"],["01–03","H-56.4","vertical"],["01–03","(H-228.4)/2","vertical painel"]]},{"id":"SUP PGR 100","name":"Porta de giro 1 folha","page":135,"pdf":131,"profiles":["SU-050","SU-110","SU-111","SU-225","SU-279","25-548"],"dims":[["04–05","L-166.5","horizontal"],["04–05","L-172.5","horizontal interna"],["01–03","H-40.5","vertical"],["01–03","(H-243.5)/2","vertical painel"],["01–03","(H-255.5)/2","vertical interna"]]},{"id":"SUP PGR 200","name":"Porta de giro 2 folhas","page":136,"pdf":132,"profiles":["SU-050","SU-110","SU-111","SU-225","SU-0279","25-548"],"dims":[["04–05","(L-287)/2","horizontal"],["04–05","(L-299)/2","horizontal interna"],["01–03","H-40.5","vertical"],["01–03","(H-243.5)/2","vertical painel"],["01–03","(H-255.5)/2","vertical interna"]]}];
+
+function supModel(id){const m=SUP54.find(x=>x.id===id);if(!m)throw Error("Variante desconhecida");return m;}
+function supReference(id,L,H){
+ const m=supModel(id);mm(L,"Largura");mm(H,"Altura");
+ return {id,page:m.page,url:"https://api.aecweb.com.br/cls/catalogos/alcoa_suprema.pdf#page="+m.pdf,profiles:[...m.profiles],dims:m.dims.map(([section,formula,label])=>{const match=formula.match(/^\(?([LH])-(\d+(?:\.\d+)?)\)?(?:\/(2))?$/);if(!match)throw Error("Fórmula de referência inválida");const value=((match[1]==="L"?L:H)-Number(match[2]))/Number(match[3]||1);const rounded=Math.round(value*100)/100;if(rounded<=0)throw Error("Cota não positiva; confira dimensões e faixa do catálogo");return {section,formula,label,value:rounded};}),release:false};
+}
+function supChecklist(id,rows,coverage,evidence){
+ const m=supModel(id),map=mapPieces(rows),seen=new Set(),missing=[];
+ if(!Array.isArray(coverage))throw Error("Cobertura de perfis inválida");
+ for(const c of coverage){if(!c||!m.profiles.includes(c.code)||seen.has(c.code))throw Error("Código de referência inválido ou repetido");seen.add(c.code);
+  if(!["incluido","nao_aplicavel"].includes(c.status))throw Error("Situação inválida");str(c.evidence,"Evidência de "+c.code);
+  if(c.status==="incluido"){if(!Number.isSafeInteger(c.qty)||c.qty<1)throw Error("Quantidade inválida");const count=[...map.values()].filter(p=>p.profile===c.code).length;if(count!==c.qty)missing.push(c.code+": quantidade não corresponde à ficha");}
+  else if([...map.values()].some(p=>p.profile===c.code))missing.push(c.code+": exclusão conflita com ficha");
+ }
+ for(const code of m.profiles)if(!seen.has(code))missing.push(code+": sem conferência");
+ for(const p of map.values())if(!m.profiles.includes(p.profile))missing.push(p.id+": código fora da referência (inclusive aliases; conferir equivalência)");
+ const fields=["marco","folhas","travessas","baguetes","vidros","ferragens","vedacao","usinagens","referencial","faixaDimensional","compatibilidadeFisica","prototipo","responsavel"];
+ for(const key of fields)if(typeof evidence?.[key]!=="string"||evidence[key].trim().length<5)missing.push(key+": evidência pendente");
+ return {complete:missing.length===0,missing,release:false};
+}
+function supSelfTest(){const r=[],test=(name,f)=>{try{r.push({name,ok:!!f()})}catch(e){r.push({name,ok:false,error:e.message})}},reject=f=>{try{f();return false}catch{return true}};
+ const p={...sample(),profile:"SU-049"},m=SUP54[0],all=m.profiles.map(code=>({code,status:code==="SU-049"?"incluido":"nao_aplicavel",qty:code==="SU-049"?1:0,evidence:"Somente demonstração fictícia"})),ev=Object.fromEntries(["marco","folhas","travessas","baguetes","vidros","ferragens","vedacao","usinagens","referencial","faixaDimensional","compatibilidadeFisica","prototipo","responsavel"].map(k=>[k,"Evidência fictícia"]));
+ test("Quatro variantes distintas",()=>new Set(SUP54.map(x=>x.id)).size===4);
+ test("SU-049 presente em PCR 200",()=>m.profiles.includes("SU-049"));
+ test("Grafia documental SU-0279 na PGR 200",()=>SUP54[3].profiles.includes("SU-0279"));
+ test("PCR 200: referência L e H",()=>{let a=supReference(m.id,1800,2100);return a.dims[0].value===834.4&&a.dims[2].value===2060});
+ test("PCR 200A: referência L e H",()=>supReference(SUP54[1].id,1800,2100).dims[0].value===815.3);
+ test("PGR 100: referência horizontal",()=>supReference(SUP54[2].id,1000,2100).dims[0].value===833.5);
+ test("PGR 200: referência horizontal",()=>supReference(SUP54[3].id,1200,2100).dims[0].value===456.5);
+ test("Cota interna não positiva bloqueada",()=>reject(()=>supReference(m.id,100,2100)));
+ test("Variante desconhecida bloqueada",()=>reject(()=>supReference("OUTRA",1000,2100)));
+ test("Referência não autoriza fabricar",()=>supReference(m.id,1800,2100).release===false);
+ test("Perfis sem cobertura pendentes",()=>!supChecklist(m.id,[p],[],{}).complete);
+ test("Quantidade divergente pendente",()=>!supChecklist(m.id,[p],all.map(c=>c.code==="SU-049"?{...c,qty:2}:c),ev).complete);
+ test("Código externo pendente",()=>!supChecklist(m.id,[p,{...sample("P02"),profile:"OUTRO"}],all,ev).complete);
+ test("Exclusão contraditória pendente",()=>!supChecklist(m.id,[p],all.map(c=>c.code==="SU-049"?{...c,status:"nao_aplicavel"}:c),ev).complete);
+ test("Código repetido bloqueado",()=>reject(()=>supChecklist(m.id,[p],all.concat(all[0]),ev)));
+ test("Vidro sem evidência pendente",()=>!supChecklist(m.id,[p],all,{...ev,vidros:""}).complete);
+ test("Completude documental não equivale à liberação",()=>{let a=supChecklist(m.id,[p],all,ev);return a.complete&&!a.release});
+ return r;
+}
+
+
+function svgEsc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);}
+function svgText(x,y,t,size=12){return '<text x="'+x+'" y="'+y+'" text-anchor="middle" font-size="'+size+'" fill="#20374b">'+svgEsc(t)+'</text>';}
+function svgLine(x,y,a,b,c="#52697a"){return '<line x1="'+x+'" y1="'+y+'" x2="'+a+'" y2="'+b+'" stroke="'+c+'" stroke-width="1"/>';}
+function drawDoor(id,L,H,mode="2d",angle=30,finish="natural"){
+ const ref=supReference(id,L,H),colors={natural:["#c6d2dc","#8799a8"],preto:["#384553","#19232e"],branco:["#f1f3f5","#b9c4ce"],bronze:["#a98860","#6b5138"]};
+ if(!["2d","3d"].includes(mode)||!Number.isFinite(angle)||Math.abs(angle)>55||!Object.hasOwn(colors,finish))throw Error("Vista inválida");
+ const n=id==="SUP PGR 100"?1:2,scale=Math.min(390/L,310/H),w=L*scale,h=H*scale,f=Math.min(12,w/(n*12),h/14),d=mode==="3d"?f*1.5:0,a=mode==="3d"?angle*Math.PI/180:0,top=65+(310-h)/2;
+ const pt=(x,y,z=0)=>[Math.round((300+(x-w/2)*Math.cos(a)+z*Math.sin(a))*100)/100,Math.round((top+y-z*.45)*100)/100];
+ const poly=(p,fill)=>'<polygon points="'+p.map(x=>x.join(",")).join(" ")+'" fill="'+fill+'" stroke="#52697a" stroke-width="1"/>';
+ const box=(x,y,b,c,z,depth,fill,edge)=>{const side=angle>=0?x+b:x;return (depth?poly([pt(x,y,z),pt(x+b,y,z),pt(x+b,y,z+depth),pt(x,y,z+depth)],edge)+poly([pt(side,y,z),pt(side,y+c,z),pt(side,y+c,z+depth),pt(side,y,z+depth)],edge):"")+poly([pt(x,y,z+depth),pt(x+b,y,z+depth),pt(x+b,y+c,z+depth),pt(x,y+c,z+depth)],fill);};
+ const [color,edge]=colors[finish],lw=(w-2*f)/n;let s="";
+ for(let i=0;i<n;i++){const x=f+i*lw,z=id.includes("PCR")?i*d*.25:0,b=Math.min(f*.7,lw/8);s+=box(x,f,lw,h-2*f,z,d*.5,color,edge)+box(x+b,f+b,lw-2*b,h-2*f-2*b,z+d*.5,0,"#dceff4","#dceff4");const p=pt(x+lw/2,h*.56,z+d*.5);s+=svgText(...p,"F"+(i+1));s+=box(x+lw-b*1.5,h*.46,3,Math.min(24,h*.12),z+d*.5,d*.1,"#758695","#485a69");}
+ s+=box(0,0,w,f,0,d,color,edge)+box(0,h-f,w,f,0,d,color,edge)+box(0,f,f,h-2*f,0,d,color,edge)+box(w-f,f,f,h-2*f,0,d,color,edge);
+ const p=pt(0,h),q=pt(w,h),y=top+h+28,x=Math.max(35,p[0]-25);
+ s+=svgLine(p[0],p[1],p[0],y+4)+svgLine(q[0],q[1],q[0],y+4)+svgLine(p[0],y,q[0],y)+svgText(300,y-5,"L = "+L+" mm");
+ s+=svgLine(x,top,x,top+h)+svgLine(x-4,top,p[0],top)+svgLine(x-4,top+h,p[0],top+h)+'<text x="'+x+'" y="'+(top+h/2)+'" text-anchor="middle" transform="rotate(-90 '+x+' '+(top+h/2)+')" font-size="11" fill="#20374b">H = '+H+' mm</text>';
+ const svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 470" role="img" aria-label="Vista esquemática da porta" style="width:100%;height:auto;display:block;background:#fff">'+svgText(300,25,id,17)+svgText(300,45,mode==="2d"?"Elevação frontal":"Perspectiva esquemática "+angle+"°")+s+svgText(300,435,"Vidros, puxadores e espessuras ilustrativos")+svgText(300,455,"NÃO FABRICAR — desenho não executivo",13)+'</svg>';
+ return {svg,leaves:n,ref,release:false};
+}
+function drawPiece(raw){
+ const p=normalize(raw),x=55,w=490,y=70,h=45;let s='<rect x="55" y="70" width="490" height="45" fill="#d6e1e8" stroke="#52697a"/>';
+ for(let i=0;i<2;i++){const e=p.ends[i],cx=i?x+w-18:x+18,dx=e.angle===90?0:e.angle>0?12:-12;s+=svgLine(cx-dx,y+5,cx+dx,y+h-5,"#ad642b")+svgText(cx,y-10,(i?"B":"A")+" "+e.angle+"°");}
+ for(const m of p.machining){const at=x+w*m.offset/p.length;s+=svgLine(at,y-4,at,y+h+4,"#14818e");}
+ s+=svgLine(x,y+h+18,x+w,y+h+18)+svgLine(x,y+h+3,x,y+h+22)+svgLine(x+w,y+h+3,x+w,y+h+22)+svgText(300,y+h+34,"Comprimento informado = "+p.length/10+" mm");
+ const svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 180" role="img" aria-label="Vista axial simbólica" style="width:100%;height:auto;display:block;background:#fff">'+svgText(300,23,p.id+" · "+p.profile,15)+svgText(300,42,"Símbolos de corte e posições axiais")+s+svgText(300,168,"NÃO FABRICAR — não representa seção ou furação real")+'</svg>';
+ return {svg,details:[p.position,p.maker+" / "+p.finish+" / "+p.section,"Referencial: "+p.datum+" | Orientação: "+p.orientation,...p.ends.map((e,i)=>"Extremidade "+(i?"B":"A")+": "+e.angle+"° · "+e.face),...p.machining.map(m=>m.type+" · "+m.offset/10+" mm · "+m.face+" · "+m.detail+" · "+m.drawing)],release:false};
+}
+function drawSelfTest(){
+ const r=[],test=(name,f)=>{try{r.push({name,ok:!!f()})}catch(e){r.push({name,ok:false,error:e.message})}},reject=f=>{try{f();return false}catch{return true}},id=SUP54[0].id,p=sample();
+ test("Quatro variantes em 2D",()=>SUP54.every(m=>drawDoor(m.id,1800,2100).svg.includes("<svg")));
+ test("Quatro variantes em perspectiva",()=>SUP54.every(m=>drawDoor(m.id,1800,2100,"3d").svg.includes("polygon")));
+ test("Uma folha PGR 100",()=>drawDoor("SUP PGR 100",1000,2100).leaves===1);
+ test("Duas folhas nas demais variantes",()=>SUP54.filter(m=>m.id!=="SUP PGR 100").every(m=>drawDoor(m.id,1800,2100).leaves===2));
+ test("Cotas L/H informadas",()=>{const s=drawDoor("SUP PGR 200",1200,2100).svg;return s.includes("L = 1200 mm")&&s.includes("H = 2100 mm")});
+ test("Acabamento modifica vista",()=>drawDoor(id,1800,2100,"3d",30,"preto").svg!==drawDoor(id,1800,2100,"3d",30,"branco").svg);
+ test("Ângulo modifica projeção",()=>drawDoor(id,1800,2100,"3d",-40).svg!==drawDoor(id,1800,2100,"3d",40).svg);
+ test("Dimensões inválidas bloqueadas",()=>reject(()=>drawDoor(id,100,2100)));
+ test("Modo inválido bloqueado",()=>reject(()=>drawDoor(id,1800,2100,"real")));
+ test("Ângulo inválido bloqueado",()=>reject(()=>drawDoor(id,1800,2100,"3d",80)));
+ test("Acabamento inválido bloqueado",()=>reject(()=>drawDoor(id,1800,2100,"2d",30,"outro")));
+ test("ID e comprimento da peça",()=>{const a=drawPiece(p);return a.svg.includes("P01")&&a.svg.includes("1000 mm")});
+ test("Ângulo espelhado preservado",()=>drawPiece({...p,start:{angle:-45,face:"A"}}).details.some(s=>s.includes("-45°")));
+ test("Usinagem axial preservada",()=>drawPiece({...p,machining:[{type:"furo",offset:100,face:"A",detail:"DEMO",drawing:"DEMO"}]}).details.some(s=>s.includes("100 mm")));
+ test("Texto HTML escapado",()=>{const a=drawPiece({...p,id:"<img onerror=alert(1)>"});return !a.svg.includes("<img")&&a.svg.includes("&lt;img")});
+ test("Desenho nunca libera fabricação",()=>!drawDoor(id,1800,2100).release&&!drawPiece(p).release);
+ return r;
+}
+
+
+const COMP54={
+ "SUP PCR 200":[["ROL-439","roldana"],["FEC-645","fechadura"],["FIT-246","componente de montagem"],["NYL-332","componente de montagem"],["NYL-357","componente de montagem"],["ME-013","componente de montagem"]],
+ "SUP PCR 200A":[["ROL-439","roldana"],["FEC-645","fechadura"],["CON-370","componente de montagem"],["CM-126","componente de montagem"],["CM-098","componente de montagem"],["NYL-332","componente de montagem"]],
+ "SUP PGR 100":[["DOB-840","dobradiça"],["MAC-927","maçaneta"],["FRA-822","componente de fechamento"],["MN-014","componente de montagem"]],
+ "SUP PGR 200":[["DOB-840","dobradiça"],["MAC-927","maçaneta"],["FRA-822","componente de fechamento"],["FEC-338","componente de fechamento"],["MN-014","componente de montagem"]]
+};
+const PHYSICAL54=["secao","encaixe","baguete","vedacao","fixacao","usinagem","montagem","ensaio","dimensionamento","responsavel"];
+function compatTemplate(id){
+ const m=supModel(id),n=id==="SUP PGR 100"?1:2;
+ return {variant:id,edition:"GMPE 009 AGO 04",page:m.page,profiles:m.profiles.map(code=>({code,applicable:null,actualMaker:"",actualCode:"",lot:"",sectionEvidence:"",fitEvidence:"",substitutionEvidence:"",exclusionEvidence:""})),
+ components:COMP54[id].map(([code,role])=>({code,role,applicable:null,actualMaker:"",actualCode:"",lot:"",evidence:"",substitutionEvidence:"",exclusionEvidence:""})),
+ leaves:Array.from({length:n},(_,i)=>({id:"F"+(i+1),glassType:"",thickness:null,minApproved:null,maxApproved:null,thicknessEvidence:"",beadCode:"",sealCode:"",fitEvidence:"",totalMassKg:null,systemCapacityKg:null,capacityEvidence:""})),
+ checks:Object.fromEntries(PHYSICAL54.map(k=>[k,""]))};
+}
+function compatReport(id,record,rows){
+ const t=compatTemplate(id),m=supModel(id),issues=[],bad=(path,msg)=>issues.push(path+": "+msg),has=x=>typeof x==="string"&&x.trim().length>=3&&x.length<=2000,number=x=>typeof x==="number"&&Number.isFinite(x)&&x>0;
+ if(!record||record.variant!==id||record.edition!==t.edition||record.page!==m.page)throw Error("Variante, revisão ou página divergente");
+ if(!Array.isArray(record.profiles)||!Array.isArray(record.components)||!Array.isArray(record.leaves))throw Error("Matriz incompleta");
+ const map=mapPieces(rows),actual=[...map.values()];
+ function index(list,key,allowed,label){
+  if(list.length>2000)throw Error("Matriz extensa demais");
+  const out=new Map();for(const x of list){if(!x||!allowed.includes(x[key])||out.has(x[key]))throw Error(label+": código desconhecido ou duplicado");out.set(x[key],x);}return out;
+ }
+ const pm=index(record.profiles,"code",m.profiles,"Perfis"),cm=index(record.components,"code",t.components.map(x=>x.code),"Componentes"),lm=index(record.leaves,"id",t.leaves.map(x=>x.id),"Folhas");
+ function checkItem(x,code,label,fields){
+  if(!x){bad(label,"não conferido");return false;}
+  if(x.applicable===false){if(!has(x.exclusionEvidence))bad(label,"exclusão sem justificativa");return false;}
+  if(x.applicable!==true){bad(label,"aplicabilidade pendente");return false;}
+  for(const k of fields)if(!has(x[k]))bad(label,k+" pendente");
+  if(has(x.actualCode)&&(x.actualCode!==code||String(x.actualMaker||"").toUpperCase()!=="ALCOA")&&!has(x.substitutionEvidence))bad(label,"equivalência de código/fabricante não demonstrada");
+  return true;
+ }
+ for(const code of m.profiles){
+  const x=pm.get(code),on=checkItem(x,code,"Perfil "+code,["actualMaker","actualCode","lot","sectionEvidence","fitEvidence"]);
+  if(on&&!actual.some(p=>p.profile===x.actualCode&&p.maker===x.actualMaker))bad("Perfil "+code,"sem peça correspondente na ficha");
+  if(x?.applicable===false&&actual.some(p=>p.profile===code))bad("Perfil "+code,"exclusão contradiz ficha");
+ }
+ for(const p of actual)if(![...pm.values()].some(x=>x.applicable===true&&x.actualCode===p.profile&&x.actualMaker===p.maker))bad("Peça "+p.id,"perfil/fabricante sem correspondência na matriz");
+ for(const x of t.components)checkItem(cm.get(x.code),x.code,"Componente "+x.code,["actualMaker","actualCode","lot","evidence"]);
+ if(![...cm.values()].some(x=>x.applicable===true&&x.code===(id.includes("PCR")?"ROL-439":"DOB-840")))bad("Movimentação","roldana ou dobradiça da referência deve ser conferida; substituição exige evidência");
+ for(const expected of t.leaves){
+  const x=lm.get(expected.id),label="Folha "+expected.id;
+  if(!x){bad(label,"sem avaliação");continue;}
+  for(const k of ["glassType","thicknessEvidence","beadCode","sealCode","fitEvidence","capacityEvidence"])if(!has(x[k]))bad(label,k+" pendente");
+  if(!number(x.thickness)||!number(x.minApproved)||!number(x.maxApproved)||x.minApproved>x.maxApproved)bad(label,"espessura e faixa documentada inválidas ou ausentes");
+  else if(x.thickness<x.minApproved||x.thickness>x.maxApproved)bad(label,"vidro fora da faixa documentada");
+  if(!number(x.totalMassKg)||!number(x.systemCapacityKg))bad(label,"massa total e capacidade documentada do conjunto pendentes");
+  else if(x.totalMassKg>x.systemCapacityKg)bad(label,"massa supera capacidade declarada");
+ }
+ for(const k of PHYSICAL54)if(!has(record.checks?.[k]))bad("Verificação "+k,"evidência pendente");
+ return {complete:issues.length===0,issues,release:false};
+}
+function compatSelfTest(){
+ const r=[],test=(name,f)=>{try{r.push({name,ok:!!f()})}catch(e){r.push({name,ok:false,error:e.message})}},reject=f=>{try{f();return false}catch{return true}};
+ const id="SUP PCR 200",p={...sample(),profile:"SU-049",maker:"ALCOA"},t=compatTemplate(id);
+ function filled(){const a=compatTemplate(id);a.profiles=a.profiles.map(x=>x.code==="SU-049"?{...x,applicable:true,actualMaker:"ALCOA",actualCode:x.code,lot:"DEMO",sectionEvidence:"DEMO",fitEvidence:"DEMO"}:{...x,applicable:false,exclusionEvidence:"DEMO"});a.components=a.components.map(x=>({...x,applicable:true,actualMaker:"ALCOA",actualCode:x.code,lot:"DEMO",evidence:"DEMO"}));a.leaves=a.leaves.map(x=>({...x,glassType:"DEMO",thickness:6,minApproved:4,maxApproved:8,thicknessEvidence:"DEMO",beadCode:"DEMO",sealCode:"DEMO",fitEvidence:"DEMO",totalMassKg:30,systemCapacityKg:40,capacityEvidence:"DEMO"}));a.checks=Object.fromEntries(PHYSICAL54.map(k=>[k,"DEMO"]));return a;}
+ const run=a=>compatReport(id,a,[p]),modify=fn=>{const a=filled();fn(a);return run(a);};
+ test("Quatro variantes com matriz própria",()=>SUP54.every(m=>compatTemplate(m.id).components.length>0));
+ test("Roldana documentada nas variantes de correr",()=>COMP54["SUP PCR 200"].some(x=>x[0]==="ROL-439")&&COMP54["SUP PCR 200A"].some(x=>x[0]==="ROL-439"));
+ test("Dobradiça documentada nas variantes de giro",()=>COMP54["SUP PGR 100"].some(x=>x[0]==="DOB-840")&&COMP54["SUP PGR 200"].some(x=>x[0]==="DOB-840"));
+ test("Matriz inicial bloqueada",()=>!run(t).complete);
+ test("Dados sintéticos completos não liberam fabricação",()=>{const x=run(filled());return x.complete&&!x.release});
+ test("Variante incorreta rejeitada",()=>reject(()=>run({...filled(),variant:"SUP PGR 200"})));
+ test("Página incorreta rejeitada",()=>reject(()=>run({...filled(),page:131})));
+ test("Código duplicado rejeitado",()=>reject(()=>modify(a=>a.profiles.push(a.profiles[0]))));
+ test("Componente desconhecido rejeitado",()=>reject(()=>modify(a=>a.components[0].code="OUTRO")));
+ test("Perfil sem seção física pendente",()=>!modify(a=>a.profiles.find(x=>x.code==="SU-049").sectionEvidence="").complete);
+ test("Fabricante alternativo sem equivalência pendente",()=>!modify(a=>a.profiles.find(x=>x.code==="SU-049").actualMaker="OUTRO").complete);
+ test("Exclusão sem justificativa pendente",()=>!modify(a=>a.profiles[0].exclusionEvidence="").complete);
+ test("Exclusão contraditória pendente",()=>!modify(a=>a.profiles.find(x=>x.code==="SU-049").applicable=false).complete);
+ test("Roldana sem verificação pendente",()=>!modify(a=>a.components.find(x=>x.code==="ROL-439").applicable=false).complete);
+ test("Vidro de 10 mm fora de faixa fictícia bloqueado",()=>!modify(a=>a.leaves[0].thickness=10).complete);
+ test("Vidro de 10 mm sem fonte não presumido",()=>!modify(a=>{a.leaves[0].thickness=10;a.leaves[0].maxApproved=10;a.leaves[0].thicknessEvidence="";}).complete);
+ test("Massa excessiva bloqueada",()=>!modify(a=>a.leaves[0].totalMassKg=41).complete);
+ test("Capacidade sem documento pendente",()=>!modify(a=>a.leaves[0].capacityEvidence="").complete);
+ test("Baguete e vedação pendentes",()=>!modify(a=>{a.leaves[0].beadCode="";a.leaves[0].sealCode="";}).complete);
+ test("Segunda folha não avaliada",()=>!modify(a=>a.leaves.pop()).complete);
+ test("Ensaio físico pendente",()=>!modify(a=>a.checks.ensaio="").complete);
+ test("Ficha divergente bloqueada",()=>!compatReport(id,filled(),[{...p,profile:"OUTRO"}]).complete);
+ return r;
+}
+
+
+function integratedReport(input){
+ const checks=[],add=(name,fn)=>{try{const v=fn();checks.push({name,ok:v.ok===true,detail:String(v.detail)});return v;}catch(e){checks.push({name,ok:false,detail:e.message});return null;}};
+ const i=input||{},opts={bar:6000,kerf:3.2,min:300};
+ const ref=add("Catálogo e dimensões de referência",()=>{const r=supReference(i.variant,i.L,i.H);return {ok:true,detail:r.id+" · p. "+r.page+" · "+r.dims.length+" cotas de consulta"};});
+ const identity=add("Identidade da ficha e lote",()=>{const a=mapPieces(i.expected),b=mapPieces(i.rows);
+ const equal=a.size===b.size&&[...a].every(([id,p])=>b.has(id)&&JSON.stringify(p)===JSON.stringify(b.get(id)));
+ if(!equal)throw Error("Ficha de referência e ficha de planejamento não coincidem");
+ const r=inspect(i.rows,i.actual,i.history);return {ok:r.ok,detail:r.ok?"Lote digital correspondente; saldo "+r.remaining.length:r.errors.join("; ")};});
+ const plan=add("Plano de corte e estoque",()=>{const r=planEngineering(i.rows,i.stock,opts,i.history),t=r.total;
+ const planned=r.groups.flatMap(g=>g.bins.flatMap(b=>b.pieces.map(p=>p.id)));
+ const remaining=i.rows.filter(p=>!i.history.includes(p.id)).map(p=>p.id);
+ const correct=planned.length===remaining.length&&new Set(planned).size===planned.length&&remaining.every(id=>planned.includes(id));
+ const balance=Math.round(t.original*10)===["pieces","allowance","kerf","reusable","waste"].reduce((s,k)=>s+Math.round(t[k]*10),0);
+ return {ok:correct&&balance&&t.shortage===0,detail:"Peças planejadas: "+planned.length+" · barras: "+t.bars+" · faltam: "+t.shortage+" · balanço: "+(balance?"coerente":"divergente")};});
+ const doc=add("Cobertura documental de perfis",()=>{const r=supChecklist(i.variant,i.rows,i.coverage,i.evidence);return {ok:r.complete,detail:r.complete?"Campos preenchidos (não autenticados)":r.missing.join("; ")};});
+ const physical=add("Matriz de compatibilidade",()=>{const r=compatReport(i.variant,i.compat,i.rows);return {ok:r.complete,detail:r.complete?"Campos preenchidos (não inspecionados)":r.issues.join("; ")};});
+ add("Consistência entre catálogo e matriz",()=>{if(!Array.isArray(i.coverage)||!Array.isArray(i.compat?.profiles))throw Error("Matrizes ausentes");
+ const m=supModel(i.variant),problems=[];
+ for(const code of m.profiles){const c=i.coverage.find(x=>x?.code===code),p=i.compat.profiles.find(x=>x?.code===code);
+ if(!c||!p||!["incluido","nao_aplicavel"].includes(c.status)||p.applicable!==(c.status==="incluido"))problems.push(code);}
+ if(i.compat.variant!==i.variant||i.compat.page!==m.page)problems.push("variante/página");
+ return {ok:!problems.length,detail:problems.length?"Divergências ou pendências: "+problems.join(", "):"Aplicabilidade coerente"};});
+ add("Vistas e identificação gráfica",()=>{const a=drawDoor(i.variant,i.L,i.H,"2d"),b=drawDoor(i.variant,i.L,i.H,"3d",30),p=mapPieces(i.rows);
+ const valid=a.svg.includes("<svg")&&b.svg.includes("<svg")&&a.svg!==b.svg&&i.rows.every(x=>drawPiece(x).svg.includes("<svg"));
+ return {ok:valid,detail:p.size+" peças com representação axial; vistas ilustrativas"};});
+ return {checks,complete:checks.every(x=>x.ok),release:false};
+}
+function integratedDemo(id="SUP PCR 200"){
+ const m=supModel(id),code=m.profiles[0],p={...sample("P01"),maker:"ALCOA",profile:code,allowance:0,allowanceReason:"Exemplo sintético, não fabricar"};
+ const q={...p,id:"P02",start:{angle:45,face:"Face A"},allowance:20,allowanceReason:"Reserva sintética não medida"};
+ const rows=[p,q],coverage=m.profiles.map(c=>({code:c,status:c===code?"incluido":"nao_aplicavel",qty:c===code?2:0,evidence:"EXEMPLO FICTÍCIO"}));
+ const evidence=Object.fromEntries(["marco","folhas","travessas","baguetes","vidros","ferragens","vedacao","usinagens","referencial","faixaDimensional","compatibilidadeFisica","prototipo","responsavel"].map(k=>[k,"EXEMPLO FICTÍCIO"]));
+ const compat=compatTemplate(id);compat.profiles=compat.profiles.map(x=>x.code===code?{...x,applicable:true,actualMaker:"ALCOA",actualCode:code,lot:"DEMO",sectionEvidence:"DEMO",fitEvidence:"DEMO"}:{...x,applicable:false,exclusionEvidence:"DEMO"});compat.components=compat.components.map(x=>({...x,applicable:true,actualMaker:"ALCOA",actualCode:x.code,lot:"DEMO",evidence:"DEMO"}));compat.leaves=compat.leaves.map(x=>({...x,glassType:"DEMO",thickness:6,minApproved:4,maxApproved:8,thicknessEvidence:"DEMO",beadCode:"DEMO",sealCode:"DEMO",fitEvidence:"DEMO",totalMassKg:30,systemCapacityKg:40,capacityEvidence:"DEMO"}));compat.checks=Object.fromEntries(PHYSICAL54.map(k=>[k,"DEMO"]));
+ return {variant:id,L:1800,H:2100,rows,expected:JSON.parse(JSON.stringify(rows)),actual:[q],history:[],stock:[{maker:p.maker,profile:p.profile,finish:p.finish,section:p.section,bars:1,scraps:[{id:"S01",length:1500}]}],coverage,evidence,compat};
+}
+function integratedSelfTest(){
+ const r=[],t=(name,f)=>{try{r.push({name,ok:!!f()})}catch(e){r.push({name,ok:false,error:e.message})}},run=(change,id)=>{const d=integratedDemo(id);if(change)change(d);return integratedReport(d);};
+ t("Integração: quatro variantes sintéticas",()=>SUP54.every(m=>run(null,m.id).complete));
+ t("Integração: sete verificações",()=>run().checks.length===7);
+ t("Integração: nenhuma liberação mesmo com campos completos",()=>run().complete&&!run().release);
+ t("Integração: dimensão inválida bloqueia",()=>!run(d=>d.L=100).complete);
+ t("Integração: variante trocada bloqueia",()=>!run(d=>d.variant="SUP PGR 100").complete);
+ t("Integração: ficha divergente bloqueia",()=>!run(d=>d.expected[0].length=999).complete);
+ t("Integração: ID duplicado bloqueia",()=>!run(d=>d.rows.push(d.rows[0])).complete);
+ t("Integração: ângulo do lote divergente",()=>!run(d=>d.actual=[{...d.actual[0],start:{angle:-45,face:"Face A"}}]).complete);
+ t("Integração: lote não previsto",()=>!run(d=>d.actual=[{...d.actual[0],id:"X"}]).complete);
+ t("Integração: lote já cortado",()=>!run(d=>d.history=["P02"]).complete);
+ t("Integração: estoque insuficiente",()=>!run(d=>d.stock=[]).complete);
+ t("Integração: reserva inclinada ausente",()=>!run(d=>d.rows[1].allowance=0).complete);
+ t("Integração: quantidade documental divergente",()=>!run(d=>d.coverage[0].qty=5).complete);
+ t("Integração: divergência entre matrizes",()=>!run(d=>d.compat.profiles[0].applicable=false).complete);
+ t("Integração: vidro fora da faixa",()=>!run(d=>d.compat.leaves[0].thickness=10).complete);
+ t("Integração: massa excessiva",()=>!run(d=>d.compat.leaves[0].totalMassKg=41).complete);
+ t("Integração: evidência física ausente",()=>!run(d=>d.compat.checks.ensaio="").complete);
+ t("Integração: entradas não modificadas",()=>{const d=integratedDemo(),before=JSON.stringify(d);integratedReport(d);return JSON.stringify(d)===before});
+ return r;
+}
+
+function rc2Nominal(id,L,H){
+ const m=supModel(id);mm(L,"Largura");mm(H,"Altura");
+ // Valores em centésimos de mm, evitando arredondamento de meia décima.
+ const rows=m.dims.map(([section,formula,label],i)=>{
+  const a=/^\(?([LH])-(\d+(?:\.\d+)?)\)?(?:\/(2))?$/.exec(formula);
+  if(!a)throw Error("Fórmula desconhecida");
+  const n=(Math.round((a[1]==="L"?L:H)*100)-Math.round(Number(a[2])*100))/Number(a[3]||1);
+  if(!Number.isInteger(n)||n<=0)throw Error("Cota não positiva ou fora da precisão documental");
+  return {id:"C"+(i+1),section,formula,label,nominal:n/100};
+ });
+ return {variant:id,edition:"GMPE 009 AGO 04",page:m.page,pdf:m.pdf,L,H,rows,release:false};
+}
+function rc2Audit(id,L,H,record){
+ const ref=rc2Nominal(id,L,H),issues=[],result=[];
+ if(!record||record.variant!==id||record.edition!==ref.edition||record.page!==ref.page||record.L!==L||record.H!==H)
+  throw Error("Ficha de cotas ausente ou vinculada a outra variante, página ou dimensão");
+ if(!Array.isArray(record.rows)||record.rows.length>ref.rows.length)throw Error("Lista de cotas inválida");
+ const by=new Map();
+ for(const x of record.rows){
+  if(!x||!ref.rows.some(y=>y.id===x.id)||by.has(x.id))throw Error("Identificador de cota desconhecido ou repetido");
+  by.set(x.id,x);
+ }
+ for(const c of ref.rows){
+  const x=by.get(c.id),has=!!x&&typeof x.observed==="number"&&Number.isFinite(x.observed)&&x.observed>0&&Math.abs(x.observed*100-Math.round(x.observed*100))<1e-6;
+  const evidence=!!x&&typeof x.evidence==="string"&&x.evidence.trim().length>=5&&x.evidence.length<=2000;
+  const match=has&&Math.round(x.observed*100)===Math.round(c.nominal*100);
+  if(!has)issues.push(c.id+": medida nominal ausente ou inválida");
+  else if(!match)issues.push(c.id+": divergência nominal; nenhuma tolerância presumida");
+  if(!evidence)issues.push(c.id+": evidência documental pendente");
+  result.push({...c,observed:has?x.observed:null,difference:has?(Math.round(x.observed*100)-Math.round(c.nominal*100))/100:null,ok:match&&evidence});
+ }
+ return {reference:ref,rows:result,issues,complete:issues.length===0,release:false};
+}
+function rc2Template(id,L,H){
+ const r=rc2Nominal(id,L,H);
+ return {variant:id,edition:r.edition,page:r.page,L,H,rows:r.rows.map(x=>({id:x.id,observed:null,evidence:""}))};
+}
+function rc2SelfTest(){
+ const out=[],t=(name,f)=>{try{out.push({name,ok:!!f()})}catch(e){out.push({name,ok:false,error:e.message})}},reject=f=>{try{f();return false}catch{return true}};
+ const fixtures=[
+ ["SUP PCR 200",130,1800,2100,[834.4,828.4,2060,944]],
+ ["SUP PCR 200A",131,1800,2100,[815.3,809.3,2043.6,935.8]],
+ ["SUP PGR 100",135,1000,2100,[833.5,827.5,2059.5,928.25,922.25]],
+ ["SUP PGR 200",136,1200,2100,[456.5,450.5,2059.5,928.25,922.25]]];
+ for(const [id,p,L,H,values] of fixtures) {
+  const r=rc2Nominal(id,L,H);
+  t("RC2 página "+p,()=>r.page===p&&r.pdf===p-4);
+  for(let j=0;j<values.length;j++)t("RC2 "+id+" C"+(j+1),()=>r.rows[j].nominal===values[j]);
+ }
+ const id=fixtures[0][0],L=1800,H=2100,base=()=>{const a=rc2Template(id,L,H),r=rc2Nominal(id,L,H);a.rows.forEach((x,i)=>{x.observed=r.rows[i].nominal;x.evidence="Exemplo sintético de teste; não usar na oficina";});return a;};
+ const run=f=>{const a=base();f(a);return rc2Audit(id,L,H,a);};
+ t("RC2 precisão meia décima",()=>rc2Nominal(id,1800.1,H).rows[0].nominal===834.45);
+ t("RC2 referência RC1 sem arredondamento indevido",()=>supReference("SUP PGR 100",1000,2100).dims[3].value===928.25);
+ t("RC2 ficha vazia pendente",()=>!rc2Audit(id,L,H,rc2Template(id,L,H)).complete);
+ t("RC2 coincidência nominal nunca libera",()=>run(()=>{}).complete&&run(()=>{}).release===false);
+ t("RC2 diferença 0,01 bloqueada",()=>!run(a=>a.rows[0].observed+=0.01).complete);
+ t("RC2 ausência de evidência",()=>!run(a=>a.rows[0].evidence="").complete);
+ t("RC2 ausência de cota",()=>!run(a=>a.rows.pop()).complete);
+ t("RC2 duplicação rejeitada",()=>reject(()=>run(a=>a.rows[1].id=a.rows[0].id)));
+ t("RC2 identificador externo rejeitado",()=>reject(()=>run(a=>a.rows[0].id="C99")));
+ t("RC2 página trocada rejeitada",()=>reject(()=>run(a=>a.page++)));
+ t("RC2 edição trocada rejeitada",()=>reject(()=>run(a=>a.edition="OUTRA")));
+ t("RC2 variante trocada rejeitada",()=>reject(()=>run(a=>a.variant="SUP PCR 200A")));
+ t("RC2 dimensão trocada rejeitada",()=>reject(()=>run(a=>a.H++)));
+ t("RC2 cota não positiva rejeitada",()=>reject(()=>rc2Nominal(id,100,H)));
+ t("RC2 tipo texto rejeitado",()=>!run(a=>a.rows[0].observed="834.4").complete);
+ t("RC2 precisão inválida rejeitada",()=>!run(a=>a.rows[0].observed=834.401).complete);
+ t("RC2 entradas preservadas",()=>{const a=base(),before=JSON.stringify(a);rc2Audit(id,L,H,a);return JSON.stringify(a)===before});
+ return out;
+}
+function rc3Machining(profile){
+ const refs=[];
+ if(["SU-003"].includes(profile))refs.push({id:"111-F",page:111,description:"Furação Ø5; conferir desenho SU-014, alternativa e face"});
+ if(["SU-228"].includes(profile))refs.push({id:"111-D",page:111,description:"Recorte ilustrado SU-006; conferir aplicação e orientação"});
+ if(["SU-039","SU-044","SU-047","SU-049"].includes(profile))refs.push({id:"112-F",page:112,description:"Furação Ø5/Ø10; conferir desenho SU-039 e alternativa"});
+ return refs;
+}
+function rc3Slots(id){
+ supModel(id);
+ const slide=id.includes("PCR"),n=id==="SUP PGR 100"?1:2;
+ const a=[["M-S","Marco superior"],["M-E","Marco lateral esquerdo"],["M-D","Marco lateral direito"]];
+ if(slide)a.push(["M-I","Marco inferior"]);
+ for(let i=1;i<=n;i++){
+  for(const [k,label] of [["E","Montante esquerdo"],["D","Montante direito"],["S","Travessa superior"],["C","Travessa intermediária"],["I","Travessa inferior"]])a.push(["F"+i+"-"+k,"Folha "+i+" — "+label]);
+  for(let j=1;j<=2;j++)for(const [k,label] of [["S","superior"],["I","inferior"],["E","esquerda"],["D","direita"]])a.push(["F"+i+"-V"+j+"-"+k,"Folha "+i+" — painel "+j+" — borda "+label]);
+ }
+ return a.map(([id,label])=>({id,label,edge:id.includes("-V")}));
+}
+function rc3Template(id,L,H){
+ const r=rc2Nominal(id,L,H);
+ return {variant:id,edition:r.edition,page:r.page,L,H,slots:rc3Slots(id).map(x=>({id:x.id,kind:"",pieceIds:[],evidence:""})),pieces:[],review:{assembly:"",scope:"",responsible:""}};
+}
+function rc3Audit(id,L,H,record,rows,physical){
+ const r=rc2Nominal(id,L,H),slots=rc3Slots(id),m=supModel(id),pieces=mapPieces(rows),issues=[],seen=new Set(),docs=new Map(),out=[];
+ const has=x=>typeof x==="string"&&x.trim().length>=5&&x.length<=2000;
+ if(!record||record.variant!==id||record.edition!==r.edition||record.page!==r.page||record.L!==L||record.H!==H)throw Error("Ficha pertence a outra variante, edição, página ou dimensão");
+ if(!Array.isArray(record.slots)||record.slots.length>slots.length||!Array.isArray(record.pieces)||record.pieces.length>pieces.size)throw Error("Ficha inválida");
+ const sm=new Map();for(const s of record.slots){if(!s||!slots.some(x=>x.id===s.id)||sm.has(s.id))throw Error("Posição desconhecida ou duplicada");sm.set(s.id,s);}
+ for(const s of slots){
+  const x=sm.get(s.id),before=issues.length;
+  if(!x||!has(x.evidence)||!Array.isArray(x.pieceIds))issues.push(s.id+": posição sem evidência");
+  else if(x.kind==="integrada"&&s.edge){if(x.pieceIds.length)issues.push(s.id+": borda integrada não pode duplicar peças");}
+  else if(x.kind!=="peca"||!x.pieceIds.length)issues.push(s.id+": peça independente pendente");
+  else for(const k of x.pieceIds){if(!pieces.has(k)||seen.has(k))issues.push(s.id+": peça ausente ou repetida "+k);else seen.add(k);}
+  out.push({id:s.id,label:s.label,ok:issues.length===before});
+ }
+ for(const d of record.pieces){if(!d||!pieces.has(d.id)||docs.has(d.id))throw Error("Documento de peça desconhecido ou repetido");docs.set(d.id,d);}
+ const detail=[];
+ for(const [k,p] of pieces){
+  const before=issues.length,d=docs.get(k),refs=rc3Machining(p.profile);
+  if(!seen.has(k))issues.push(k+": peça sem posição");
+  if(!m.profiles.includes(p.profile))issues.push(k+": perfil fora da referência; sem equivalência automática");
+  if(!d)issues.push(k+": ficha individual pendente");
+  else{
+   for(const f of ["cutEvidence","sectionEvidence","fitEvidence","machiningEvidence"])if(!has(d[f]))issues.push(k+": "+f+" pendente");
+   if(d.cutLength!==p.length/10)issues.push(k+": comprimento documentado diverge do plano");
+   if(d.machiningStatus!==(p.machining.length?"executar":"nenhuma"))issues.push(k+": declaração de usinagem diverge da ficha");
+   if(!Array.isArray(d.operations)||d.operations.length!==p.machining.length)issues.push(k+": operações sem correspondência individual");
+   else d.operations.forEach((op,i)=>{
+    const a=p.machining[i];
+    if(!op||op.index!==i||op.type!==a.type||op.offset!==a.offset/10||op.face!==a.face||op.detail!==a.detail||op.drawing!==a.drawing||!has(op.evidence))issues.push(k+": operação "+(i+1)+" diverge ou sem evidência");
+    if(!op||!(op.reference==="externa"&&has(op.externalDrawing)||refs.some(x=>x.id===op.reference)))issues.push(k+": referência de usinagem não confirmada para este perfil");
+   });
+  }
+  detail.push({id:k,profile:p.profile,position:p.position,length:p.length/10,angles:p.ends.map(e=>e.angle),machining:p.machining.length,refs,ok:issues.length===before});
+ }
+ for(const k of ["assembly","scope","responsible"])if(!has(record.review?.[k]))issues.push("Revisão "+k+" pendente");
+ let phys=false;try{phys=compatReport(id,physical,rows).complete;}catch(e){}
+ if(!phys)issues.push("Matriz física RC2 incompleta; espessura e capacidade não comprovadas");
+ return {positions:out,pieces:detail,issues,complete:issues.length===0,release:false};
+}
+function rc3SelfTest(){
+ const out=[],t=(name,f)=>{try{out.push({name,ok:!!f()})}catch(e){out.push({name,ok:false,error:e.message})}},reject=f=>{try{f();return false}catch{return true}};
+ for(const id of ["SUP PCR 200","SUP PCR 200A","SUP PGR 100","SUP PGR 200"]){
+  const s=rc3Slots(id);t("RC3 posições únicas "+id,()=>new Set(s.map(x=>x.id)).size===s.length);
+  t("RC3 marco inferior "+id,()=>s.some(x=>x.id==="M-I")===id.includes("PCR"));
+  t("RC3 painel por folha "+id,()=>s.filter(x=>x.edge).length===(id==="SUP PGR 100"?8:16));
+ }
+ const id="SUP PCR 200",L=1800,H=2100,ev="Exemplo sintético, não é evidência real";
+ function base(){
+  const rec=rc3Template(id,L,H),slots=rc3Slots(id),rows=slots.filter(x=>!x.edge).map((s,i)=>({...sample("X"+i),maker:"ALCOA",profile:"SU-049",position:s.label,section:"Exemplo sintético",length:1000}));
+  let n=0;rec.slots=rec.slots.map((x,i)=>({...x,kind:slots[i].edge?"integrada":"peca",pieceIds:slots[i].edge?[]:[rows[n++].id],evidence:ev}));
+  rec.pieces=rows.map(p=>({id:p.id,cutLength:p.length,cutEvidence:ev,sectionEvidence:ev,fitEvidence:ev,machiningStatus:"nenhuma",machiningEvidence:ev,operations:[]}));
+  rec.review={assembly:ev,scope:ev,responsible:ev};
+  const c=integratedDemo(id).compat;c.profiles=c.profiles.map(x=>x.code==="SU-049"?{...x,applicable:true,actualMaker:"ALCOA",actualCode:x.code,lot:ev,sectionEvidence:ev,fitEvidence:ev}:{...x,applicable:false,exclusionEvidence:ev});
+  return {rec,rows,c};
+ }
+ const run=f=>{const d=base();f(d);return rc3Audit(id,L,H,d.rec,d.rows,d.c);};
+ t("RC3 ficha sintética consistente sem liberação",()=>{const r=run(()=>{});return r.complete&&!r.release});
+ t("RC3 ficha vazia bloqueada",()=>{const d=base();return !rc3Audit(id,L,H,rc3Template(id,L,H),d.rows,d.c).complete});
+ t("RC3 posição ausente",()=>!run(d=>d.rec.slots.pop()).complete);
+ t("RC3 marco não pode ser omitido",()=>!run(d=>{d.rec.slots[0].kind="integrada";d.rec.slots[0].pieceIds=[]}).complete);
+ t("RC3 peça repetida",()=>!run(d=>d.rec.slots[1].pieceIds=d.rec.slots[0].pieceIds).complete);
+ t("RC3 peça sem posição",()=>!run(d=>{d.rows.push({...d.rows[0],id:"EXTRA"})}).complete);
+ t("RC3 posição duplicada",()=>reject(()=>run(d=>d.rec.slots[1].id=d.rec.slots[0].id)));
+ t("RC3 perfil externo",()=>!run(d=>d.rows[0].profile="OUTRO").complete);
+ t("RC3 comprimento divergente",()=>!run(d=>d.rec.pieces[0].cutLength++).complete);
+ t("RC3 documento de peça ausente",()=>!run(d=>d.rec.pieces.pop()).complete);
+ t("RC3 referência física ausente",()=>!run(d=>d.rec.pieces[0].fitEvidence="").complete);
+ t("RC3 usinagem não declarada",()=>!run(d=>d.rec.pieces[0].machiningStatus="").complete);
+ t("RC3 usinagem sem operação vinculada",()=>!run(d=>d.rows[0].machining=[{type:"furo",offset:20,face:"A",detail:"Exemplo",drawing:"DEMO"}]).complete);
+ t("RC3 operação correspondente",()=>run(d=>{const m={type:"furo",offset:20,face:"A",detail:"Exemplo",drawing:"DEMO"};d.rows[0].machining=[m];Object.assign(d.rec.pieces[0],{machiningStatus:"executar",operations:[{...m,index:0,reference:"112-F",evidence:ev}]})}).complete);
+ t("RC3 referência de usinagem incompatível",()=>!run(d=>{const m={type:"furo",offset:20,face:"A",detail:"Exemplo",drawing:"DEMO"};d.rows[0].machining=[m];Object.assign(d.rec.pieces[0],{machiningStatus:"executar",operations:[{...m,index:0,reference:"111-D",evidence:ev}]})}).complete);
+ t("RC3 catálogo p.112 SU-049",()=>rc3Machining("SU-049").some(x=>x.page===112));
+ t("RC3 catálogo p.111 SU-228",()=>rc3Machining("SU-228").some(x=>x.page===111));
+ t("RC3 não presume usinagem para perfil não citado",()=>rc3Machining("SU-110").length===0);
+ t("RC3 matriz física pendente",()=>!run(d=>d.c=null).complete);
+ t("RC3 vidro 10 mm fora da faixa sintética",()=>!run(d=>d.c.leaves[0].thickness=10).complete);
+ t("RC3 revisão ausente",()=>!run(d=>d.rec.review.responsible="").complete);
+ t("RC3 dimensão alterada",()=>reject(()=>run(d=>d.rec.H++)));
+ t("RC3 sem alteração de entradas",()=>{const d=base(),s=JSON.stringify(d);rc3Audit(id,L,H,d.rec,d.rows,d.c);return JSON.stringify(d)===s});
+ return out;
+}
+function rc4Refs(id){
+ const m=supModel(id),slide=id.includes("PCR");
+ return {variant:id,edition:"GMPE 009 AGO 04",page:m.page,pdf:m.pdf,profiles:m.profiles.slice(),movement:slide?"ROL-439":"DOB-840",
+ pairs:slide?[{id:"J1",a:"SU-047",b:"SU-049",cut:"05"},{id:"J2",a:"SU-228",b:"ROL-439",cut:"01"}]:[{id:"J1",a:"SU-111",b:"DOB-840",cut:"05"}],
+ hardwareDimensions:slide?[]:[{code:"DOB-840",page:96,label:"altura indicada",nominal:111},{code:"DOB-840",page:96,label:"largura indicada",nominal:43.7}],release:false};
+}
+function rc4Template(id,L,H){
+ const r=rc4Refs(id);rc2Nominal(id,L,H);
+ return {variant:id,edition:r.edition,page:r.page,L,H,
+ profiles:r.profiles.map(code=>({code,applicable:null,actualMaker:"",actualCode:"",lot:"",evidence:"",measurements:[]})),
+ pairs:r.pairs.map(x=>({id:x.id,fit:false,evidence:"",prototype:""})),
+ leaves:Array.from({length:id==="SUP PGR 100"?1:2},(_,i)=>({id:"F"+(i+1),panels:[],otherMassKg:null,measuredTotalKg:null,glassApproval:"",beadCode:"",sealCode:"",fitEvidence:"",hardwareCode:r.movement,hardwareMaker:"",hardwareLot:"",quantity:null,capacityKg:null,capacityEvidence:"",mountEvidence:"",weighEvidence:""}))};
+}
+function rc4Audit(id,L,H,record,rows,physical){
+ const ref=rc4Refs(id),template=rc4Template(id,L,H),pieces=mapPieces(rows),issues=[],result=[],summaries=[];
+ const has=x=>typeof x==="string"&&x.trim().length>=5&&x.length<=2000,codeOk=x=>typeof x==="string"&&x.trim().length>=1&&x.length<=100;
+ const pos=x=>typeof x==="number"&&Number.isFinite(x)&&x>0,nn=x=>typeof x==="number"&&Number.isFinite(x)&&x>=0;
+ const bad=(label,msg)=>issues.push(label+": "+msg);
+ if(!record||record.variant!==id||record.edition!==ref.edition||record.page!==ref.page||record.L!==L||record.H!==H)throw Error("Ficha vinculada a outra variante, edição, página ou dimensão");
+ function index(list,allowed,key){
+  if(!Array.isArray(list)||list.length>allowed.length)throw Error("Lista inválida: "+key);
+  const m=new Map();for(const x of list){if(!x||!allowed.includes(x[key])||m.has(x[key]))throw Error("Identidade desconhecida ou repetida: "+key);m.set(x[key],x);}return m;
+ }
+ const pm=index(record.profiles,ref.profiles,"code"),jm=index(record.pairs,ref.pairs.map(x=>x.id),"id"),lm=index(record.leaves,template.leaves.map(x=>x.id),"id");
+ let compat=false;try{compat=compatReport(id,physical,rows).complete;}catch(e){}
+ if(!compat)bad("Matriz RC2","pendente ou incoerente");
+ for(const code of ref.profiles){
+  const p=pm.get(code),c=physical?.profiles?.find(x=>x.code===code),before=issues.length;
+  if(!p||!c||typeof p.applicable!=="boolean"||p.applicable!==c.applicable)bad(code,"aplicabilidade divergente ou ausente");
+  else if(!p.applicable){if(!has(p.evidence))bad(code,"exclusão sem evidência");}
+  else{
+   if(p.actualCode!==c.actualCode||p.actualMaker!==c.actualMaker||p.lot!==c.lot||!has(p.evidence))bad(code,"identidade/lote ou documentação divergente");
+   if(![...pieces.values()].some(x=>x.profile===p.actualCode&&x.maker===p.actualMaker))bad(code,"sem peça correspondente");
+   if(!Array.isArray(p.measurements)||p.measurements.length<2||p.measurements.length>30)bad(code,"medir pelo menos duas cotas distintas da seção");
+   else{const names=new Set();for(const m of p.measurements){
+    if(!m||!has(m.label)||names.has(m.label)||!pos(m.nominal)||!pos(m.measured)||!nn(m.tolerance)||!has(m.source)||!has(m.toleranceSource)||!has(m.instrument)){bad(code,"medição, origem ou tolerância inválida/ausente");continue;}
+    names.add(m.label);if(Math.abs(m.measured-m.nominal)>m.tolerance+1e-9)bad(code,m.label+" fora da tolerância documentada");
+   }}
+  }
+  result.push({label:code,ok:before===issues.length});
+ }
+ for(const j of ref.pairs){
+  const x=jm.get(j.id),before=issues.length;
+  if(!x||x.fit!==true||!has(x.evidence)||!has(x.prototype))bad(j.id,"encaixe/protótipo pendente");
+  if(pm.get(j.a)?.applicable!==true)bad(j.id,j.a+" não confirmado");
+  const b=pm.get(j.b)||physical?.components?.find(x=>x.code===j.b);if(b?.applicable!==true)bad(j.id,j.b+" não confirmado");
+  result.push({label:j.a+" / "+j.b+" (corte "+j.cut+")",ok:before===issues.length});
+ }
+ for(const f of template.leaves){
+  const x=lm.get(f.id),c=physical?.leaves?.find(y=>y.id===f.id),before=issues.length;
+  if(!x||!c){bad(f.id,"folha ausente");continue;}
+  let glassMass=0,valid=true;
+  if(!Array.isArray(x.panels)||!x.panels.length||x.panels.length>20){bad(f.id,"painéis ausentes");valid=false;}
+  else for(const p of x.panels){
+   if(!p||!pos(p.width)||!pos(p.height)||p.width>L||p.height>H||!pos(p.thickness)||p.thickness!==c.thickness||!has(p.dimensionEvidence)){bad(f.id,"painel ou espessura divergente");valid=false;continue;}
+   glassMass+=p.width*p.height/1e6*p.thickness*2.5;
+  }
+  if(!has(x.glassApproval)||!has(x.fitEvidence)||!codeOk(x.beadCode)||!codeOk(x.sealCode)||x.beadCode!==c.beadCode||x.sealCode!==c.sealCode)bad(f.id,"aprovação vidro/baguete/vedação divergente ou ausente");
+  const hardware=physical?.components?.find(y=>y.code===ref.movement);
+  if(!hardware||hardware.applicable!==true||x.hardwareCode!==hardware.actualCode||x.hardwareMaker!==hardware.actualMaker||x.hardwareLot!==hardware.lot||!Number.isSafeInteger(x.quantity)||x.quantity<1||!has(x.mountEvidence)||!has(x.capacityEvidence))bad(f.id,"ferragem, quantidade, montagem ou capacidade sem comprovação");
+  const estimated=valid&&nn(x.otherMassKg)?glassMass+x.otherMassKg:null;
+  if(estimated===null||!pos(x.measuredTotalKg)||!has(x.weighEvidence)||!pos(x.capacityKg)||x.capacityKg!==c.systemCapacityKg||x.measuredTotalKg!==c.totalMassKg)bad(f.id,"massa total medida/capacidade do conjunto ausente ou divergente");
+  else if(Math.max(estimated,x.measuredTotalKg)>x.capacityKg+1e-9)bad(f.id,"massa supera capacidade documentada do conjunto; não multiplicar capacidade unitária");
+  if(estimated!==null&&pos(x.measuredTotalKg)&&x.measuredTotalKg+1e-9<glassMass)bad(f.id,"massa medida inferior à estimativa do vidro");
+  summaries.push({id:f.id,glassKg:valid?Math.round(glassMass*1000)/1000:null,estimatedKg:estimated===null?null:Math.round(estimated*1000)/1000,capacityKg:x.capacityKg,ok:issues.length===before});
+ }
+ return {results:result,leaves:summaries,issues,complete:issues.length===0,release:false};
+}
+function rc4Fixture(){
+ const id="SUP PCR 200",L=1800,H=2100,e="Exemplo sintético; não usar para fabricação",ref=rc4Refs(id),p=rc4Template(id,L,H),c=integratedDemo(id).compat,needed=new Set(["SU-047","SU-049","SU-228"]);
+ const rows=[...needed].map((code,i)=>({...sample("R"+i),maker:"ALCOA",profile:code}));
+ c.profiles=c.profiles.map(x=>needed.has(x.code)?{...x,applicable:true,actualMaker:"ALCOA",actualCode:x.code,lot:e,sectionEvidence:e,fitEvidence:e}:{...x,applicable:false,exclusionEvidence:e});
+ p.profiles=p.profiles.map(x=>needed.has(x.code)?{...x,applicable:true,actualMaker:"ALCOA",actualCode:x.code,lot:e,evidence:e,measurements:[{label:"Largura seção",nominal:25,measured:25,tolerance:.1,source:e,toleranceSource:e,instrument:e},{label:"Altura seção",nominal:40,measured:40,tolerance:.1,source:e,toleranceSource:e,instrument:e}]}:{...x,applicable:false,evidence:e});
+ p.pairs=p.pairs.map(x=>({...x,fit:true,evidence:e,prototype:e}));
+ c.leaves=c.leaves.map(x=>({...x,thickness:10,minApproved:10,maxApproved:10,totalMassKg:35,systemCapacityKg:40,beadCode:"DEMO-B",sealCode:"DEMO-S"}));
+ const h=c.components.find(x=>x.code===ref.movement);
+ p.leaves=p.leaves.map((x,i)=>({...x,panels:[{width:800,height:1000,thickness:10,dimensionEvidence:e}],otherMassKg:10,measuredTotalKg:35,glassApproval:e,beadCode:c.leaves[i].beadCode,sealCode:c.leaves[i].sealCode,fitEvidence:e,hardwareCode:h.actualCode,hardwareMaker:h.actualMaker,hardwareLot:h.lot,quantity:2,capacityKg:40,capacityEvidence:e,mountEvidence:e,weighEvidence:e}));
+ return {id,L,H,p,c,rows};
+}
+function rc4SelfTest(){
+ const out=[],t=(name,f)=>{try{out.push({name,ok:!!f()})}catch(e){out.push({name,ok:false,error:e.message})}},reject=f=>{try{f();return false}catch{return true}};
+ const run=f=>{const d=rc4Fixture();f(d);return rc4Audit(d.id,d.L,d.H,d.p,d.rows,d.c);};
+ for(const k of ["SUP PCR 200","SUP PCR 200A","SUP PGR 100","SUP PGR 200"]){
+  t("RC4 referência "+k,()=>rc4Refs(k).page===supModel(k).page&&rc4Refs(k).pairs.length===(k.includes("PCR")?2:1));
+  t("RC4 movimento "+k,()=>rc4Refs(k).movement===(k.includes("PCR")?"ROL-439":"DOB-840"));
+ }
+ t("RC4 DOB-840 dimensões p96",()=>rc4Refs("SUP PGR 100").hardwareDimensions.map(x=>x.nominal).join(",")==="111,43.7");
+ t("RC4 exemplo sintético consistente não libera",()=>{const r=run(()=>{});if(!r.complete)throw Error(r.issues.join("; "));return !r.release&&r.leaves[0].glassKg===20&&r.leaves[0].estimatedKg===30;});
+ t("RC4 ficha vazia pendente",()=>{const d=rc4Fixture();return !rc4Audit(d.id,d.L,d.H,rc4Template(d.id,d.L,d.H),d.rows,d.c).complete});
+ t("RC4 seção fora da tolerância",()=>!run(d=>d.p.profiles.find(x=>x.applicable).measurements[0].measured=26).complete);
+ t("RC4 tolerância sem origem",()=>!run(d=>d.p.profiles.find(x=>x.applicable).measurements[0].toleranceSource="").complete);
+ t("RC4 medida duplicada",()=>!run(d=>{const m=d.p.profiles.find(x=>x.applicable).measurements;m[1].label=m[0].label}).complete);
+ t("RC4 seção sem duas medidas",()=>!run(d=>d.p.profiles.find(x=>x.applicable).measurements.pop()).complete);
+ t("RC4 lote divergente",()=>!run(d=>d.p.profiles.find(x=>x.applicable).lot="OUTRO").complete);
+ t("RC4 encaixe não testado",()=>!run(d=>d.p.pairs[0].fit=false).complete);
+ t("RC4 protótipo ausente",()=>!run(d=>d.p.pairs[0].prototype="").complete);
+ t("RC4 vidro 10 mm sem comprovação",()=>!run(d=>d.p.leaves[0].glassApproval="").complete);
+ t("RC4 espessura divergente",()=>!run(d=>d.p.leaves[0].panels[0].thickness=8).complete);
+ t("RC4 baguete divergente",()=>!run(d=>d.p.leaves[0].beadCode="OUTRO").complete);
+ t("RC4 capacidade não comprovada",()=>!run(d=>d.p.leaves[0].capacityEvidence="").complete);
+ t("RC4 capacidade unitária não multiplicada",()=>!run(d=>{d.p.leaves[0].quantity=4;d.p.leaves[0].capacityKg=20;d.c.leaves[0].systemCapacityKg=20}).complete);
+ t("RC4 massa estimada acima da capacidade",()=>!run(d=>d.p.leaves[0].otherMassKg=30).complete);
+ t("RC4 massa medida abaixo do vidro",()=>!run(d=>{d.p.leaves[0].measuredTotalKg=10;d.c.leaves[0].totalMassKg=10}).complete);
+ t("RC4 ferragem divergente",()=>!run(d=>d.p.leaves[0].hardwareCode="OUTRO").complete);
+ t("RC4 quantidade inválida",()=>!run(d=>d.p.leaves[0].quantity=1.5).complete);
+ t("RC4 dimensão antiga",()=>reject(()=>run(d=>d.p.H++)));
+ t("RC4 perfil duplicado",()=>reject(()=>run(d=>d.p.profiles[1].code=d.p.profiles[0].code)));
+ t("RC4 entradas preservadas",()=>{const d=rc4Fixture(),s=JSON.stringify(d);rc4Audit(d.id,d.L,d.H,d.p,d.rows,d.c);return s===JSON.stringify(d)});
+ return out;
+}
+function rc5Template(id,L,H,physical){
+ const r=rc2Nominal(id,L,H);
+ return {variant:id,edition:r.edition,page:r.page,L,H,project:"",revision:"",supplier:"",reviewer:"",panels:(physical?.leaves||[]).flatMap(f=>(Array.isArray(f.panels)?f.panels:[]).map((p,i)=>({id:f.id+"-V"+(i+1),leaf:f.id,width:p.width,height:p.height,thickness:p.thickness,glassType:"",finish:"",orientation:"",edge:"",drawing:"",dimensionEvidence:"",supplierEvidence:"",shape:"",machiningStatus:"",machiningEvidence:"",holes:[]})))};
+}
+function rc5Glass(id,L,H,record,physical,compat){
+ const ref=rc2Nominal(id,L,H),issues=[],out=[],has=x=>typeof x==="string"&&x.trim().length>=3&&x.length<=2000,pos=x=>typeof x==="number"&&Number.isFinite(x)&&x>0;
+ if(!record||record.variant!==id||record.edition!==ref.edition||record.page!==ref.page||record.L!==L||record.H!==H)throw Error("Pedido vinculado a outra variante, edição, página ou dimensão");
+ for(const k of ["project","revision","supplier","reviewer"])if(!has(record[k]))issues.push("Pedido: "+k+" pendente");
+ if(!Array.isArray(physical?.leaves)||!Array.isArray(record.panels)||record.panels.length>40)throw Error("Painéis ou matriz física ausentes");
+ const expect=new Map(),n=id==="SUP PGR 100"?1:2;
+ for(let i=1;i<=n;i++){
+  const leaf="F"+i,f=physical.leaves.find(x=>x.id===leaf);
+  if(!Array.isArray(f?.panels)||f.panels.length!==2){issues.push(leaf+": conferir duas posições de painel do inventário RC3; variantes especiais fora do escopo");continue;}
+  f.panels.forEach((p,j)=>expect.set(leaf+"-V"+(j+1),{...p,leaf}));
+ }
+ const seen=new Set();
+ for(const p of record.panels){
+  if(!p||!expect.has(p.id)||seen.has(p.id))throw Error("Painel desconhecido ou repetido");seen.add(p.id);
+  const e=expect.get(p.id),c=compat?.leaves?.find(x=>x.id===e.leaf),before=issues.length;
+  if(p.leaf!==e.leaf||p.width!==e.width||p.height!==e.height||p.thickness!==e.thickness||p.thickness!==c?.thickness||p.glassType!==c?.glassType)issues.push(p.id+": identidade, medidas, tipo ou espessura divergem da RC4");
+  if(![p.width,p.height,p.thickness].every(pos)||p.width>L||p.height>H)issues.push(p.id+": dimensão inválida");
+  for(const k of ["glassType","finish","orientation","edge","drawing","dimensionEvidence","supplierEvidence","machiningEvidence"])if(!has(p[k]))issues.push(p.id+": "+k+" pendente");
+  if(p.shape!=="retangular")issues.push(p.id+": formato especial fora do escopo; revisão externa obrigatória");
+  if(!Array.isArray(p.holes)||p.holes.length>50){issues.push(p.id+": lista de furos inválida");continue;}
+  if(p.machiningStatus!==(p.holes.length?"furos":"nenhuma"))issues.push(p.id+": declaração de usinagem incompatível; recortes não homologados");
+  const valid=[],ids=new Set();
+  for(const h of p.holes){
+   if(!h||!has(h.id)||ids.has(h.id)||![h.x,h.y,h.diameter].every(pos)||!has(h.evidence)){issues.push(p.id+": furo inválido, repetido ou sem evidência");continue;}
+   ids.add(h.id);const r=h.diameter/2;
+   if(h.x-r<=0||h.y-r<=0||h.x+r>=p.width||h.y+r>=p.height)issues.push(p.id+"/"+h.id+": furo toca ou ultrapassa borda");
+   for(const a of valid)if(Math.hypot(h.x-a.x,h.y-a.y)<=(h.diameter+a.diameter)/2)issues.push(p.id+"/"+h.id+": furos sobrepostos ou tangentes");
+   valid.push(h);
+  }
+  out.push({id:p.id,width:p.width,height:p.height,thickness:p.thickness,holes:valid.length,ok:issues.length===before});
+ }
+ for(const k of expect.keys())if(!seen.has(k))issues.push(k+": painel ausente");
+ return {panels:out,issues,complete:issues.length===0&&expect.size===n*2,release:false};
+}
+function rc5GlassDrawing(p){
+ if(!p||p.shape!=="retangular"||![p.width,p.height,p.thickness].every(x=>typeof x==="number"&&Number.isFinite(x)&&x>0)||!Array.isArray(p.holes)||p.holes.length>50)throw Error("Painel inválido para visualização");
+ const scale=Math.min(410/p.width,270/p.height),w=p.width*scale,h=p.height*scale,x=70,y=52;
+ let s='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="#e3f2f5" stroke="#486578"/>';
+ s+=svgText(x+w/2,40,p.width+" mm")+svgText(35,y+h/2,p.height+" mm",10);
+ for(const f of p.holes){
+  if(![f.x,f.y,f.diameter].every(v=>Number.isFinite(v)&&v>0)||f.x-f.diameter/2<=0||f.y-f.diameter/2<=0||f.x+f.diameter/2>=p.width||f.y+f.diameter/2>=p.height)throw Error("Furo fora da geometria");
+  const cx=x+f.x*scale,cy=y+h-f.y*scale;
+  s+='<circle cx="'+cx+'" cy="'+cy+'" r="'+f.diameter*scale/2+'" fill="white" stroke="#13758a"/>'+svgText(cx,cy-8,f.id,10);
+ }
+ return {svg:'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 550 385" role="img" aria-label="Vista simbólica do painel" style="width:100%;height:auto;display:block;background:white">'+svgText(275,19,p.id+" · vidro "+p.thickness+" mm",14)+s+svgText(275,350,"Origem: canto inferior esquerdo da vista informada",11)+svgText(275,370,"NÃO FABRICAR — conferir fornecedor e desenho original",11)+'</svg>',details:p.holes.map(f=>f.id+" · X "+f.x+" · Y "+f.y+" · Ø "+f.diameter+" mm"),release:false};
+}
+function rc5Stock(rows,stock,history){
+ const p=planEngineering(rows,stock,{bar:6000,kerf:3.2,min:300},history),changes=[],inventory=new Map(stock.map(s=>[materialKey(s),s]));
+ for(const g of p.groups){
+  const s=inventory.get(materialKey(g)),used=g.bins.filter(b=>b.kind==="sobra").map(b=>b.id);
+  changes.push({maker:g.maker,profile:g.profile,finish:g.finish,section:g.section,available:s?.bars||0,newBars:g.bars,shortage:g.shortage,usedScraps:used,projectedBars:Math.max(0,(s?.bars||0)-g.bars),newScraps:g.bins.filter(b=>b.reusable).map(b=>({origin:b.kind==="sobra"?b.id:"Barra "+b.number,length:b.remaining}))});
+ }
+ return {plan:p,changes,complete:p.total.shortage===0,release:false,write:false};
+}
+function rc5Report(i){
+ const checks=[],add=(name,fn)=>{try{const r=fn();checks.push({name,ok:r.complete===true,detail:r.issues?.join("; ")||r.checks?.filter(x=>!x.ok).map(x=>x.detail).join("; ")||(!r.complete?"Conferência pendente":"Campos consistentes; não autenticados")});return r;}catch(e){checks.push({name,ok:false,detail:e.message});return null;}};
+ const args=[i.variant,i.L,i.H];
+ add("RC1 — integração de peças, catálogo, estoque e vistas",()=>integratedReport(i));
+ add("RC2 — cotas nominais",()=>rc2Audit(...args,i.nominal));
+ add("RC3 — inventário de posições e usinagens",()=>rc3Audit(...args,i.inventory,i.rows,i.compat));
+ add("RC4 — seções, vidro e capacidade",()=>rc4Audit(...args,i.physical,i.rows,i.compat));
+ const stock=add("RC5 — projeção de estoque (sem baixa)",()=>rc5Stock(i.rows,i.stock,i.history));
+ const glass=add("RC5 — pedido para têmpera (rascunho)",()=>rc5Glass(...args,i.glass,i.physical,i.compat));
+ add("RC5 — correspondência e visualização individual",()=>{const m=mapPieces(i.rows),issues=[];for(const p of i.rows)if(!drawPiece(p).svg.includes("<svg"))issues.push(p.id);for(const p of i.glass?.panels||[])if(!rc5GlassDrawing(p).svg.includes("<svg"))issues.push(p.id);return {complete:issues.length===0&&m.size>0&&glass?.complete===true,issues};});
+ return {checks,stock,glass,complete:checks.every(c=>c.ok),release:false,write:false,send:false};
+}
+function rc5Fixture(){
+ const f=rc4Fixture(),id=f.id,L=f.L,H=f.H,e="DEMONSTRAÇÃO SINTÉTICA — NÃO FABRICAR",base=integratedDemo(id),slots=rc3Slots(id),codes=["SU-047","SU-049","SU-228"];
+ const rows=slots.filter(s=>!s.edge).map((s,j)=>({...sample("R"+j),position:s.label,maker:"ALCOA",profile:codes[j%3],section:"Seção fictícia",allowance:0,allowanceReason:e}));
+ const inventory=rc3Template(id,L,H);let j=0;
+ inventory.slots=inventory.slots.map((s,k)=>({...s,kind:slots[k].edge?"integrada":"peca",pieceIds:slots[k].edge?[]:[rows[j++].id],evidence:e}));
+ inventory.pieces=rows.map(p=>({id:p.id,cutLength:p.length,cutEvidence:e,sectionEvidence:e,fitEvidence:e,machiningStatus:"nenhuma",machiningEvidence:e,operations:[]}));
+ inventory.review={assembly:e,scope:e,responsible:e};
+ const nominal=rc2Template(id,L,H),ref=rc2Nominal(id,L,H);
+ nominal.rows=nominal.rows.map((x,k)=>({...x,observed:ref.rows[k].nominal,evidence:e}));
+ f.p.leaves=f.p.leaves.map(x=>({...x,panels:[{width:400,height:1000,thickness:10,dimensionEvidence:e},{width:400,height:1000,thickness:10,dimensionEvidence:e}]}));
+ const glass=rc5Template(id,L,H,f.p);Object.assign(glass,{project:"DEMO",revision:"DEMO",supplier:"DEMO",reviewer:"DEMO"});
+ glass.panels=glass.panels.map(x=>({...x,glassType:"DEMO",finish:"DEMO",orientation:"Vista externa fictícia",edge:"DEMO",drawing:"DEMO",dimensionEvidence:e,supplierEvidence:e,shape:"retangular",machiningStatus:"nenhuma",machiningEvidence:e}));
+ return {...base,rows,expected:JSON.parse(JSON.stringify(rows)),actual:[rows[0]],stock:codes.map(profile=>({maker:"ALCOA",profile,finish:rows[0].finish,section:rows[0].section,bars:3,scraps:[]})),coverage:supModel(id).profiles.map(code=>({code,status:codes.includes(code)?"incluido":"nao_aplicavel",qty:rows.filter(p=>p.profile===code).length,evidence:e})),compat:f.c,nominal,inventory,physical:f.p,glass};
+}
+function rc5SelfTest(){
+ const out=[],t=(name,f)=>{try{out.push({name:"RC5 "+name,ok:!!f()})}catch(e){out.push({name:"RC5 "+name,ok:false,error:e.message})}},run=f=>{const d=rc5Fixture();f(d);return rc5Report(d);};
+ t("integração sintética completa sem liberar",()=>{const r=run(()=>{});if(!r.complete)throw Error(r.checks.filter(x=>!x.ok).map(x=>x.name+": "+x.detail).join(" | "));return !r.release&&!r.write&&!r.send});
+ for(const key of ["nominal","inventory","physical","glass"])t(key+" ausente bloqueia",()=>!run(d=>d[key]=null).complete);
+ t("falta de barras bloqueia",()=>!run(d=>d.stock.forEach(s=>s.bars=0)).complete);
+ t("pedido sem revisão bloqueia",()=>!run(d=>d.glass.revision="").complete);
+ t("painel omitido bloqueia",()=>!run(d=>d.glass.panels.pop()).complete);
+ t("painel duplicado bloqueia",()=>!run(d=>d.glass.panels[1].id=d.glass.panels[0].id).complete);
+ for(const [k,v] of [["thickness",8],["width",401],["glassType","OUTRO"],["shape","recortado"],["supplierEvidence",""]])t(k+" divergente bloqueia",()=>!run(d=>d.glass.panels[0][k]=v).complete);
+ const hole=(d,x=100,y=100,id="H01")=>{const p=d.glass.panels[0];p.machiningStatus="furos";p.holes.push({id,x,y,diameter:20,evidence:"Exemplo sintético"});};
+ t("furo interno sintético consistente",()=>run(d=>hole(d)).complete);
+ t("furo na borda bloqueia",()=>!run(d=>hole(d,10,100)).complete);
+ t("furos sobrepostos bloqueiam",()=>!run(d=>{hole(d);hole(d,105,100,"H02")}).complete);
+ t("furo repetido bloqueia",()=>!run(d=>{hole(d);hole(d,200,100)}).complete);
+ t("desenho com cotas e origem",()=>{const d=rc5Fixture();hole(d);const r=rc5GlassDrawing(d.glass.panels[0]);return r.svg.includes("400 mm")&&r.details[0].includes("Ø 20")&&!r.release});
+ t("texto SVG escapado",()=>{const p=rc5Fixture().glass.panels[0];p.id="<img>";return !rc5GlassDrawing(p).svg.includes("<img>")});
+ t("estoque não alterado",()=>{const d=rc5Fixture(),s=JSON.stringify(d);rc5Report(d);return JSON.stringify(d)===s});
+ t("balanço de material",()=>{const d=rc5Fixture(),p=rc5Stock(d.rows,d.stock,[]).plan.total;return Math.round(p.original*10)===["pieces","allowance","kerf","reusable","waste"].reduce((s,k)=>s+Math.round(p[k]*10),0)});
+ t("histórico não recortado",()=>{const d=rc5Fixture(),p=rc5Stock(d.rows,d.stock,[d.rows[0].id]).plan;return !p.groups.some(g=>g.bins.some(b=>b.pieces.some(x=>x.id===d.rows[0].id)))});
+ t("projeção de estoque sem baixa",()=>{const d=rc5Fixture(),r=rc5Stock(d.rows,d.stock,[]);return r.changes.every(x=>x.projectedBars===x.available-x.newBars)&&!r.write});
+ t("edição dimensional invalida pedido",()=>!run(d=>d.glass.H++).complete);
+ t("duas posições de painel exigidas por folha",()=>!run(d=>d.physical.leaves[0].panels.pop()).complete);
+ return out;
+}
+function rc6Export(i){
+ const r=rc5Report(i);
+ if(!r.complete) return {ok:false,issues:r.checks.filter(x=>!x.ok).map(x=>x.name+": "+x.detail),release:false,send:false,write:false};
+ const clean=x=>String(x??"").replace(/[\u0000-\u001f\u007f\u202a-\u202e\u2066-\u2069]/g," ").trim();
+ const warning="RASCUNHO DE CONFERÊNCIA — NÃO FABRICAR / NÃO TEMPERAR";
+ const title="CPVIDROS V5.4 RC6";
+ const g=i.glass;
+ const meta=[["Projeto",clean(g.project)],["Revisão",clean(g.revision)],["Fornecedor",clean(g.supplier)],["Responsável informado",clean(g.reviewer)],["Modelo",clean(i.variant)],["Vão de referência",i.L+" × "+i.H+" mm"],["Catálogo","Alcoa "+g.edition+" · p. "+g.page]];
+ const cuts=r.stock.plan.groups.flatMap(a=>a.bins.flatMap(b=>b.pieces.map(p=>({id:clean(p.id),profile:clean(a.profile),maker:clean(a.maker),section:clean(a.section),finish:clean(a.finish),position:clean(p.position),length:p.length,allowance:p.allowance,datum:clean(p.datum),orientation:clean(p.orientation),ends:p.ends.map(e=>({angle:e.angle,face:clean(e.face)})),machining:p.machining.map(m=>({type:clean(m.type),offset:m.offset,face:clean(m.face),detail:clean(m.detail),drawing:clean(m.drawing)})),origin:b.kind==="sobra"?"Sobra "+clean(b.id):"Barra "+b.number}))));
+ const stock=r.stock.changes.map(x=>({profile:clean(x.profile),maker:clean(x.maker),section:clean(x.section),finish:clean(x.finish),available:x.available,newBars:x.newBars,shortage:x.shortage,projectedBars:x.projectedBars,usedScraps:x.usedScraps.map(clean),newScraps:x.newScraps.map(s=>({origin:clean(s.origin),length:s.length}))}));
+ const glass=g.panels.map(p=>({id:clean(p.id),leaf:clean(p.leaf),width:p.width,height:p.height,thickness:p.thickness,glassType:clean(p.glassType),finish:clean(p.finish),orientation:clean(p.orientation),edge:clean(p.edge),drawing:clean(p.drawing),shape:p.shape,holes:p.holes.map(h=>({id:clean(h.id),x:h.x,y:h.y,diameter:h.diameter}))}));
+ const message=[warning,title+" · consulta ao fornecedor, não é pedido de produção",...meta.map(([k,v])=>k+": "+v),"Vidros — medidas informadas em mm; origem X/Y no canto inferior esquerdo da vista indicada.",...glass.flatMap(p=>[p.id+" ("+p.leaf+"): "+p.width+" × "+p.height+" × "+p.thickness+" mm | "+p.glassType+" | "+p.finish,"Vista: "+p.orientation+" | Borda: "+p.edge+" | Desenho: "+p.drawing,...(p.holes.length?p.holes.map(h=>h.id+": X "+h.x+" / Y "+h.y+" / Ø "+h.diameter+" mm"):["Sem furos informados"])]),"Solicito somente conferência de medidas, tolerâncias, distâncias mínimas, vidro e usinagens. Não iniciar fabricação nem têmpera.",warning].join("\n");
+ return {ok:true,title,warning,meta,cuts,stock,glass,history:i.history.map(clean),checks:r.checks.map(x=>({name:x.name,ok:x.ok})),total:r.stock.plan.total,message,release:false,send:false,write:false};
+}
+function rc6SelfTest(){
+ const out=[],t=(name,f)=>{try{out.push({name:"RC6 "+name,ok:!!f()})}catch(e){out.push({name:"RC6 "+name,ok:false,error:e.message})}},run=f=>{const d=rc5Fixture();f(d);return rc6Export(d);};
+ t("dossiê completo gera rascunho",()=>{const r=run(()=>{});return r.ok&&!r.release&&!r.send&&!r.write});
+ t("aviso em ambas as extremidades",()=>{const r=run(()=>{});return r.message.startsWith(r.warning)&&r.message.endsWith(r.warning)});
+ t("quatro painéis no rascunho",()=>{const r=run(()=>{});return r.glass.length===4&&r.glass.every(p=>r.message.includes(p.id+" ("))});
+ t("medidas e espessura",()=>run(()=>{}).message.includes("400 × 1000 × 10 mm"));
+ t("cotas dos furos",()=>run(d=>{d.glass.panels[0].machiningStatus="furos";d.glass.panels[0].holes=[{id:"H01",x:100,y:120,diameter:20,evidence:"Teste sintético"}]}).message.includes("X 100 / Y 120 / Ø 20 mm"));
+ t("fornecedor ausente impede exportação",()=>!run(d=>d.glass.supplier="").ok);
+ t("vidro ausente impede exportação",()=>!run(d=>d.glass.panels.pop()).ok);
+ t("cota antiga impede exportação",()=>!run(d=>d.nominal.H++).ok);
+ t("falta de estoque impede exportação",()=>!run(d=>d.stock.forEach(s=>s.bars=0)).ok);
+ t("dossiê físico ausente impede exportação",()=>!run(d=>d.physical=null).ok);
+ t("nenhum texto de envio em falha",()=>run(d=>d.glass.revision="").message===undefined);
+ t("todas peças pendentes no relatório",()=>{const d=rc5Fixture(),r=rc6Export(d);return r.cuts.length===d.rows.length&&new Set(r.cuts.map(p=>p.id)).size===d.rows.length});
+ t("histórico excluído do corte",()=>{const d=rc5Fixture();d.history=[d.rows[1].id];const r=rc6Export(d);return r.ok&&!r.cuts.some(p=>p.id===d.history[0])&&r.history[0]===d.history[0]});
+ t("perfil e referência axial presentes",()=>{const r=run(()=>{});return r.cuts.every(p=>p.profile&&p.datum&&p.ends.length===2)});
+ t("projeção sem baixa",()=>{const d=rc5Fixture(),s=JSON.stringify(d);const r=rc6Export(d);return r.ok&&!r.write&&s===JSON.stringify(d)});
+ t("remove controles de quebra de campo",()=>{const r=run(d=>d.glass.project="DEMO\nSEGUNDA");return r.ok&&r.meta[0][1]==="DEMO SEGUNDA"});
+ t("sem link ou envio automático",()=>{const r=run(()=>{});return !r.message.includes("wa.me")&&!r.send});
+ return out;
+}
+const el=id=>document.getElementById(id);
+el("test").onclick=()=>{const r=selfTest().concat(planSelfTest(),supSelfTest(),drawSelfTest(),compatSelfTest(),integratedSelfTest(),rc2SelfTest(),rc3SelfTest(),rc4SelfTest(),rc5SelfTest(),rc6SelfTest());el("results").replaceChildren();for(const x of r){const li=document.createElement("li");li.className=x.ok?"ok":"bad";li.textContent=(x.ok?"Aprovado: ":"Falhou: ")+x.name+(x.error?" — "+x.error:"");el("results").appendChild(li);}el("summary").textContent=r.filter(x=>x.ok).length+"/"+r.length+" aprovados — "+new Date().toLocaleString("pt-BR");};
+el("demo").onclick=()=>{el("expected").value=JSON.stringify([sample(),sample("P02",45)],null,2);el("actual").value=JSON.stringify([sample("P02",45)],null,2);el("history").value="[]";el("out").textContent="";};
+el("compare").onclick=()=>{try{const r=inspect(JSON.parse(el("expected").value),JSON.parse(el("actual").value),JSON.parse(el("history").value));el("out").textContent=(r.ok?"Correspondência digital aprovada":"Lote bloqueado")+"\n"+r.errors.join("\n")+"\nSaldo: "+r.remaining.join(", ")+"\nFABRICAÇÃO NÃO LIBERADA — conferir fisicamente.";}catch(e){el("out").textContent="Lote bloqueado: "+e.message;}};
+el("plan-demo").onclick=()=>{const d=engineeringDemo();el("plan-rows").value=JSON.stringify(d.rows,null,2);el("plan-stock").value=JSON.stringify(d.stock,null,2);el("plan-out").textContent="";};el("plan-run").onclick=()=>{try{const r=planEngineering(JSON.parse(el("plan-rows").value),JSON.parse(el("plan-stock").value),{bar:6000,kerf:3.2,min:300},JSON.parse(el("history").value));const t=r.total,lines=["ESTIMATIVA — FABRICAÇÃO NÃO LIBERADA","Barras novas: "+t.bars+" | Faltam: "+t.shortage+" | Sobras usadas: "+t.scraps,"Peças: "+t.pieces+" mm | Reserva axial: "+t.allowance+" mm | Disco: "+t.kerf+" mm","Sobra útil: "+t.reusable+" mm | Descarte: "+t.waste+" mm"];for(const g of r.groups){lines.push("",g.maker+" / "+g.profile+" / "+g.finish+" / "+g.section);for(const b of g.bins){lines.push((b.kind==="sobra"?"Sobra "+b.id:"Barra "+b.number)+" · "+b.original+" mm · saldo "+b.remaining+" mm");for(const p of b.pieces)lines.push("  "+p.id+" — "+p.position+" — "+p.length+" mm + reserva "+p.allowance+" mm; "+p.ends.map(e=>e.angle+"° "+e.face).join(" / ")+"; "+p.datum+"; "+p.orientation+"; reserva: "+p.reason+"; usinagem: "+JSON.stringify(p.machining));}}el("plan-out").textContent=lines.join("\n");}catch(e){el("plan-out").textContent="Plano bloqueado: "+e.message;}};el("plan-demo").onclick();
+el("sup-calc").onclick=()=>{try{const r=supReference(el("sup-model").value,Number(el("sup-l").value),Number(el("sup-h").value));el("sup-out").textContent=["Página impressa "+r.page,r.url,...r.dims.map(d=>d.section+" | "+d.label+" | "+d.formula+" = "+d.value+" mm"),"Perfis observados: "+r.profiles.join(", "),"REFERÊNCIA — NÃO FABRICAR"].join("\n");}catch(e){el("sup-out").textContent=e.message;}};
+el("sup-template").onclick=()=>{try{const m=supModel(el("sup-model").value);el("sup-cover").value=JSON.stringify(m.profiles.map(code=>({code,status:"",qty:0,evidence:""})),null,2);el("sup-evidence").value=JSON.stringify(Object.fromEntries(["marco","folhas","travessas","baguetes","vidros","ferragens","vedacao","usinagens","referencial","faixaDimensional","compatibilidadeFisica","prototipo","responsavel"].map(k=>[k,""])),null,2);el("sup-status").textContent="Checklist pendente — não liberado.";}catch(e){el("sup-status").textContent=e.message;}};
+el("sup-check").onclick=()=>{try{const r=supChecklist(el("sup-model").value,JSON.parse(el("plan-rows").value),JSON.parse(el("sup-cover").value),JSON.parse(el("sup-evidence").value));el("sup-status").textContent=[r.complete?"Campos documentais preenchidos (sem validação física)":"Pendências documentais",...r.missing,"FABRICAÇÃO NÃO LIBERADA"].join("\n");}catch(e){el("sup-status").textContent="Conferência bloqueada: "+e.message;}};
+el("sup-model").onchange=()=>{el("sup-out").textContent="";el("sup-template").onclick();};el("sup-template").onclick();
+
+
+el("draw-run").onclick=()=>{el("draw-out").innerHTML="";try{const d=drawDoor(el("sup-model").value,Number(el("sup-l").value),Number(el("sup-h").value),el("draw-mode").value,Number(el("draw-angle").value),el("draw-finish").value);el("draw-out").innerHTML=d.svg;el("draw-notes").textContent=["Referência Alcoa: p. "+d.ref.page,d.ref.url,"Perfis observados (sem associação à geometria): "+d.ref.profiles.join(", "),...d.ref.dims.map(x=>x.section+" · "+x.label+" = "+x.value+" mm"),"Sem liberação de fabricação."].join("\n");}catch(e){el("draw-notes").textContent="Vista bloqueada: "+e.message;}};
+for(const id of ["draw-mode","draw-angle","draw-finish"])el(id).onchange=()=>el("draw-run").onclick();
+el("draw-pieces").onclick=()=>{el("piece-out").innerHTML="";el("draw-id").replaceChildren();try{const p=mapPieces(JSON.parse(el("plan-rows").value));for(const [id,x] of p){const op=document.createElement("option");op.value=id;op.textContent=id+" — "+x.profile;el("draw-id").appendChild(op);}el("piece-notes").textContent="Selecione uma peça.";}catch(e){el("piece-notes").textContent="Lista bloqueada: "+e.message;}};
+el("draw-piece").onclick=()=>{el("piece-out").innerHTML="";try{const rows=JSON.parse(el("plan-rows").value);mapPieces(rows);const d=drawPiece(rows.find(x=>x.id===el("draw-id").value));el("piece-out").innerHTML=d.svg;el("piece-notes").textContent=d.details.concat("NÃO FABRICAR").join("\n");}catch(e){el("piece-notes").textContent="Desenho bloqueado: "+e.message;}};
+for(const id of ["sup-model","sup-l","sup-h"]){const old=el(id).onchange;el(id).onchange=()=>{if(old)old();el("draw-out").innerHTML="";el("draw-notes").textContent="Dimensões ou variante alteradas: atualize a vista.";};}
+el("plan-rows").oninput=()=>{el("piece-out").innerHTML="";el("draw-id").replaceChildren();el("piece-notes").textContent="Ficha alterada: atualize a lista.";};
+
+
+el("compat-template").onclick=()=>{try{el("compat-data").value=JSON.stringify(compatTemplate(el("sup-model").value),null,2);el("compat-out").textContent="Matriz vazia — compatibilidade física pendente.";}catch(e){el("compat-out").textContent=e.message;}};
+el("compat-check").onclick=()=>{try{const r=compatReport(el("sup-model").value,JSON.parse(el("compat-data").value),JSON.parse(el("plan-rows").value));el("compat-out").textContent=[r.complete?"Campos documentais consistentes — evidências ainda exigem inspeção humana":"Pendências: "+r.issues.length,...r.issues,"FABRICAÇÃO NÃO LIBERADA"].join("\n");}catch(e){el("compat-out").textContent="Matriz bloqueada: "+e.message;}};
+for(const id of ["sup-model","plan-rows","compat-data"]){const event=id==="sup-model"?"onchange":"oninput",old=el(id)[event];el(id)[event]=()=>{if(old)old();el("compat-out").textContent="Dados alterados — execute nova conferência.";};}
+el("compat-template").onclick();
+
+el("print").onclick=()=>window.print();el("demo").onclick();
+
+const intFields=["sup-model","sup-l","sup-h","expected","actual","history","plan-rows","plan-stock","sup-cover","sup-evidence","compat-data"];
+function intInvalidate(){el("int-out").textContent="Dados alterados — relatório integrado invalidado. Execute novamente.";}
+el("int-demo").onclick=()=>{try{const d=integratedDemo(el("sup-model").value);el("sup-l").value=d.L;el("sup-h").value=d.H;for(const [id,k] of [["expected","expected"],["actual","actual"],["history","history"],["plan-rows","rows"],["plan-stock","stock"],["sup-cover","coverage"],["sup-evidence","evidence"],["compat-data","compat"]])el(id).value=JSON.stringify(d[k],null,2);for(const id of ["out","plan-out","sup-out","sup-status","compat-out","draw-notes","piece-notes"])el(id).textContent="Exemplo carregado — recalcule.";for(const id of ["draw-out","piece-out"])el(id).innerHTML="";el("draw-id").replaceChildren();intInvalidate();}catch(e){el("int-out").textContent=e.message;}};
+el("int-run").onclick=()=>{try{const read=id=>JSON.parse(el(id).value);const r=integratedReport({variant:el("sup-model").value,L:Number(el("sup-l").value),H:Number(el("sup-h").value),expected:read("expected"),actual:read("actual"),history:read("history"),rows:read("plan-rows"),stock:read("plan-stock"),coverage:read("sup-cover"),evidence:read("sup-evidence"),compat:read("compat-data")});el("int-out").textContent=[r.checks.filter(x=>x.ok).length+"/"+r.checks.length+" verificações digitais consistentes",...r.checks.map(x=>(x.ok?"OK — ":"PENDENTE — ")+x.name+": "+x.detail),"FABRICAÇÃO NÃO LIBERADA — evidência física e revisão humana obrigatórias"].join("\n");}catch(e){el("int-out").textContent="Conferência bloqueada: "+e.message+" — NÃO FABRICAR";}};
+for(const id of intFields){for(const event of ["oninput","onchange"]){const old=el(id)[event];el(id)[event]=()=>{if(old)old();intInvalidate();};}}
+for(const id of ["demo","plan-demo","sup-template","compat-template"]){const old=el(id).onclick;el(id).onclick=()=>{old();intInvalidate();};}
+
+
+
+const candidateTabs=["inicio","identidade","corte","catalogo","desenhos","compatibilidade","conferencia","testes"];
+function candidateOpen(id){if(!candidateTabs.includes(id))throw Error("Módulo inválido");for(const key of candidateTabs){el(key).hidden=key!==id;if(key!=="testes")el("nav-"+key).setAttribute("aria-pressed",String(key===id));}}
+for(const id of candidateTabs.filter(x=>x!=="testes"))el("nav-"+id).onclick=()=>candidateOpen(id);
+el("open-tests").onclick=()=>candidateOpen("testes");
+el("legacy-print").onclick=()=>window.print();
+function candidateClear(){for(const id of ["out","plan-out","sup-out","sup-status","compat-out","draw-notes","piece-notes"])el(id).textContent="Dados modificados — recalcule.";for(const id of ["draw-out","piece-out"])el(id).innerHTML="";el("draw-id").replaceChildren();intInvalidate();}
+for(const id of intFields){for(const event of ["oninput","onchange"]){const old=el(id)[event];el(id)[event]=()=>{if(old)old();candidateClear();el("quick-status").textContent="Dados alterados. Recalcule antes de consultar.";};}}
+for(const id of ["demo","plan-demo","sup-template","compat-template"]){const old=el(id).onclick;el(id).onclick=()=>{old();candidateClear();el("quick-status").textContent="Dados alterados. Recalcule antes de consultar.";};}
+el("quick-demo").onclick=()=>{el("int-demo").onclick();el("quick-status").textContent="Demonstração fictícia carregada. Confira e visualize ou navegue pelos módulos.";};
+el("quick-run").onclick=()=>{el("sup-calc").onclick();el("compare").onclick();el("plan-run").onclick();el("sup-check").onclick();el("compat-check").onclick();el("draw-run").onclick();el("int-run").onclick();el("quick-status").textContent="Conferência recalculada. Consulte as demais abas. Não fabricar.";candidateOpen("conferencia");};
+el("quick-tests").onclick=()=>{el("test").onclick();candidateOpen("testes");};
+candidateOpen("inicio");
+
+function rc2Reset(){el("rc2-ref").textContent="Dimensões ou modelo alterados — gere outra ficha.";el("rc2-data").value="";el("rc2-out").textContent="Pendente — fabricação não liberada.";}
+function rc2Args(){return [el("sup-model").value,Number(el("sup-l").value),Number(el("sup-h").value)];}
+el("rc2-template").onclick=()=>{rc2Reset();try{const a=rc2Args(),r=rc2Nominal(...a);el("rc2-data").value=JSON.stringify(rc2Template(...a),null,2);el("rc2-ref").textContent=["Alcoa "+r.edition+" · p. "+r.page,...r.rows.map(x=>x.id+" | cortes "+x.section+" | "+x.formula+" = "+x.nominal+" mm")].join("\n");}catch(e){el("rc2-out").textContent="Bloqueado: "+e.message;}};
+el("rc2-check").onclick=()=>{try{const r=rc2Audit(...rc2Args(),JSON.parse(el("rc2-data").value));el("rc2-out").textContent=[r.rows.filter(x=>x.ok).length+"/"+r.rows.length+" cotas nominais consistentes",...r.rows.map(x=>x.id+" | "+(x.ok?"OK":"PENDENTE")+" | diferença "+(x.difference===null?"—":x.difference+" mm")),...r.issues,"Evidências informadas, não autenticadas. FABRICAÇÃO NÃO LIBERADA."].join("\n");}catch(e){el("rc2-out").textContent="Bloqueado: "+e.message+" — FABRICAÇÃO NÃO LIBERADA."; }};
+el("rc2-data").addEventListener("input",()=>{el("rc2-out").textContent="Ficha alterada — reconferir. Fabricação não liberada.";});
+for(const id of ["sup-model","sup-l","sup-h"])for(const event of ["input","change"])el(id).addEventListener(event,rc2Reset);
+const rc2OldDemo=el("int-demo").onclick;el("int-demo").onclick=()=>{rc2OldDemo();rc2Reset();};
+const rc2OldRun=el("int-run").onclick;el("int-run").onclick=()=>{rc2OldRun();el("int-out").textContent+="\nRC2: conferência nominal separada na aba Catálogo Alcoa; resultado digital não substitui lista de corte completa, vidro, usinagens ou inspeção física.";};
+
+
+function rc3Invalidate(clear=false){if(clear){el("rc3-data").value="";el("rc3-ref").textContent="Modelo ou dimensão mudou — gere nova ficha.";}el("rc3-out").textContent="Dados alterados — reconferir. FABRICAÇÃO NÃO LIBERADA.";}
+el("rc3-template").onclick=()=>{rc3Invalidate(true);try{const a=rc2Args(),r=rc3Template(...a);let rows=[];try{rows=JSON.parse(el("plan-rows").value);mapPieces(rows);}catch(e){rows=[];}r.pieces=rows.map(p=>({id:p.id,cutLength:null,cutEvidence:"",sectionEvidence:"",fitEvidence:"",machiningStatus:"",machiningEvidence:"",operations:p.machining.map((m,index)=>({...m,index,reference:"",externalDrawing:"",evidence:""}))}));el("rc3-data").value=JSON.stringify(r,null,2);el("rc3-ref").textContent=[r.variant+" · p. "+r.page,...rc3Slots(a[0]).map(s=>s.id+" — "+s.label),...rows.map(p=>p.id+" "+p.profile+" · referências de consulta: "+(rc3Machining(p.profile).map(x=>x.id+" p."+x.page+" "+x.description).join("; ")||"nenhuma nesta seleção; consultar documentação específica"))].join("\n");}catch(e){el("rc3-out").textContent="Bloqueado: "+e.message;}};
+el("rc3-check").onclick=()=>{try{const r=rc3Audit(...rc2Args(),JSON.parse(el("rc3-data").value),JSON.parse(el("plan-rows").value),JSON.parse(el("compat-data").value));el("rc3-out").textContent=[r.positions.filter(x=>x.ok).length+"/"+r.positions.length+" posições registradas",r.pieces.filter(x=>x.ok).length+"/"+r.pieces.length+" fichas de peças consistentes",...r.pieces.map(p=>p.id+" · "+p.profile+" · "+p.length+" mm · "+p.angles.join("/")+"° · "+p.machining+" operações"),...r.issues,r.complete?"Campos consistentes, não autenticados.":"Conferência pendente.","FABRICAÇÃO NÃO LIBERADA."].join("\n");}catch(e){el("rc3-out").textContent="Bloqueado: "+e.message+" — FABRICAÇÃO NÃO LIBERADA."; }};
+for(const id of ["sup-model","sup-l","sup-h","plan-rows","compat-data","rc3-data"])for(const event of ["input","change"])el(id).addEventListener(event,()=>rc3Invalidate(["sup-model","sup-l","sup-h"].includes(id)));
+for(const id of ["int-demo","plan-demo","compat-template"]){const prev=el(id).onclick;el(id).onclick=()=>{prev();rc3Invalidate(true);};}
+const rc3Prev=el("int-run").onclick;el("int-run").onclick=()=>{rc3Prev();el("int-out").textContent+="\nRC3: inventário por posição e usinagens na aba Catálogo Alcoa. Não libera fabricação.";};
+
+
+function rc4Invalidate(clear=false){if(clear){el("rc4-data").value="";el("rc4-ref").textContent="Gere nova ficha.";}el("rc4-out").textContent="Dados alterados — reconferir. FABRICAÇÃO NÃO LIBERADA.";}
+el("rc4-template").onclick=()=>{rc4Invalidate(true);try{const a=rc2Args(),r=rc4Refs(a[0]),d=rc4Template(...a);el("rc4-data").value=JSON.stringify(d,null,2);el("rc4-ref").textContent=[r.edition+" · p. "+r.page,...r.pairs.map(j=>j.id+" · "+j.a+" / "+j.b+" · corte "+j.cut),...r.hardwareDimensions.map(x=>x.code+" · p."+x.page+" · "+x.label+" "+x.nominal+" mm"),"Sem capacidade nominal ou faixa de vidro presumida."].join("\n");}catch(e){el("rc4-out").textContent="Bloqueado: "+e.message;}};
+el("rc4-check").onclick=()=>{try{const r=rc4Audit(...rc2Args(),JSON.parse(el("rc4-data").value),JSON.parse(el("plan-rows").value),JSON.parse(el("compat-data").value));el("rc4-out").textContent=[r.results.filter(x=>x.ok).length+"/"+r.results.length+" seções e encaixes consistentes",...r.leaves.map(x=>x.id+" · vidro estimado: "+(x.glassKg??"pendente")+" kg · conjunto estimado: "+(x.estimatedKg??"pendente")+" kg · capacidade documentada informada: "+(x.capacityKg??"pendente")+" kg"),...r.issues,r.complete?"Campos consistentes; evidências não autenticadas.":"Conferência pendente.","FABRICAÇÃO NÃO LIBERADA."].join("\n");}catch(e){el("rc4-out").textContent="Bloqueado: "+e.message+" — FABRICAÇÃO NÃO LIBERADA.";}};
+for(const id of ["sup-model","sup-l","sup-h","plan-rows","compat-data","rc4-data"])for(const event of ["input","change"])el(id).addEventListener(event,()=>rc4Invalidate(["sup-model","sup-l","sup-h"].includes(id)));
+for(const id of ["int-demo","plan-demo","compat-template"]){const prev=el(id).onclick;el(id).onclick=()=>{prev();rc4Invalidate(true);};}
+const rc4Prev=el("int-run").onclick;el("int-run").onclick=()=>{rc4Prev();el("int-out").textContent+="\nRC4: conferência física documentada na aba Compatibilidade. Não libera fabricação.";};
+
+
+function rc5Invalidate(clear=false){if(clear)el("rc5-data").value="";el("rc5-select").replaceChildren();el("rc5-draw").innerHTML="";el("rc5-draw-notes").textContent="";el("rc5-out").textContent="Dados alterados — reconferir. FABRICAÇÃO NÃO LIBERADA.";}
+function rc5Read(){const read=id=>JSON.parse(el(id).value),[variant,L,H]=rc2Args();return {variant,L,H,expected:read("expected"),actual:read("actual"),history:read("history"),rows:read("plan-rows"),stock:read("plan-stock"),coverage:read("sup-cover"),evidence:read("sup-evidence"),compat:read("compat-data"),nominal:read("rc2-data"),inventory:read("rc3-data"),physical:read("rc4-data"),glass:read("rc5-data")};}
+function rc5Options(){const d=JSON.parse(el("rc5-data").value);el("rc5-select").replaceChildren();for(const p of d.panels){const o=document.createElement("option");o.value=p.id;o.textContent=p.id;el("rc5-select").appendChild(o);}}
+el("rc5-template").onclick=()=>{rc5Invalidate(true);try{el("rc5-data").value=JSON.stringify(rc5Template(...rc2Args(),JSON.parse(el("rc4-data").value)),null,2);rc5Options();}catch(e){el("rc5-out").textContent="Bloqueado: "+e.message;}};
+el("rc5-demo").onclick=()=>{const d=rc5Fixture();el("sup-model").value=d.variant;el("int-demo").onclick();el("sup-l").value=d.L;el("sup-h").value=d.H;for(const [id,k] of [["expected","expected"],["actual","actual"],["history","history"],["plan-rows","rows"],["plan-stock","stock"],["sup-cover","coverage"],["sup-evidence","evidence"],["compat-data","compat"],["rc2-data","nominal"],["rc3-data","inventory"],["rc4-data","physical"],["rc5-data","glass"]])el(id).value=JSON.stringify(d[k],null,2);rc5Options();el("rc5-out").textContent="DEMONSTRAÇÃO FICTÍCIA — não fabricar; execute a conferência.";};
+el("rc5-run").onclick=()=>{try{const d=rc5Read(),r=rc5Report(d);rc5Options();const lines=[r.checks.filter(x=>x.ok).length+"/"+r.checks.length+" etapas digitais consistentes",...r.checks.map(x=>(x.ok?"OK — ":"PENDENTE — ")+x.name+": "+x.detail),"ESTOQUE — apenas projeção",...(r.stock?.changes||[]).map(x=>x.profile+" / "+x.finish+" | barras necessárias "+x.newBars+" | faltam "+x.shortage+" | saldo previsto "+x.projectedBars+" | sobras usadas "+x.usedScraps.join(", ")+" | sobras previstas "+x.newScraps.map(y=>y.length+" mm").join(", ")),"TÊMPERA — RASCUNHO NÃO ENVIADO",...(r.glass?.panels||[]).map(p=>p.id+" | "+p.width+" × "+p.height+" × "+p.thickness+" mm | "+p.holes+" furos"),"FABRICAÇÃO NÃO LIBERADA — revisão física e fornecedor obrigatórios. Nenhuma gravação."];el("rc5-out").textContent=lines.join("\n");}catch(e){el("rc5-out").textContent="Dossiê bloqueado: "+e.message+" — FABRICAÇÃO NÃO LIBERADA.";}};
+el("rc5-view").onclick=()=>{el("rc5-draw").innerHTML="";el("rc5-draw-notes").textContent="";try{const d=JSON.parse(el("rc5-data").value),p=d.panels.find(x=>x.id===el("rc5-select").value),r=rc5GlassDrawing(p);el("rc5-draw").innerHTML=r.svg;el("rc5-draw-notes").textContent=[p.orientation,...r.details,"Desenho simbólico; não fabricar."].join("\n");}catch(e){el("rc5-draw-notes").textContent="Vista bloqueada: "+e.message;}};
+for(const id of [...intFields,"rc2-data","rc3-data","rc4-data","rc5-data"])for(const event of ["input","change"])el(id).addEventListener(event,()=>rc5Invalidate(["sup-model","sup-l","sup-h"].includes(id)));
+for(const id of ["int-demo","plan-demo","compat-template","sup-template","rc2-template","rc3-template","rc4-template"]){const prev=el(id).onclick;el(id).onclick=()=>{prev();rc5Invalidate(true);};}
+
+
+function rc6Invalidate(){el("rc6-report").replaceChildren();el("rc6-report").hidden=true;el("rc6-message").value="";el("rc6-print").disabled=true;el("rc6-copy").disabled=true;el("rc6-status").textContent="Dados alterados — reconferir. FABRICAÇÃO NÃO LIBERADA.";document.body.classList.remove("rc6-print");}
+function rc6Render(r){
+ const root=el("rc6-report");root.replaceChildren();
+ const node=(parent,tag,text,cls)=>{const n=document.createElement(tag);n.textContent=text;if(cls)n.className=cls;parent.appendChild(n);return n;};
+ node(root,"h2",r.title);node(root,"p",r.warning,"rc6-warning");
+ for(const [k,v] of r.meta)node(root,"p",k+": "+v);
+ node(root,"h3","Conferência digital: "+r.checks.filter(x=>x.ok).length+"/"+r.checks.length);
+ node(root,"p","Evidências preenchidas, não autenticadas. Sem liberação técnica ou física.");
+ node(root,"h3","Lista de corte — previsão, não executar");
+ node(root,"p","Barra 6.000 mm · disco 3,2 mm · sobra mínima 300 mm. Histórico fora do plano: "+(r.history.join(", ")||"nenhum"));
+ for(const p of r.cuts){const box=node(root,"div","","rc6-item");node(box,"h4",p.id+" · "+p.profile+" · "+p.position);node(box,"p",p.maker+" / "+p.finish+" / "+p.section);node(box,"p",p.length+" mm + reserva "+p.allowance+" mm · "+p.origin+" · "+p.datum+" · "+p.orientation);node(box,"p",p.ends.map((e,i)=>(i?"B ":"A ")+e.angle+"° "+e.face).join(" | "));for(const m of p.machining)node(box,"p",m.type+" · "+m.offset+" mm · "+m.face+" · "+m.detail+" · "+m.drawing);}
+ node(root,"h3","Estoque — projeção sem baixa");for(const x of r.stock)node(root,"p",x.profile+" / "+x.finish+" / "+x.section+" · barras disponíveis "+x.available+" · necessárias "+x.newBars+" · faltam "+x.shortage+" · saldo previsto "+x.projectedBars+" · sobras usadas "+(x.usedScraps.join(", ")||"nenhuma")+" · sobras previstas "+(x.newScraps.map(y=>y.length+" mm ("+y.origin+")").join(", ")||"nenhuma"));
+ node(root,"p","Balanço total: "+r.total.original+" mm = peças "+r.total.pieces+" + reserva "+r.total.allowance+" + disco "+r.total.kerf+" + sobras úteis "+r.total.reusable+" + descarte "+r.total.waste+" mm.");
+ node(root,"h3","Vidros — consulta para têmpera");
+ for(const p of r.glass){const box=node(root,"div","","rc6-glass rc6-item");node(box,"h4",p.id+" · "+p.width+" × "+p.height+" × "+p.thickness+" mm");node(box,"p",p.glassType+" · "+p.finish+" · borda "+p.edge+" · vista "+p.orientation+" · desenho "+p.drawing);const view=rc5GlassDrawing(p),svg=node(box,"div","");svg.innerHTML=view.svg;for(const d of view.details)node(box,"p",d);}
+ node(root,"p","Confirmar com fornecedor: tipo de vidro, tolerâncias, distâncias mínimas, usinagens e processo. Recortes fora do escopo.");node(root,"p",r.warning,"rc6-warning");root.hidden=false;
+}
+function rc6Prepare(){
+ rc6Invalidate();
+ try{const r=rc6Export(rc5Read());if(!r.ok){el("rc6-status").textContent="Rascunho bloqueado: "+r.issues.join(" | ");return false;}rc6Render(r);el("rc6-message").value=r.message;el("rc6-print").disabled=false;el("rc6-copy").disabled=false;el("rc6-status").textContent="Rascunho preparado — somente conferência. Não fabricar nem temperar.";return true;}catch(e){el("rc6-status").textContent="Rascunho bloqueado: "+e.message;return false;}
+}
+function rc6Advanced(open){document.body.classList.toggle("rc6-compact",!open);el("rc6-advanced").setAttribute("aria-expanded",String(open));el("rc6-advanced").textContent=open?"Ocultar módulos técnicos":"Mostrar módulos técnicos";}
+el("rc6-advanced").onclick=()=>rc6Advanced(el("rc6-advanced").getAttribute("aria-expanded")!=="true");
+el("rc6-start").onclick=()=>{el("rc5-demo").onclick();el("rc6-home-status").textContent="Exemplo fictício carregado. Prossiga para Conferir.";};
+el("rc6-review").onclick=()=>{candidateOpen("conferencia");el("rc5-run").onclick();};
+el("rc6-deliver").onclick=()=>{candidateOpen("conferencia");rc6Prepare();};
+el("rc6-prepare").onclick=rc6Prepare;
+el("rc6-print").onclick=()=>{if(!rc6Prepare())return;document.body.classList.add("rc6-print");try{window.print();}finally{document.body.classList.remove("rc6-print");}};
+el("rc6-copy").onclick=async()=>{if(!rc6Prepare())return;const message=el("rc6-message");try{if(!navigator.clipboard?.writeText)throw Error("Área de transferência indisponível");await navigator.clipboard.writeText(message.value);el("rc6-status").textContent="Texto copiado. Cole manualmente no WhatsApp; nenhum envio realizado.";}catch(e){message.focus();message.select();el("rc6-status").textContent="Texto selecionado. Copie manualmente e cole no WhatsApp; nenhum envio realizado.";}};
+for(const id of [...intFields,"rc2-data","rc3-data","rc4-data","rc5-data"])for(const event of ["input","change"])el(id).addEventListener(event,rc6Invalidate);
+for(const id of ["int-demo","plan-demo","compat-template","sup-template","rc2-template","rc3-template","rc4-template","rc5-template","rc5-demo","demo"]){const prev=el(id).onclick;el(id).onclick=()=>{prev();rc6Invalidate();};}
+rc6Advanced(false);
+
+</script></body></html>
