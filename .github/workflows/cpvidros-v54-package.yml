@@ -1,0 +1,24 @@
+name: CPVIDROS - V5.4 verificacao do pacote de laboratorio
+on:
+  push:
+    branches: [lab-v531-postgresql-gratuito]
+    paths:
+      - 'database/lab/V54_MANIFESTO_ENTREGA.json'
+      - 'database/lab/V54_PACOTE_IMPLANTACAO_SEGURA.md'
+      - 'database/lab/verify_v54_package.cjs'
+      - '.github/workflows/cpvidros-v54-package.yml'
+permissions:
+  contents: read
+jobs:
+  package:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Conferir integridade e bloqueios de publicacao
+        run: node database/lab/verify_v54_package.cjs
+      - name: Validar as quatro variantes sinteticas
+        run: node database/lab/v54_final_variants_test.cjs
