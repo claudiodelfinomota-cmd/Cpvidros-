@@ -42,6 +42,19 @@ const result=new Function(js+'\nconst d=rc5Fixture(), b=rc7Snapshot(d); return r
 if(!result.ok || result.release || result.send || result.write) throw Error('Contrato RC7 invalido');
 console.log(JSON.stringify(result.contract));
 JS
+if [[ "${CPVIDROS_FINAL_E2E:-}" == 1 ]]; then
+ # Compara ambos os contratos da interface com o contrato gerado independentemente.
+ node - "$tmp/contract.json" <<'JS'
+const fs=require('node:fs'),assert=require('node:assert/strict');
+const read=p=>JSON.parse(fs.readFileSync(p,'utf8'));
+const reference=read(process.argv[2]),desktop=read('browser-results/rc7-contract-desktop.json'),mobile=read('browser-results/rc7-contract-celular.json');
+assert.deepEqual(desktop,reference);assert.deepEqual(mobile,reference);
+assert.equal(desktop.productionWrite,false);assert.equal(desktop.physicalApproval,false);assert.equal(desktop.automaticSend,false);
+console.log('E2E: contratos do navegador desktop e celular identicos ao contrato de referencia.');
+JS
+ cp browser-results/rc7-contract-desktop.json "$tmp/contract.json"
+ check "contrato real Chromium selecionado para integracao SQL" t
+fi
 contract=$(cat "$tmp/contract.json")
 digest(){ sql "select encode(sha256(convert_to(jsonb_build_object('states',(select jsonb_agg(to_jsonb(s) order by organization_id) from public.cpvidros_app_state s),'members',(select jsonb_agg(to_jsonb(m) order by organization_id,user_id) from public.cpvidros_members m),'policies',(select jsonb_agg(to_jsonb(p) order by schemaname,tablename,policyname) from pg_policies p where tablename in ('cpvidros_app_state','cpvidros_members')))::text,'UTF8')),'hex')"; }
 before=$(digest)
