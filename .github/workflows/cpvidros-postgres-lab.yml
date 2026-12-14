@@ -7,7 +7,7 @@ permissions:
 jobs:
   postgres-lab:
     runs-on: ubuntu-24.04
-    timeout-minutes: 12
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
@@ -17,3 +17,6 @@ jobs:
 
       - name: Verificar funcoes reais do aplicativo sem rede
         run: node database/lab/v531_client_sync_test.js
+
+      - name: Supabase local - Auth real e RLS via HTTP
+        run: bash database/lab/run_v531_auth_local.sh
