@@ -1,0 +1,21 @@
+name: CPVIDROS - V5.4 migracao backup reversao isolados
+on:
+  push:
+    branches: [lab-v531-postgresql-gratuito]
+    paths:
+      - 'database/lab/v54_migration.sql'
+      - 'database/lab/v54_rollback.sql'
+      - 'database/lab/run_v54_migration_local.sh'
+      - '.github/workflows/cpvidros-v54-migration.yml'
+permissions:
+  contents: read
+jobs:
+  migration:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Simular migracao, backup real ficticio e reversao
+        run: bash database/lab/run_v54_migration_local.sh
