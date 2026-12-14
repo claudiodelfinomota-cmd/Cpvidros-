@@ -74,9 +74,16 @@ cat "$tmp/a" "$tmp/b"
 check "concorrencia: uma inclusao e um replay" "$(if [[ $(grep -h -c '"replay": false' "$tmp/a" "$tmp/b" | awk '{s+=$1}END{print s}') == 1 && $(grep -h -c '"replay": true' "$tmp/a" "$tmp/b" | awk '{s+=$1}END{print s}') == 1 ]]; then echo t; else echo f; fi)"
 check "registro auxiliar sem duplicacao" "$(sql "select count(*)=2 and bool_and(not physical_approval and not production_write) from private.cpvidros_v54_lab_review")"
 check "estado comercial integral permanece identico" "$(equal "$before" "$(digest)")"
+# Testes de coexistencia com cliente legado e revogacao.
+ps -v contract="$contract" < database/lab/v54_commercial_extended.sql > "$tmp/extended.log" 2>&1 || { cat "$tmp/extended.log"; exit 1; }
+cat "$tmp/extended.log"
+extra_n=$(grep -c 'NOTICE:  EXTRA OK ' "$tmp/extended.log")
+check "13 verificacoes adicionais de coexistencia e seguranca" "$(equal "$extra_n" 13)"
+check "rollback dos testes adicionais preserva estado integral" "$(equal "$before" "$(digest)")"
+check "rollback dos testes adicionais preserva apenas dois registros auxiliares" "$(sql 'select count(*)=2 from private.cpvidros_v54_lab_review')"
 # Reversao remove a funcao antes da tabela; nenhuma mudanca em public.
 ps -c 'drop function private.cpvidros_v54_lab_register_review(uuid,uuid,timestamptz,jsonb);'
 lab_sql database/lab/v54_rollback.sql
 check "reversao elimina somente integracao auxiliar" "$(sql "select to_regclass('private.cpvidros_v54_lab_review') is null and to_regprocedure('private.cpvidros_v54_lab_register_review(uuid,uuid,timestamptz,jsonb)') is null")"
 check "registros, revisoes, membros e politicas preservados na reversao" "$(equal "$before" "$(digest)")"
-echo "INTEGRACAO COMERCIAL V54: 15 testes SQL e $count verificacoes do runner aprovados"
+echo "INTEGRACAO COMERCIAL V54: 28 testes SQL e $count verificacoes do runner aprovados"
