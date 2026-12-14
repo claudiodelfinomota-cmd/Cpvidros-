@@ -1,0 +1,24 @@
+name: CPVIDROS - RC5 dossie e navegador isolado
+on:
+  push:
+    branches: [lab-v531-postgresql-gratuito]
+    paths:
+      - 'CPVIDROS_V54_RC5_OFFLINE.html'
+      - 'database/lab/v54_rc5_browser_test.cjs'
+      - '.github/workflows/cpvidros-v54-rc5-browser.yml'
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Diagnostico do navegador
+        run: |
+          node --version
+          google-chrome --version
+      - name: Executar Chromium real RC5 sem banco de dados
+        run: node database/lab/v54_rc5_browser_test.cjs
