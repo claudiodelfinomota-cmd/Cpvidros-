@@ -10,9 +10,10 @@ cli(){ npx --yes supabase@3.4.0 "$@"; }
 cleanup(){ cli stop --no-backup >/dev/null 2>&1 || true; rm -rf "$work"; }
 trap cleanup EXIT
 cli init
-cli start
+cli start > "$work/start.log" 2>&1 || { echo "Falha ao iniciar Supabase local; consulte diagnostico sem credenciais."; exit 1; }
 # Os valores sao chaves locais descartaveis. Nunca imprimir ou persistir.
-cli status --env > "$work/local.env"
+umask 077
+cli status -o env > "$work/local.env"
 set -a
 source "$work/local.env"
 set +a
@@ -22,16 +23,18 @@ node --input-type=module <<'JS'
 import {readFileSync} from 'node:fs';
 import {spawnSync} from 'node:child_process';
 import {randomUUID} from 'node:crypto';
-const {API_URL,DB_URL,ANON_KEY,SERVICE_ROLE_KEY,LAB_REPO}=process.env;
+const {API_URL,DB_URL,LAB_REPO}=process.env;
+const ANON_KEY=process.env.PUBLISHABLE_KEY || process.env.ANON_KEY;
+const SERVICE_ROLE_KEY=process.env.SECRET_KEY || process.env.SERVICE_ROLE_KEY;
 if(!ANON_KEY || !SERVICE_ROLE_KEY) throw Error('Chaves locais ausentes');
 const read=p=>readFileSync(LAB_REPO+'/'+p,'utf8');
 const check=(b,label)=>{if(!b)throw Error(label);console.log('OK: '+label)};
 function sql(input){
  const r=spawnSync('psql',[DB_URL,'-X','-v','ON_ERROR_STOP=1','-q'],{input,encoding:'utf8'});
- if(r.status!==0) throw Error('SQL local falhou: '+(r.stderr||r.error?.message||''));
+ if(r.status!==0) throw Error('SQL local falhou: '+(r.stderr||r.error?.message||'').replaceAll(DB_URL,'[local-db]'));
 }
 async function req(path,key=ANON_KEY,token=key,method='GET',body){
- const r=await fetch(API_URL+path,{method,headers:{apikey:key,Authorization:'Bearer '+token,'Content-Type':'application/json',Prefer:'return=representation'},...(body!==undefined?{body:JSON.stringify(body)}:{})});
+ const r=await fetch(API_URL+path,{method,headers:{apikey:key,...((token!==key || key.startsWith('eyJ'))?{Authorization:'Bearer '+token}:{}),'Content-Type':'application/json',Prefer:'return=representation'},...(body!==undefined?{body:JSON.stringify(body)}:{})});
  const t=await r.text();let data;try{data=JSON.parse(t)}catch{data=t}
  return {status:r.status,ok:r.ok,data};
 }
@@ -62,6 +65,13 @@ sql(read('database/v53_selective_recovery.sql'));
 // Remove eventuais GRANTs automaticos do Supabase local que nao fazem parte da fixture.
 sql('revoke all on public.cpvidros_members,public.cpvidros_app_state from public,anon,authenticated; grant select on public.cpvidros_members,public.cpvidros_app_state to authenticated; grant update(payload) on public.cpvidros_app_state to authenticated; notify pgrst, \'reload schema\';');
 const state='/rest/v1/cpvidros_app_state?select=organization_id,payload';
+// Aguarda atualizacao do cache de schema antes das assercoes.
+for(let i=0;i<30;i++){
+ const ready=await req(state,ANON_KEY,users.owner.token);
+ if(ready.ok)break;
+ if(i===29)throw Error('Data API indisponivel: HTTP '+ready.status+' '+(ready.data?.code||''));
+ await new Promise(resolve=>setTimeout(resolve,1000));
+}
 const backups='/rest/v1/cpvidros_critical_backups?select=organization_id';
 const as=(role,path,method='GET',body)=>req(path,ANON_KEY,users[role].token,method,body);
 const rows=(r,n)=>r.ok&&Array.isArray(r.data)&&r.data.length===n;
