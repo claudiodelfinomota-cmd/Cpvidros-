@@ -42,6 +42,29 @@ grep -q 'Revisao alterada; sincronize' "$tmp/a" "$tmp/b"
 [[ "$(psql_lab -Atc "select (payload->'stockItems'->0->>'balance')='1000' and jsonb_array_length(payload->'stockMoves')=1 from public.cpvidros_app_state")" == t ]]
 echo "Concorrência local aprovada; container será removido."
 
+# Duas sessoes independentes reenviam o MESMO pedido: uma aplica e a outra
+# recebe replay, sem duplicar a baixa ou criar uma nova revisao.
+rev=$(psql_lab -Atc "select updated_at::text from public.cpvidros_app_state where organization_id='00000000-0000-4000-8000-000000000001'")
+retry_call(){
+ psql_lab -qAt -v revision="$rev" <<'SQL'
+begin;
+set local request.jwt.claim.sub='00000000-0000-4000-8000-000000000002';
+select private.cpvidros_v531_dispatch('00000000-0000-4000-8000-000000000001','00000000-0000-4000-8000-000000000022',:'revision'::timestamptz,'stock','s1','{"id":"s1","unit":"barra","balance":1000}',null,'saida',1000,'Reenvio concorrente');
+select pg_sleep(0.3);
+commit;
+SQL
+}
+retry_call >"$tmp/retry-a" 2>&1 & a=$!
+retry_call >"$tmp/retry-b" 2>&1 & b=$!
+set +e; wait "$a"; sa=$?; wait "$b"; sb=$?; set -e
+cat "$tmp/retry-a" "$tmp/retry-b"
+[[ "$sa" -eq 0 && "$sb" -eq 0 ]]
+[[ "$(grep -h '"replay": false' "$tmp/retry-a" "$tmp/retry-b" | wc -l)" -eq 1 ]]
+[[ "$(grep -h '"replay": true' "$tmp/retry-a" "$tmp/retry-b" | wc -l)" -eq 1 ]]
+[[ "$(psql_lab -Atc "select (s.payload->'stockItems'->0->>'balance')='0' and jsonb_array_length(s.payload->'stockMoves')=2 and (select count(*) from jsonb_array_elements(s.payload->'stockMoves') m where m->>'id'='00000000-0000-4000-8000-000000000022')=1 and (select count(*) from private.cpvidros_v531_requests r where r.organization_id=s.organization_id and r.request_id='00000000-0000-4000-8000-000000000022' and r.resulting_revision=s.updated_at)=1 from public.cpvidros_app_state s where s.organization_id='00000000-0000-4000-8000-000000000001'")" == t ]]
+echo "Reenvio concorrente: uma baixa, um replay e uma revisao confirmados."
+
+
 # Regressao V5.3: executa os SQL originais e exige todas as linhas true.
 check_cases(){
  local file="$1" count="$2" output
