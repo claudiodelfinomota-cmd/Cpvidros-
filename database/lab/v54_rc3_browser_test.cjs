@@ -3,12 +3,13 @@ const assert=require("node:assert/strict"),{spawn}=require("node:child_process")
 const chrome=process.env.CHROME_BIN||"/usr/bin/google-chrome";
 const profile=fs.mkdtempSync(path.join(os.tmpdir(),"cp54-rc3-browser-"));
 const file=path.resolve("CPVIDROS_V54_RC3_OFFLINE.html");
-const child=spawn(chrome,["--headless=new","--no-sandbox","--disable-dev-shm-usage","--disable-background-networking","--disable-component-update","--disable-sync","--no-first-run","--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE localhost","--remote-debugging-port=0","--user-data-dir="+profile,"about:blank"],{stdio:"ignore"});
+const child=spawn(chrome,["--headless=new","--no-sandbox","--disable-dev-shm-usage","--disable-background-networking","--disable-component-update","--disable-sync","--no-first-run","--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE localhost","--remote-debugging-port=0","--user-data-dir="+profile,"about:blank"],{stdio:["ignore","ignore","pipe"]});
+let chromeLog="",chromeError=null;child.stderr.on("data",d=>{chromeLog=(chromeLog+d).slice(-6000)});child.on("error",e=>{chromeError=e.message});
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 let ws;
 async function main(){
- let port;for(let i=0;i<100;i++){try{port=fs.readFileSync(path.join(profile,"DevToolsActivePort"),"utf8").split("\n")[0];break;}catch{await sleep(100);}}
- assert(port,"Chrome não iniciou");
+ let port;for(let i=0;i<600;i++){if(chromeError||child.exitCode!==null)break;try{port=fs.readFileSync(path.join(profile,"DevToolsActivePort"),"utf8").split("\n")[0];break;}catch{await sleep(100);}}
+ assert(port,"Chrome não iniciou: "+(chromeError||"exit="+child.exitCode)+" "+chromeLog);
  const targets=await (await fetch("http://127.0.0.1:"+port+"/json/list")).json(),page=targets.find(x=>x.type==="page");assert(page);
  ws=new WebSocket(page.webSocketDebuggerUrl);
  await new Promise((res,rej)=>{ws.addEventListener("open",res,{once:true});ws.addEventListener("error",rej,{once:true});});
