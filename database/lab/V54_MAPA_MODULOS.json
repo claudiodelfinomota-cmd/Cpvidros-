@@ -1,0 +1,102 @@
+{
+  "schema": "cpvidros.lab.modules.v1",
+  "source_main_blob": "8da22b499d9c56a2928b7e522e309ae889030067",
+  "default_write": "deny",
+  "production": false,
+  "groups": {
+    "commercial": [
+      "clients",
+      "products",
+      "quotes",
+      "presentations",
+      "crmRecords"
+    ],
+    "finance": [
+      "cash",
+      "finEntries",
+      "salesGoals",
+      "workResults"
+    ],
+    "stock": [
+      "stockItems",
+      "stockMoves",
+      "suppliers",
+      "cutScraps",
+      "scrapHistory",
+      "purchaseRequests"
+    ],
+    "technical": [
+      "projects",
+      "profiles",
+      "techModels",
+      "techCalculations",
+      "costEstimates",
+      "catalogRefs",
+      "glassProjects"
+    ],
+    "production": [
+      "productionOrders",
+      "temperaOrders",
+      "works",
+      "agenda",
+      "workFlows",
+      "workshopLogs",
+      "workshopEquipment",
+      "deploymentChecks"
+    ],
+    "metadata": [
+      "nextCash",
+      "nextItem",
+      "nextProduct",
+      "nextProject",
+      "nextQuote",
+      "pixKey",
+      "productsSeeded"
+    ]
+  },
+  "operations": {
+    "clients": [
+      "client: note/email/address"
+    ],
+    "products": [
+      "product: priceCents"
+    ],
+    "quotes": [
+      "quote: title/notes de rascunho sem vinculos"
+    ],
+    "stockItems": [
+      "stock: entrada/saida"
+    ],
+    "stockMoves": [
+      "stock: movimento gerado junto ao saldo"
+    ],
+    "finEntries": [
+      "settle: liquidacao"
+    ],
+    "cash": [
+      "settle: lancamento vinculado"
+    ],
+    "nextCash": [
+      "settle: contador controlado"
+    ],
+    "agenda": [
+      "create",
+      "complete",
+      "cancel"
+    ]
+  },
+  "relational_pending": [
+    "cpvidros_organizations",
+    "cpvidros_members",
+    "cpvidros_sector_access",
+    "cpvidros_sector_tasks",
+    "cpvidros_sector_updates",
+    "cpvidros_team_profiles",
+    "cpvidros_team_invites",
+    "cpvidros_team_audit",
+    "cpvidros_change_audit",
+    "cpvidros_state_backups",
+    "cpvidros_critical_backups"
+  ],
+  "note": "Operacoes parciais de laboratorio; demais fluxos bloqueados. Nenhuma substituicao do PATCH comercial. Tabelas de auditoria e backup nao sao modulos editaveis."
+}
