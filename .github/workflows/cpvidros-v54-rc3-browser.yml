@@ -1,0 +1,20 @@
+name: CPVIDROS - RC3 inventario e navegador isolado
+on:
+  push:
+    branches: [lab-v531-postgresql-gratuito]
+    paths:
+      - 'CPVIDROS_V54_RC3_OFFLINE.html'
+      - 'database/lab/v54_rc3_browser_test.cjs'
+      - '.github/workflows/cpvidros-v54-rc3-browser.yml'
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Executar Chromium real RC3 sem banco de dados
+        run: node database/lab/v54_rc3_browser_test.cjs
