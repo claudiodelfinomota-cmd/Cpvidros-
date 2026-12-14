@@ -1,0 +1,21 @@
+name: CPVIDROS - V5.4 integracao comercial ficticia
+on:
+  push:
+    branches: [lab-v531-postgresql-gratuito]
+    paths:
+      - 'CPVIDROS_V54_RC7_OFFLINE.html'
+      - 'database/lab/v54_commercial_*.sql'
+      - 'database/lab/run_v54_commercial_local.sh'
+      - '.github/workflows/cpvidros-v54-commercial.yml'
+permissions:
+  contents: read
+jobs:
+  commercial:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Testar contrato RC7 com PostgreSQL local e dados sinteticos
+        run: bash database/lab/run_v54_commercial_local.sh
