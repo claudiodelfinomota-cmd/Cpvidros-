@@ -1,4 +1,4 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'"><title>CPVIDROS V5.4 — Engenharia de fabricação | laboratório</title><style>*{box-sizing:border-box}body{font:16px/1.5 system-ui,sans-serif;background:#edf2f7;color:#16263c;margin:0}main{max-width:800px;margin:auto;padding:16px}section{background:white;border:1px solid #d6dfeb;border-radius:14px;padding:16px;margin-bottom:12px}h1{font-size:24px}h2{font-size:19px}button{background:#09254d;color:white;font:inherit;font-weight:700;border:0;padding:12px;border-radius:9px;margin:4px;min-height:44px}textarea{width:100%;min-height:150px;font:14px monospace;border:1px solid #9eafc0;border-radius:8px;padding:8px}pre{white-space:pre-wrap;overflow-wrap:anywhere}.ok{color:#167447}.bad{color:#a42121}@media print{button,textarea{display:none}}</style></head><body><main><section><h1>CPVIDROS V5.4 · Engenharia de fabricação</h1><p>Etapa 1 — laboratório independente, sem rede, login, dados comerciais ou gravação. Não é autorização de fabricação.</p><p>Alcoa Suprema GMPE 009 AGO 04: SUP PCR 200, página impressa 130, corte 05: SU-049. Correção de referência registrada; seção real e compatibilidade física pendentes.</p><button id="test">Executar testes</button><button id="print">Imprimir relatório</button><p id="summary" aria-live="polite"></p><ol id="results"></ol></section><section><h2>Conferência por peça</h2><p>Exemplo fictício editável. Compare IDs, perfil, fabricante, acabamento, seção, comprimento, referencial, orientação, faces, ângulos nas extremidades e usinagem. Ângulo 90 representa corte reto; 45 e -45 identificam sentidos opostos no referencial definido. Não são regulagens de serra. Nenhum resultado autoriza corte real.</p><button id="demo">Carregar exemplo</button><label for="expected">Ficha de referência (JSON)</label><textarea id="expected" spellcheck="false"></textarea><label for="actual">Lote a conferir (JSON)</label><textarea id="actual" spellcheck="false"></textarea><label for="history">IDs já cortados (JSON)</label><textarea id="history" spellcheck="false" style="min-height:55px">[]</textarea><button id="compare">Conferir lote</button><pre id="out" aria-live="polite"></pre></section></main><script>
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'"><title>CPVIDROS V5.4 — Engenharia de fabricação | laboratório</title><style>*{box-sizing:border-box}body{font:16px/1.5 system-ui,sans-serif;background:#edf2f7;color:#16263c;margin:0}main{max-width:800px;margin:auto;padding:16px}section{background:white;border:1px solid #d6dfeb;border-radius:14px;padding:16px;margin-bottom:12px}h1{font-size:24px}h2{font-size:19px}button{background:#09254d;color:white;font:inherit;font-weight:700;border:0;padding:12px;border-radius:9px;margin:4px;min-height:44px}textarea{width:100%;min-height:150px;font:14px monospace;border:1px solid #9eafc0;border-radius:8px;padding:8px}pre{white-space:pre-wrap;overflow-wrap:anywhere}.ok{color:#167447}.bad{color:#a42121}@media print{button,textarea{display:none}}</style></head><body><main><section><h1>CPVIDROS V5.4 · Engenharia de fabricação</h1><p>Etapas 1 e 2 — laboratório independente, sem rede, login, dados comerciais ou gravação. Não é autorização de fabricação.</p><p>Alcoa Suprema GMPE 009 AGO 04: SUP PCR 200, página impressa 130, corte 05: SU-049. Correção de referência registrada; seção real e compatibilidade física pendentes.</p><button id="test">Executar testes</button><button id="print">Imprimir relatório</button><p id="summary" aria-live="polite"></p><ol id="results"></ol></section><section><h2>Conferência por peça</h2><p>Exemplo fictício editável. Compare IDs, perfil, fabricante, acabamento, seção, comprimento, referencial, orientação, faces, ângulos nas extremidades e usinagem. Ângulo 90 representa corte reto; 45 e -45 identificam sentidos opostos no referencial definido. Não são regulagens de serra. Nenhum resultado autoriza corte real.</p><button id="demo">Carregar exemplo</button><label for="expected">Ficha de referência (JSON)</label><textarea id="expected" spellcheck="false"></textarea><label for="actual">Lote a conferir (JSON)</label><textarea id="actual" spellcheck="false"></textarea><label for="history">IDs já cortados (JSON)</label><textarea id="history" spellcheck="false" style="min-height:55px">[]</textarea><button id="compare">Conferir lote</button><pre id="out" aria-live="polite"></pre></section><section><h2>Etapa 2 — Plano de corte por peça</h2><p>Estimativa sem rede. Usa o algoritmo da V5.3.1 para agrupar por fabricante, código, acabamento e seção. Cada peça conserva ID, faces, ângulos, referencial e usinagem. Barra 6.000 mm, disco 3,2 mm e sobra útil a partir de 300 mm. Reserva axial adicional deve ser medida e documentada, especialmente em cortes inclinados: deve cobrir envelope, projeção do disco, esquadrejamento e demais perdas além da taxa base. Não define sequência física de serra nem autoriza fabricar.</p><button id="plan-demo">Carregar exemplo fictício</button><label for="plan-rows">Peças da ficha (JSON)</label><textarea id="plan-rows"></textarea><label for="plan-stock">Estoque e sobras compatíveis (JSON)</label><textarea id="plan-stock"></textarea><button id="plan-run">Gerar plano</button><pre id="plan-out" aria-live="polite"></pre></section></main><script>
 "use strict";
 const CATALOG=Object.freeze({edition:"Alcoa GMPE 009 AGO 04",url:"https://api.aecweb.com.br/cls/catalogos/alcoa_suprema.pdf#page=126",variant:"SUP PCR 200",page:130,observed:"SU-049",section:"Corte 05",status:"referência documental; compatibilidade física pendente"});
 function str(x,label){if(typeof x!=="string"||!x.trim()||x.length>200||x!==x.trim())throw Error(label+" inválido");return x;}
@@ -47,9 +47,97 @@ function selfTest(){const r=[],p=sample(),q=sample("P02",45),clone=x=>JSON.parse
  test("Referência SU-049 registrada sem aprovação física",()=>CATALOG.observed==="SU-049"&&CATALOG.page===130&&CATALOG.status.includes("pendente"));
  return r;}
 
+      function cpProdPlan(pieces,bar,kerf,min,scraps,available){
+ const mm=n=>{if(!Number.isFinite(n)||n<0||Math.abs(n*10-Math.round(n*10))>1e-6)throw Error('Use medidas não negativas com até uma casa decimal.');return Math.round(n*10);};
+ const B=mm(bar),K=mm(kerf),M=mm(min);if(!B||B>300000||M>B||K>=B||!Number.isSafeInteger(available)||available<0||!pieces.length||pieces.length>2000)throw Error('Parâmetros inválidos.');
+ const sorted=pieces.map(n=>{let v=mm(n);if(!v||v+K>B)throw Error('Peça maior que a barra incluindo disco.');return v;}).sort((a,b)=>b-a);
+ const pool=scraps.map(s=>({id:s.id,original:mm(s.length),remaining:mm(s.length),pieces:[],kind:'sobra'})).filter(s=>s.original>0&&s.original<=B);
+ if(new Set(pool.map(s=>s.id)).size!==pool.length)throw Error('Sobras duplicadas no estoque.');
+ const full=[];function choose(arr,v){return arr.reduce((best,b)=>b.remaining>=v+K&&(!best||b.remaining<best.remaining)?b:best,null);}
+ sorted.forEach(v=>{let b=choose(pool,v)||choose(full,v);if(!b){b={id:null,original:B,remaining:B,pieces:[],kind:'barra'};full.push(b);}b.pieces.push(v);b.remaining-=v+K;});
+ const bins=pool.filter(b=>b.pieces.length).concat(full).map(b=>({id:b.id,kind:b.kind,original:b.original/10,pieces:b.pieces.map(v=>v/10),remaining:b.remaining/10,kerf:b.pieces.length*K/10,reusable:b.remaining>0&&b.remaining>=M}));
+ return {bins,bars:full.length,shortage:Math.max(0,full.length-available),scraps:bins.filter(b=>b.kind==='sobra').length};
+}
+
+function materialKey(p){return JSON.stringify([p.maker,p.profile,p.finish,p.section]);}
+function planEngineering(rows,stock,options={bar:6000,kerf:3.2,min:300},history=[]){
+ const map=mapPieces(rows),done=new Set();
+ if(!Array.isArray(history))throw Error("Histórico inválido");
+ for(const id of history){if(!map.has(id)||done.has(id))throw Error("ID histórico inválido: "+id);done.add(id);}
+ const B=mm(options.bar,"Barra"),K=mm(options.kerf,"Disco"),M=mm(options.min,"Sobra mínima",true);
+ if(K>=B||M>B)throw Error("Parâmetros incompatíveis");
+ if(!Array.isArray(stock)||stock.length>2000)throw Error("Estoque inválido");
+ const inventory=new Map(),scrapIds=new Set();
+ for(const s of stock){
+  if(!s||!Number.isSafeInteger(s.bars)||s.bars<0||s.bars>100000||!Array.isArray(s.scraps)||s.scraps.length>2000)throw Error("Estoque inválido");
+  const key=materialKey({maker:str(s.maker,"Fabricante"),profile:str(s.profile,"Perfil"),finish:str(s.finish,"Acabamento"),section:str(s.section,"Seção")});
+  if(inventory.has(key))throw Error("Material duplicado no estoque");
+  const scraps=s.scraps.map(x=>{const id=str(x.id,"ID da sobra"),length=mm(x.length,"Sobra");if(scrapIds.has(id)||length>B)throw Error("Sobra duplicada ou maior que a barra");scrapIds.add(id);return {id,length:length/10};});
+  inventory.set(key,{bars:s.bars,scraps});
+ }
+ const groups=new Map();
+ for(const raw of rows){
+  const p=map.get(raw.id);if(done.has(p.id))continue;
+  const allowance=mm(raw.allowance,"Reserva axial de "+p.id,true);
+  const reason=str(raw.allowanceReason,"Referência da reserva de "+p.id);
+  if(p.ends.some(e=>e.angle!==90)&&allowance===0)throw Error("Corte inclinado exige reserva axial medida: "+p.id);
+  if(p.length+allowance+K>B)throw Error("Peça e reserva excedem barra: "+p.id);
+  const key=materialKey(p);if(!groups.has(key))groups.set(key,[]);
+  groups.get(key).push({p,allowance,reason,blank:p.length+allowance});
+ }
+ const result=[];let total={original:0,pieces:0,allowance:0,kerf:0,reusable:0,waste:0,bars:0,shortage:0,scraps:0};
+ for(const [key,group] of groups){
+  const inv=inventory.get(key)||{bars:0,scraps:[]};
+  const plan=cpProdPlan(group.map(x=>x.blank/10),B/10,K/10,M/10,inv.scraps,inv.bars);
+  const queue=new Map();for(const x of group){if(!queue.has(x.blank))queue.set(x.blank,[]);queue.get(x.blank).push(x);}
+  const bins=plan.bins.map((b,i)=>{
+   const pieces=b.pieces.map(v=>{const x=queue.get(Math.round(v*10))?.shift();if(!x)throw Error("Identidade de peça perdida");return {id:x.p.id,position:x.p.position,length:x.p.length/10,allowance:x.allowance/10,reason:x.reason,blank:x.blank/10,datum:x.p.datum,orientation:x.p.orientation,ends:x.p.ends,machining:x.p.machining.map(m=>({...m,offset:m.offset/10}))};});
+   const length=pieces.reduce((n,x)=>n+Math.round(x.length*10),0),reserve=pieces.reduce((n,x)=>n+Math.round(x.allowance*10),0),original=Math.round(b.original*10),kerf=Math.round(b.kerf*10),remaining=Math.round(b.remaining*10);
+   if(original!==length+reserve+kerf+remaining)throw Error("Balanço inconsistente");
+   total.original+=original;total.pieces+=length;total.allowance+=reserve;total.kerf+=kerf;total[b.reusable?"reusable":"waste"]+=remaining;
+   return {...b,pieces,number:i+1};
+  });
+  if([...queue.values()].some(a=>a.length))throw Error("Peça não planejada");
+  total.bars+=plan.bars;total.shortage+=plan.shortage;total.scraps+=plan.scraps;
+  const [maker,profile,finish,section]=JSON.parse(key);result.push({maker,profile,finish,section,bars:plan.bars,shortage:plan.shortage,scraps:plan.scraps,bins});
+ }
+ for(const k of ["original","pieces","allowance","kerf","reusable","waste"])total[k]/=10;
+ return {groups:result,total,already:[...done],release:false};
+}
+function engineeringDemo(){const p={...sample(),allowance:0,allowanceReason:"Exemplo reto fictício"},q={...sample("P02",45),allowance:20,allowanceReason:"Reserva fictícia; não medida na oficina"},r={...sample("P03"),finish:"Preto",allowance:0,allowanceReason:"Exemplo reto fictício"};const stock=[{maker:p.maker,profile:p.profile,finish:p.finish,section:p.section,bars:1,scraps:[{id:"S01",length:1500}]},{maker:r.maker,profile:r.profile,finish:r.finish,section:r.section,bars:1,scraps:[]}];return {rows:[p,q,r],stock};}
+function planSelfTest(){
+ const r=[],d=engineeringDemo(),[p,q,z]=d.rows,o={bar:6000,kerf:3.2,min:300},test=(name,f)=>{try{r.push({name,ok:!!f()})}catch(e){r.push({name,ok:false,error:e.message})}},reject=f=>{try{f();return false}catch{return true}},run=(rows=d.rows,stock=d.stock,opts=o,history=[])=>planEngineering(rows,stock,opts,history);
+ test("IDs e especificações preservados",()=>{const x=run().groups.flatMap(g=>g.bins.flatMap(b=>b.pieces));return x.length===3&&x.find(a=>a.id==="P02").ends[0].angle===45&&x.find(a=>a.id==="P02").allowance===20});
+ test("Acabamentos separados",()=>run().groups.length===2);
+ test("Fabricantes separados",()=>run([p,{...q,maker:"Outro"}]).groups.length===2);
+ test("Seções separadas",()=>run([p,{...q,section:"Outra"}]).groups.length===2);
+ test("Códigos separados",()=>run([p,{...q,profile:"Outro"}]).groups.length===2);
+ test("Prioriza sobra compatível",()=>run().total.scraps===1);
+ test("Sobra incompatível não usada",()=>run([z],[d.stock[0]]).total.scraps===0);
+ test("Falta de barras sinalizada",()=>run(d.rows,[]).total.shortage===2);
+ test("Balanço total exato em décimos",()=>{let t=run().total;return Math.round(t.original*10)===["pieces","allowance","kerf","reusable","waste"].reduce((s,k)=>s+Math.round(t[k]*10),0)});
+ test("Disco por peça",()=>run().total.kerf===9.6);
+ test("Reserva axial separada do disco",()=>run().total.allowance===20);
+ test("Corte inclinado sem reserva rejeitado",()=>reject(()=>run([{...q,allowance:0}])));
+ test("Reserva não informada rejeitada",()=>reject(()=>run([{...q,allowance:undefined}])));
+ test("Reserva sem referência rejeitada",()=>reject(()=>run([{...q,allowanceReason:""}])));
+ test("Comprimento com reserva excede barra",()=>reject(()=>run([{...q,length:5990}])));
+ test("Sobra de 300 mm aproveitável",()=>run([{...p,length:5696.8}],[]).total.reusable===300);
+ test("Sobra de 299,9 mm descartada",()=>run([{...p,length:5696.9}],[]).total.waste===299.9);
+ test("Peças repetidas rejeitadas",()=>reject(()=>run([p,p])));
+ test("Sobra duplicada rejeitada",()=>reject(()=>run([p],[d.stock[0],{...d.stock[1],scraps:[{id:"S01",length:800}]}])));
+ test("Histórico exclui peça já cortada",()=>run(d.rows,d.stock,o,["P02"]).groups.every(g=>g.bins.every(b=>b.pieces.every(a=>a.id!=="P02"))));
+ test("Histórico desconhecido rejeitado",()=>reject(()=>run(d.rows,d.stock,o,["X"])));
+ test("Histórico completo sem novo consumo",()=>run(d.rows,d.stock,o,["P01","P02","P03"]).total.original===0);
+ test("Usinagem preservada",()=>{const a={...p,machining:[{type:"furo",offset:50,face:"A",detail:"Demo",drawing:"Demo"}]};return run([a]).groups[0].bins[0].pieces[0].machining[0].offset===50});
+ test("Planejamento não altera entrada",()=>{const a=JSON.stringify(d);run();return a===JSON.stringify(d)});
+ test("Planejamento nunca autoriza fabricar",()=>run().release===false);
+ return r;
+}
+
 const el=id=>document.getElementById(id);
-el("test").onclick=()=>{const r=selfTest();el("results").replaceChildren();for(const x of r){const li=document.createElement("li");li.className=x.ok?"ok":"bad";li.textContent=(x.ok?"Aprovado: ":"Falhou: ")+x.name+(x.error?" — "+x.error:"");el("results").appendChild(li);}el("summary").textContent=r.filter(x=>x.ok).length+"/"+r.length+" aprovados — "+new Date().toLocaleString("pt-BR");};
+el("test").onclick=()=>{const r=selfTest().concat(planSelfTest());el("results").replaceChildren();for(const x of r){const li=document.createElement("li");li.className=x.ok?"ok":"bad";li.textContent=(x.ok?"Aprovado: ":"Falhou: ")+x.name+(x.error?" — "+x.error:"");el("results").appendChild(li);}el("summary").textContent=r.filter(x=>x.ok).length+"/"+r.length+" aprovados — "+new Date().toLocaleString("pt-BR");};
 el("demo").onclick=()=>{el("expected").value=JSON.stringify([sample(),sample("P02",45)],null,2);el("actual").value=JSON.stringify([sample("P02",45)],null,2);el("history").value="[]";el("out").textContent="";};
 el("compare").onclick=()=>{try{const r=inspect(JSON.parse(el("expected").value),JSON.parse(el("actual").value),JSON.parse(el("history").value));el("out").textContent=(r.ok?"Correspondência digital aprovada":"Lote bloqueado")+"\n"+r.errors.join("\n")+"\nSaldo: "+r.remaining.join(", ")+"\nFABRICAÇÃO NÃO LIBERADA — conferir fisicamente.";}catch(e){el("out").textContent="Lote bloqueado: "+e.message;}};
-el("print").onclick=()=>window.print();el("demo").onclick();
+el("plan-demo").onclick=()=>{const d=engineeringDemo();el("plan-rows").value=JSON.stringify(d.rows,null,2);el("plan-stock").value=JSON.stringify(d.stock,null,2);el("plan-out").textContent="";};el("plan-run").onclick=()=>{try{const r=planEngineering(JSON.parse(el("plan-rows").value),JSON.parse(el("plan-stock").value),{bar:6000,kerf:3.2,min:300},JSON.parse(el("history").value));const t=r.total,lines=["ESTIMATIVA — FABRICAÇÃO NÃO LIBERADA","Barras novas: "+t.bars+" | Faltam: "+t.shortage+" | Sobras usadas: "+t.scraps,"Peças: "+t.pieces+" mm | Reserva axial: "+t.allowance+" mm | Disco: "+t.kerf+" mm","Sobra útil: "+t.reusable+" mm | Descarte: "+t.waste+" mm"];for(const g of r.groups){lines.push("",g.maker+" / "+g.profile+" / "+g.finish+" / "+g.section);for(const b of g.bins){lines.push((b.kind==="sobra"?"Sobra "+b.id:"Barra "+b.number)+" · "+b.original+" mm · saldo "+b.remaining+" mm");for(const p of b.pieces)lines.push("  "+p.id+" — "+p.position+" — "+p.length+" mm + reserva "+p.allowance+" mm; "+p.ends.map(e=>e.angle+"° "+e.face).join(" / ")+"; "+p.datum+"; "+p.orientation+"; reserva: "+p.reason+"; usinagem: "+JSON.stringify(p.machining));}}el("plan-out").textContent=lines.join("\n");}catch(e){el("plan-out").textContent="Plano bloqueado: "+e.message;}};el("plan-demo").onclick();el("print").onclick=()=>window.print();el("demo").onclick();
 </script></body></html>
