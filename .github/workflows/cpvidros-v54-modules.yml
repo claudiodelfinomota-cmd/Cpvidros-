@@ -1,0 +1,26 @@
+name: CPVIDROS - V5.4 integracao por modulos isolada
+on:
+  push:
+    branches: [lab-v531-postgresql-gratuito]
+    paths:
+      - 'database/lab/v54_modules_*.sql'
+      - 'database/lab/v54_modules_map_test.cjs'
+      - 'database/lab/V54_MAPA_MODULOS.json'
+      - 'database/lab/run_v54_modules_local.sh'
+      - '.github/workflows/cpvidros-v54-modules.yml'
+permissions:
+  contents: read
+jobs:
+  modules:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Conferir inventario do legado e bloqueio de deploy
+        run: |
+          node database/lab/v54_modules_map_test.cjs
+          node -e 'if(require("./vercel.json").git.deploymentEnabled["lab-v531-postgresql-gratuito"]!==false)process.exit(1)'
+      - name: Testar agenda com PostgreSQL descartavel
+        run: bash database/lab/run_v54_modules_local.sh
