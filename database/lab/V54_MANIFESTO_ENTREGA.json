@@ -1,0 +1,86 @@
+{
+  "schema": "cpvidros.lab.delivery.v1",
+  "version": "V5.4",
+  "candidate": "RC7",
+  "status": "laboratorio-only",
+  "base_commit": "6209a2860c6726e12b98f502073832b102c61bf6",
+  "branch": "lab-v531-postgresql-gratuito",
+  "approved_runs": {
+    "e2e": 49319617794,
+    "extended": 49319236393,
+    "migration": 49302887340
+  },
+  "counts": {
+    "logic": 293,
+    "browser": 136,
+    "recovery": 62,
+    "client": 10,
+    "migration": 19,
+    "integration": 40,
+    "variants": 44
+  },
+  "production": {
+    "deploy": false,
+    "write": false,
+    "physical_release": false,
+    "automatic_send": false
+  },
+  "files": [
+    {
+      "path": "CPVIDROS_V54_RC7_OFFLINE.html",
+      "git_blob": "77f9ef7907a47a8617ee16b6d246c6da1ab1610e"
+    },
+    {
+      "path": "vercel.json",
+      "git_blob": "90a3b5e2e71ded66348b41e516e441a99569241f"
+    },
+    {
+      "path": "database/lab/V54_PLANO_INTEGRACAO_REVERSAO.md",
+      "git_blob": "1b885bcf2a2b3ee9381f69a9c6d5e368f78a64d0"
+    },
+    {
+      "path": "database/lab/v54_final_variants_test.cjs",
+      "git_blob": "50c848f6e75da195e0c6950fbbfe68675ddfc62c"
+    },
+    {
+      "path": "database/lab/v54_rc7_browser_test.cjs",
+      "git_blob": "3b301add4848a0be09752eeda217902d0c30b3b3"
+    },
+    {
+      "path": "database/lab/v54_migration.sql",
+      "git_blob": "87e2b6421dac68e56155e0a5ad01ec0664495fb9"
+    },
+    {
+      "path": "database/lab/v54_rollback.sql",
+      "git_blob": "d1433672cce7d800d6c2d0f45ae8d9c350c49a24"
+    },
+    {
+      "path": "database/lab/run_v54_migration_local.sh",
+      "git_blob": "bbbcf7cef94c180d9050565e63214bf1d48bbcb5"
+    },
+    {
+      "path": "database/lab/v54_commercial_bridge.sql",
+      "git_blob": "bb6068af385553ea030b76c8a036bbb9c73adb46"
+    },
+    {
+      "path": "database/lab/v54_commercial_fixture.sql",
+      "git_blob": "7cd990d099a86950969ef5019da4b4cc766b94fe"
+    },
+    {
+      "path": "database/lab/v54_commercial_test.sql",
+      "git_blob": "a55fabba83e8d1c965cb6f9886099d192713cd18"
+    },
+    {
+      "path": "database/lab/v54_commercial_extended.sql",
+      "git_blob": "d7b98d55221d0c649fa4ac9cad0a5f8cc85d7b9b"
+    },
+    {
+      "path": "database/lab/run_v54_commercial_local.sh",
+      "git_blob": "a4d50c658a5e4dbcbc629c3217552bea9c4205ca"
+    },
+    {
+      "path": ".github/workflows/cpvidros-v54-final.yml",
+      "git_blob": "5f6bf86390120a5bb75d882feaf987ed89f0fd4e"
+    }
+  ]
+}
