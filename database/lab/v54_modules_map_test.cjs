@@ -1,0 +1,13 @@
+"use strict";
+const fs=require("node:fs"),assert=require("node:assert/strict");
+const map=JSON.parse(fs.readFileSync("database/lab/V54_MAPA_MODULOS.json","utf8"));
+const fields=Object.values(map.groups).flat(),source=fs.readFileSync("index.html","utf8");
+const observed=[...new Set([...source.matchAll(/\bDB\.([A-Za-z][A-Za-z0-9]*)/g)].map(m=>m[1]))].sort();
+assert.deepEqual([...fields].sort(),observed);
+assert.equal(new Set(fields).size,fields.length);
+assert.equal(map.default_write,"deny");
+assert.equal(map.production,false);
+for(const key of Object.keys(map.operations))assert(fields.includes(key));
+assert.deepEqual(map.operations.agenda,["create","complete","cancel"]);
+assert.equal(Object.keys(map.operations).length,9);
+console.log("MAPA V54: "+fields.length+"/"+fields.length+" campos identificados; 9 com operacoes parciais; restante bloqueado por padrao.");
