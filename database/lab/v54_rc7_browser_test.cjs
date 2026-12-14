@@ -96,6 +96,9 @@ async function main(){
   check(prefix+"RC7 registro sem liberar fabricação",await ev("el('rc5-demo').click();el('rc7-register').click();!el('rc7-confirm').disabled&&el('rc7-status').textContent.includes('RC7-')&&el('rc7-status').textContent.includes('FABRICAÇÃO NÃO LIBERADA')"));
   check(prefix+"RC7 checklist incompleto bloqueia",await ev("el('rc7-reviewer').value='REVISOR DEMO';el('rc7-confirm').click();el('rc7-status').textContent.includes('bloqueada')&&el('rc7-envelope').value===''"));
   check(prefix+"RC7 revisão completa gera contrato limitado",await ev("(()=>{for(const [k] of rc7ReviewFields())el('rc7-'+k).checked=true;el('rc7-confirm').click();const r=JSON.parse(el('rc7-envelope').value);return r.schema==='cpvidros.operational-review.v1'&&r.physicalApproval===false&&r.productionWrite===false&&r.automaticSend===false&&r.checks.length===6&&!el('rc7-envelope').value.includes('REVISOR DEMO')})()"));
+  const browserContract=await ev("JSON.parse(el('rc7-envelope').value)");
+  fs.mkdirSync("browser-results",{recursive:true});
+  fs.writeFileSync("browser-results/rc7-contract-"+c.name+".json",JSON.stringify(browserContract)+"\n");
   check(prefix+"RC7 revisão modificada invalida contrato",await ev("el('rc7-pdf').click();el('rc7-envelope').value===''&&el('rc7-status').textContent.includes('reconferir')"));
   check(prefix+"RC7 alteração sem evento detectada na confirmação",await ev("(()=>{el('rc7-pdf').checked=true;const d=JSON.parse(el('rc5-data').value);d.revision='REV NOVA';el('rc5-data').value=JSON.stringify(d);el('rc7-confirm').click();return el('rc7-status').textContent.includes('Dossiê alterado')&&el('rc7-envelope').value===''})()"));
   check(prefix+"RC7 alteração de estoque invalida registro",await ev("el('rc5-demo').click();el('rc7-register').click();el('plan-stock').dispatchEvent(new Event('input'));el('rc7-confirm').disabled&&el('rc7-envelope').value===''&&rc7ReviewFields().every(([k])=>!el('rc7-'+k).checked)"));
